@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updatedOn": "2026-12-24",
   "countries": [
     {
@@ -114,7 +114,7 @@
       "website": "https://www.medanta.org",
       "internationalPage": "https://www.medanta.org/international-patient/kenya",
       "doctorsUrl": null,
-      "phone": null,
+      "phone": "+919560398936",
       "whatsapp": "+918796776910",
       "email": "internationalservices@medanta.org",
       "contactNote": null,
@@ -158,9 +158,11 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.medanta.org/international-patient/kenya",
+        "phone": "https://medanta.org/international-patient-help-desk",
         "whatsapp": "https://www.medanta.org/international-patient/kenya",
         "email": "https://www.medanta.org/international-patient/kenya",
         "specialties": "https://www.medanta.org/international-patient/kenya",
@@ -222,6 +224,7 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://apollohospitals.com/international-patient-services/chennai",
@@ -294,6 +297,7 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://apollohospitals.com/international-patient-services/delhi",
@@ -368,6 +372,7 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.vaidam.com/hospital/apollo-hospitals-hyderabad",
@@ -432,6 +437,7 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [
         {
           "name": "Dr. Vedant Kabra",
@@ -516,6 +522,7 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-escorts-heart-institute-new-delhi",
@@ -572,6 +579,7 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://maxhealthcare.in/hospital-network/max-super-speciality-hospital-saket",
@@ -631,6 +639,7 @@
           "url": "https://medigence.com/clinics/all/all/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.maxhealthcare.in/hospital-network/blk-max-super-speciality-hospital-delhi",
@@ -697,6 +706,7 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.artemishospitals.com/international-patients",
@@ -768,6 +778,7 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://consmumbai.esteri.it/wp-content/uploads/2023/05/Lista-Ospedali.pdf",
@@ -825,6 +836,7 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.manipalhospitals.com/oldairportroad/contact-us/",
@@ -876,6 +888,7 @@
           "url": "https://vaidam.com/hospital/narayana-institute-cardiac-sciences-bangalore"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.narayanahealth.org/hospitals/bangalore/narayana-institute-cardiac-sciences-bommasandra",
@@ -926,6 +939,7 @@
           "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://asterhospitals.in/hospitals/aster-cmi-bangalore/international-patients",
@@ -986,6 +1000,7 @@
           "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india",
@@ -1001,7 +1016,7 @@
       "name": "Tata Memorial Hospital",
       "country": "IN",
       "city": "Mumbai",
-      "address": null,
+      "address": "Dr. E Borges Road, Parel, Mumbai 400012, India",
       "lat": null,
       "lng": null,
       "airport": "BOM",
@@ -1027,8 +1042,10 @@
           "url": "https://static.brandirectory.com/reports/brand-finance-global-top-250-hospitals-2026-without-spotlight.pdf"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
+        "address": "https://tmc.gov.in/tmh/index.php/en/locations",
         "phone": "https://tmc.gov.in/IPA",
         "email": "https://tmc.gov.in/IPA",
         "specialties": "https://tmc.gov.in/IPA"
@@ -1094,6 +1111,7 @@
           "url": "https://www.vaidam.com/hospitals/india"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://mgmhealthcare.in/plan-your-visit/your-patient-relations-team/",
@@ -1143,6 +1161,7 @@
       ],
       "summary": "Chennai hospital best known for joint replacement and orthopedics, with a dedicated international patient center.",
       "ratings": [],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.miotinternational.com/ipc/",
@@ -1198,6 +1217,7 @@
           "url": "https://vaidam.com/hospital/amrita-hospital-faridabad"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.amritahospitals.org/faridabad/international-patients",
@@ -1229,6 +1249,7 @@
       "accreditations": [],
       "summary": "Specialist eye hospital with a dedicated international patient service.",
       "ratings": [],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "phone": "https://sankaranethralaya.org/international-patients-care.html",
@@ -1288,6 +1309,7 @@
           "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.acibademinternational.com/hospital/maslak/",
@@ -1348,6 +1370,7 @@
           "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://acibademinternational.com/hospital/altunizade/",
@@ -1413,6 +1436,7 @@
           "url": "https://medigence.com/clinics/all/all/turkey"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://acibademinternational.com/hospital/international-hospital/",
@@ -1462,6 +1486,7 @@
           "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.anadolumedicalcenter.com/health-center/gebze",
@@ -1521,6 +1546,7 @@
           "url": "https://vaidam.com/hospital/koc-university-hospital-istanbul"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.kuh.ku.edu.tr/contact",
@@ -1580,6 +1606,7 @@
           "url": "https://www.vaidam.com/hospital/american-hospital-istanbul"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.amerikanhastanesi.org/contact-us",
@@ -1642,6 +1669,7 @@
           "url": "https://www.vaidam.com/hospitals/turkey"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.medicanainternational.com/istanbul.aspx",
@@ -1695,6 +1723,7 @@
           "url": "https://www.vaidam.com/hospitals/turkey"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://medicalparkinternational.com/vm-medical-park-pendik-3434",
@@ -1734,6 +1763,14 @@
       "accreditations": [],
       "summary": "China's best-known general hospital, with an International Medical Services department for foreign patients.",
       "ratings": [],
+      "rankings": [
+        {
+          "source": "Fudan China Hospital Ranking",
+          "result": "Grade A++++ (top 20 nationally)",
+          "year": "2023",
+          "url": "https://m.thepaper.cn/newsDetail_forward_29366149"
+        }
+      ],
       "doctors": [],
       "sources": {
         "address": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505728.html",
@@ -1779,6 +1816,14 @@
           "url": "https://static.brandirectory.com/reports/brand-finance-global-top-250-hospitals-2026-without-spotlight.pdf"
         }
       ],
+      "rankings": [
+        {
+          "source": "Fudan China Hospital Ranking",
+          "result": "Grade A++++ (top 20 nationally)",
+          "year": "2023",
+          "url": "https://m.thepaper.cn/newsDetail_forward_29366149"
+        }
+      ],
       "doctors": [],
       "sources": {
         "address": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202510/t20251021_4234727.html",
@@ -1802,7 +1847,7 @@
       "doctorsUrl": null,
       "phone": null,
       "whatsapp": "+8615920523797",
-      "email": null,
+      "email": "consultation@fudahospital.com",
       "contactNote": "Offers cryoablation, seed implantation and similar minimally invasive cancer treatments. Ask an oncologist at home whether they suit your case.",
       "specialties": [
         "oncology"
@@ -1816,15 +1861,17 @@
           "source": "Bookimed",
           "score": 4.4,
           "scale": 5,
-          "reviewCount": null,
+          "reviewCount": 13,
           "asOf": "2026-12",
-          "url": "https://health.bookimed.com/clinic/m/fuda-hospital"
+          "url": "https://health.bookimed.com/clinics/country=china"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://en.fudahospital.com",
         "whatsapp": "https://en.fudahospital.com",
+        "email": "https://en.fudahospital.com/guide/faq/42.html",
         "specialties": "https://en.fudahospital.com",
         "accreditations": "https://en.fudahospital.com"
       },
@@ -1842,10 +1889,10 @@
       "website": "https://www.hku-szh.org",
       "internationalPage": "https://www.sz.gov.cn/en_szgov/life/hospitals/municipal/content/post_11220998.html",
       "doctorsUrl": null,
-      "phone": "+8675586913333",
+      "phone": "+8675586913388",
       "whatsapp": null,
       "email": null,
-      "contactNote": null,
+      "contactNote": "Phone is the International Medical Center hotline. The English outpatient hotline is +86 755 8691 3366.",
       "specialties": [
         "fertility",
         "oncology",
@@ -1856,10 +1903,11 @@
       "accreditations": [],
       "summary": "Public hospital managed with the University of Hong Kong, covering fertility, cancer, heart and orthopedic care.",
       "ratings": [],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.sz.gov.cn/en_szgov/life/hospitals/municipal/content/post_11220998.html",
-        "phone": "https://www.sz.gov.cn/en_szgov/life/hospitals/municipal/content/post_11220998.html",
+        "phone": "https://www.amazingshenzhen.com.cn/content/2025-11/07/content_31759615.htm",
         "specialties": "https://www.sz.gov.cn/en_szgov/life/hospitals/municipal/content/post_11220998.html"
       },
       "checkedOn": "2026-12-24"
@@ -1889,6 +1937,14 @@
       "accreditations": [],
       "summary": "Major Shanghai teaching hospital noted for digestive, heart, kidney and women's care.",
       "ratings": [],
+      "rankings": [
+        {
+          "source": "Fudan China Hospital Ranking",
+          "result": "Grade A++++ (top 20 nationally)",
+          "year": "2023",
+          "url": "https://m.thepaper.cn/newsDetail_forward_29366149"
+        }
+      ],
       "doctors": [],
       "sources": {
         "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
@@ -1921,6 +1977,14 @@
       "accreditations": [],
       "summary": "Children's hospital specializing in congenital heart disease, blood disorders and childhood cancer.",
       "ratings": [],
+      "rankings": [
+        {
+          "source": "Fudan China Hospital Ranking",
+          "result": "Grade A",
+          "year": "2023",
+          "url": "https://m.thepaper.cn/newsDetail_forward_29366149"
+        }
+      ],
       "doctors": [],
       "sources": {
         "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
@@ -1952,6 +2016,14 @@
       "accreditations": [],
       "summary": "Teaching hospital known for orthopedics, trauma surgery and diabetes care.",
       "ratings": [],
+      "rankings": [
+        {
+          "source": "Fudan China Hospital Ranking",
+          "result": "Grade A+++",
+          "year": "2023",
+          "url": "https://m.thepaper.cn/newsDetail_forward_29366149"
+        }
+      ],
       "doctors": [],
       "sources": {
         "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
@@ -1984,6 +2056,14 @@
       "accreditations": [],
       "summary": "Leading Chinese center for plastic surgery and dental and oral care.",
       "ratings": [],
+      "rankings": [
+        {
+          "source": "Fudan China Hospital Ranking",
+          "result": "Grade A+++",
+          "year": "2023",
+          "url": "https://m.thepaper.cn/newsDetail_forward_29366149"
+        }
+      ],
       "doctors": [],
       "sources": {
         "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
@@ -2014,6 +2094,14 @@
       "accreditations": [],
       "summary": "Specialist cancer hospital of Fudan University, with campuses in Xuhui and Pudong.",
       "ratings": [],
+      "rankings": [
+        {
+          "source": "Fudan China Hospital Ranking",
+          "result": "Grade A+++",
+          "year": "2023",
+          "url": "https://m.thepaper.cn/newsDetail_forward_29366149"
+        }
+      ],
       "doctors": [],
       "sources": {
         "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
@@ -2044,6 +2132,7 @@
       "accreditations": [],
       "summary": "Cancer center offering proton and heavy ion radiotherapy.",
       "ratings": [],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
@@ -2075,6 +2164,14 @@
       "accreditations": [],
       "summary": "Specialist hospital for eye, ear, nose and throat care.",
       "ratings": [],
+      "rankings": [
+        {
+          "source": "Fudan China Hospital Ranking",
+          "result": "Grade A++",
+          "year": "2023",
+          "url": "https://m.thepaper.cn/newsDetail_forward_29366149"
+        }
+      ],
       "doctors": [],
       "sources": {
         "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
@@ -2119,6 +2216,7 @@
           "url": "https://www.lifehealthcare.co.za/patient-information/patient-services/patient-experience-survey/western-cape/life-vincent-pallotti-hospital/"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.lifehealthcare.co.za/hospitals/western-cape/cape-town/life-vincent-pallotti-hospital/",
@@ -2174,6 +2272,7 @@
           "url": "https://www.lifehealthcare.co.za/patient-information/patient-services/patient-experience-survey/western-cape/life-kingsbury-hospital/"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.lifehealthcare.co.za/hospitals/western-cape/cape-town/life-kingsbury-hospital",
@@ -2228,6 +2327,7 @@
           "url": "https://www.lifehealthcare.co.za/patient-information/patient-services/patient-experience-survey/gauteng/life-fourways-hospital/"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-fourways-hospital/",
@@ -2278,6 +2378,7 @@
           "url": "https://www.lifehealthcare.co.za/patient-information/patient-services/patient-experience-survey/gauteng/life-groenkloof-hospital/"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-groenkloof-hospital/",
@@ -2323,6 +2424,7 @@
           "url": "https://medigence.com/hospital/ethekwini-hospital-and-heart-centre"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.lenmed.co.za/hospital/ethekwini-private-hospital-and-heart-centre-lenmed",
@@ -2372,6 +2474,7 @@
           "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.memorial.com.tr/en/hospitals/memorial-sisli-hospital",
@@ -2439,6 +2542,7 @@
           "url": "https://www.vaidam.com/hospital/liv-hospital-istanbul"
         }
       ],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://www.breastcentresnetwork.org/Breast+Unit+Directory/Turkey/Liv+Hospital+Ulus/4,9,1815,4",
@@ -2473,12 +2577,836 @@
       "accreditations": [],
       "summary": "Private international hospital in Beijing with an international medical service center for overseas patients.",
       "ratings": [],
+      "rankings": [],
       "doctors": [],
       "sources": {
         "address": "https://ims.ufh.com.cn/en/hospitals",
         "phone": "https://www.gov.uk/government/publications/list-of-hospitals-in-china/list-of-medical-facilities-in-china",
         "email": "https://ims.ufh.com.cn/en/hospitals",
         "specialties": "https://ims.ufh.com.cn/en/hospitals"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "cmc-vellore",
+      "name": "Christian Medical College Vellore",
+      "country": "IN",
+      "city": "Vellore",
+      "address": "Ida Scudder Road, Vellore 632004, Tamil Nadu, India",
+      "lat": null,
+      "lng": null,
+      "airport": "MAA",
+      "website": "https://www.cmch-vellore.edu",
+      "internationalPage": "https://www.cmch-vellore.edu/faqs/",
+      "doctorsUrl": null,
+      "phone": "+918000338855",
+      "whatsapp": "+919385285928",
+      "email": "callcentre@cmcvellore.ac.in",
+      "contactNote": "International patients register in person at the International Relations Office, room 900B.",
+      "specialties": [
+        "neurology",
+        "gastroenterology",
+        "transplant",
+        "rehabilitation",
+        "pediatrics",
+        "general-surgery",
+        "ophthalmology"
+      ],
+      "accreditations": [],
+      "summary": "Not-for-profit teaching hospital ranked fourth in India by Newsweek for 2026, known for blood disorders and bone marrow transplant.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 81.39,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        }
+      ],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.cmch-vellore.edu/faqs/",
+        "phone": "https://www.cmch-vellore.edu/faqs/",
+        "whatsapp": "https://www.cmch-vellore.edu/faqs/",
+        "email": "https://www.cmch-vellore.edu/faqs/",
+        "specialties": "https://www.cmch-vellore.edu/services/medical-services/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "aster-cmi-bengaluru",
+      "name": "Aster CMI Hospital",
+      "country": "IN",
+      "city": "Bengaluru",
+      "address": "No. 43/2, New Airport Road, NH 44, Sahakar Nagar, Hebbal, Bengaluru, Karnataka 560092, India",
+      "lat": null,
+      "lng": null,
+      "airport": "BLR",
+      "website": "https://www.asterhospitals.in",
+      "internationalPage": "https://asterhospitals.in/hospitals/aster-cmi-bangalore/international-patients",
+      "doctorsUrl": null,
+      "phone": "+918046474647",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "oncology",
+        "transplant",
+        "cardiology",
+        "neurology",
+        "gastroenterology",
+        "orthopedics",
+        "fertility",
+        "urology",
+        "pediatrics"
+      ],
+      "accreditations": [
+        "NABH",
+        "NABL"
+      ],
+      "summary": "Bengaluru hospital on the airport road, with cancer, robotic kidney transplant and heart programs.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 72.29,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        }
+      ],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://asterhospitals.in/hospitals/aster-cmi-bangalore/international-patients",
+        "phone": "https://asterhospitals.in/hospitals/aster-cmi-bangalore/international-patients",
+        "specialties": "https://my1health.com/hospital/india/bangalore/aster-cmi-hospital",
+        "accreditations": "https://my1health.com/hospital/india/bangalore/aster-cmi-hospital"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "medipol-mega-istanbul",
+      "name": "Medipol Mega University Hospital",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "TEM Avrupa Otoyolu Göztepe Çıkışı No:1, Bağcılar, 34214 Istanbul, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://medipolglobal.com/medipol-mega-university-hospital",
+      "internationalPage": "https://medipolglobal.com/international-patient-center",
+      "doctorsUrl": null,
+      "phone": null,
+      "whatsapp": "+905051919602",
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "dental",
+        "cardiology",
+        "obgyn",
+        "fertility",
+        "oncology",
+        "ophthalmology"
+      ],
+      "accreditations": [],
+      "summary": "Large university complex in Istanbul with separate heart, cancer, dental, eye, women's and IVF hospitals.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 82.02,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
+        }
+      ],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://medipolglobal.com/medipol-mega-university-hospital",
+        "whatsapp": "https://medipolglobal.com/international-patient-center",
+        "specialties": "https://medipolglobal.com/medipol-mega-university-hospital"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "florence-nightingale-istanbul",
+      "name": "Istanbul Florence Nightingale Hospital",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "Abide-i Hürriyet St. No:166, Şişli, Istanbul, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://www.florence.com.tr/en-us/hospitals/istanbul-florence-nightingale-hospital",
+      "internationalPage": "https://groupflorence.com/",
+      "doctorsUrl": null,
+      "phone": "+905497126060",
+      "whatsapp": "+905497126060",
+      "email": null,
+      "contactNote": "Contacts are for the Florence Nightingale group's international line.",
+      "specialties": [
+        "cardiology",
+        "oncology",
+        "transplant",
+        "neurology",
+        "orthopedics",
+        "pediatrics",
+        "obgyn",
+        "gastroenterology",
+        "general-surgery",
+        "urology",
+        "ent",
+        "ophthalmology",
+        "cosmetic",
+        "dermatology",
+        "endocrinology",
+        "pulmonology",
+        "rehabilitation"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "Istanbul hospital with children's heart surgery, liver transplant, bone marrow transplant and robotic surgery centers.",
+      "ratings": [
+        {
+          "source": "MediGence",
+          "score": 3.8,
+          "scale": 5,
+          "reviewCount": 1386,
+          "asOf": "2026-12",
+          "url": "https://medigence.com/clinics/all/all/turkey"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.2,
+          "scale": 5,
+          "reviewCount": 21,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospital/florence-nightingale-hospital-istanbul"
+        }
+      ],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.florence.com.tr/en-us/hospitals/istanbul-florence-nightingale-hospital",
+        "phone": "https://groupflorence.com/",
+        "whatsapp": "https://groupflorence.com/",
+        "specialties": "https://www.florence.com.tr/en-us/hospitals/istanbul-florence-nightingale-hospital",
+        "accreditations": "https://www.florence.com.tr/en-us/hospitals/istanbul-florence-nightingale-hospital"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "dunyagoz-istanbul",
+      "name": "Dünyagöz (World Eye) Hospitals",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": null,
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://www.dunyagoz.com",
+      "internationalPage": "https://www.dunyagoz.com/en/health-tourism/health-tourism",
+      "doctorsUrl": null,
+      "phone": null,
+      "whatsapp": "+908502224469",
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "ophthalmology"
+      ],
+      "accreditations": [],
+      "summary": "Specialist eye hospital group with several Istanbul locations. Ask which branch suits you when you make contact.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "whatsapp": "https://www.dunyagoz.com/en/health-tourism/health-tourism",
+        "specialties": "https://www.dunyagoz.com/en/health-tourism/health-tourism"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "bahceci-fulya-istanbul",
+      "name": "Bahçeci Fulya IVF Center",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": null,
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://bahceci.com/en",
+      "internationalPage": "https://bahceci.com/?p=27060",
+      "doctorsUrl": null,
+      "phone": "+905372588231",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "fertility"
+      ],
+      "accreditations": [],
+      "summary": "Fertility and IVF center in Istanbul that treats international patients.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "phone": "https://bahceci.com/?p=18668",
+        "specialties": "https://bahceci.com/?p=18668"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "west-china-hospital-chengdu",
+      "name": "West China Hospital, Sichuan University (International Medical Center)",
+      "country": "CN",
+      "city": "Chengdu",
+      "address": "Fourth Inpatient Building, No. 37 Guoxue Alley, Wuhou District, Chengdu, Sichuan, China",
+      "lat": null,
+      "lng": null,
+      "airport": "CTU",
+      "website": "https://wchscu.cn",
+      "internationalPage": "https://wchscu.cn/about_us.html",
+      "doctorsUrl": null,
+      "phone": "+862885423828",
+      "whatsapp": null,
+      "email": "wch_international_appointment@wchscu.cn",
+      "contactNote": null,
+      "specialties": [
+        "transplant",
+        "oncology",
+        "cardiology",
+        "gastroenterology",
+        "general-surgery",
+        "pulmonology"
+      ],
+      "accreditations": [],
+      "summary": "One of China's top-graded general hospitals, noted for living donor liver transplant and lung cancer surgery.",
+      "ratings": [],
+      "rankings": [
+        {
+          "source": "Fudan China Hospital Ranking",
+          "result": "Grade A++++ (top 20 nationally)",
+          "year": "2023",
+          "url": "https://m.thepaper.cn/newsDetail_forward_29366149"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://wchscu.cn/about_us.html",
+        "phone": "https://wchscu.cn/about_us.html",
+        "email": "https://wchscu.cn/about_us.html",
+        "specialties": "https://wchscu.cn/about_us.html"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "sysucc-guangzhou",
+      "name": "Sun Yat-sen University Cancer Center",
+      "country": "CN",
+      "city": "Guangzhou",
+      "address": "651 Dongfeng Road East, Yuexiu District, Guangzhou, China",
+      "lat": null,
+      "lng": null,
+      "airport": "CAN",
+      "website": "https://english.sysucc.org.cn",
+      "internationalPage": "https://english.sysucc.org.cn/index_24.aspx",
+      "doctorsUrl": null,
+      "phone": null,
+      "whatsapp": null,
+      "email": "contact@sysucc.org.cn",
+      "contactNote": null,
+      "specialties": [
+        "oncology"
+      ],
+      "accreditations": [],
+      "summary": "University cancer center in Guangzhou with an English site for overseas patients.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://english.sysucc.org.cn/index_22.aspx",
+        "email": "https://english.sysucc.org.cn/index_22.aspx",
+        "specialties": "https://english.sysucc.org.cn/index_22.aspx"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "jiahui-international-shanghai",
+      "name": "Jiahui International Hospital",
+      "country": "CN",
+      "city": "Shanghai",
+      "address": "689 Guiping Road, Xuhui District, Shanghai, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PVG",
+      "website": "https://jiahui.com/en/locations/JIH",
+      "internationalPage": "https://jiahui.com/en/locations/JIH",
+      "doctorsUrl": null,
+      "phone": null,
+      "whatsapp": "+85246191904",
+      "email": "internationaloffice@jiahui.com",
+      "contactNote": "The WhatsApp number is a Hong Kong number published by the hospital.",
+      "specialties": [
+        "oncology",
+        "obgyn",
+        "pediatrics",
+        "orthopedics",
+        "cardiology",
+        "general-surgery"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "Private international hospital in Shanghai with cancer, women and children's, orthopedic and heart centers.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://jiahui.com/en/locations/JIH",
+        "whatsapp": "https://jiahui.com/en/locations/JIH",
+        "email": "https://jiahui.com/en/locations/JIH",
+        "specialties": "https://jiahui.com/en/locations/JIH",
+        "accreditations": "https://jiahui.com/en/locations/JIH"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "zhongshan-ophthalmic-guangzhou",
+      "name": "Zhongshan Ophthalmic Center, Sun Yat-sen University",
+      "country": "CN",
+      "city": "Guangzhou",
+      "address": "No. 7 Jinsui Road, Tianhe District, Guangzhou, China",
+      "lat": null,
+      "lng": null,
+      "airport": "CAN",
+      "website": "https://www.gzzoc.com/en/overview",
+      "internationalPage": "https://info.newsgd.com/node_91423f6a55/e4799a8c4b.shtml",
+      "doctorsUrl": null,
+      "phone": "+8618922106862",
+      "whatsapp": null,
+      "email": "premierecare@gzzoc.com",
+      "contactNote": null,
+      "specialties": [
+        "ophthalmology"
+      ],
+      "accreditations": [],
+      "summary": "China's top-ranked eye hospital, with an international eye care service.",
+      "ratings": [],
+      "rankings": [
+        {
+          "source": "Fudan China Hospital Ranking",
+          "result": "Grade A+, ranked first nationally in ophthalmology",
+          "year": "2023",
+          "url": "https://regional.chinadaily.com.cn/guangzhou/tianhe/2024-11/21/c_1046998.htm"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://info.newsgd.com/node_91423f6a55/e4799a8c4b.shtml",
+        "phone": "https://info.newsgd.com/node_91423f6a55/e4799a8c4b.shtml",
+        "email": "https://info.newsgd.com/node_91423f6a55/e4799a8c4b.shtml",
+        "specialties": "https://info.newsgd.com/node_91423f6a55/e4799a8c4b.shtml"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "beijing-puhua-international",
+      "name": "Beijing Puhua International Hospital",
+      "country": "CN",
+      "city": "Beijing",
+      "address": "No. 12 Tiantan Nanli, Dongcheng District, Beijing 100050, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PEK",
+      "website": "https://www.puhuachina.cn",
+      "internationalPage": null,
+      "doctorsUrl": null,
+      "phone": "+861067035566",
+      "whatsapp": null,
+      "email": "info@puhuachina.com",
+      "contactNote": null,
+      "specialties": [
+        "neurology",
+        "orthopedics",
+        "oncology"
+      ],
+      "accreditations": [],
+      "summary": "Private Beijing hospital focused on neurology, orthopedics and cancer.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.gov.uk/government/publications/list-of-hospitals-in-china/list-of-medical-facilities-in-china",
+        "phone": "https://www.gov.uk/government/publications/list-of-hospitals-in-china/list-of-medical-facilities-in-china",
+        "email": "https://www.gov.uk/government/publications/list-of-hospitals-in-china/list-of-medical-facilities-in-china",
+        "specialties": "https://www.whatclinic.com/neurology/china/beijing/puhua-international-hospital"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "life-entabeni-durban",
+      "name": "Life Entabeni Hospital",
+      "country": "ZA",
+      "city": "Durban",
+      "address": "148 Mazisi Kunene Road, Berea, Durban 4001, South Africa",
+      "lat": null,
+      "lng": null,
+      "airport": "DUR",
+      "website": "https://www.lifehealthcare.co.za/hospitals/kwazulu-natal/durban/life-entabeni-hospital/",
+      "internationalPage": null,
+      "doctorsUrl": "https://www.lifehealthcare.co.za/our-doctors/",
+      "phone": "+27312041300",
+      "whatsapp": null,
+      "email": "general.information@lifehealthcare.co.za",
+      "contactNote": "Email is Life Healthcare's general enquiries address.",
+      "specialties": [
+        "cardiology",
+        "ent",
+        "dermatology",
+        "gastroenterology",
+        "general-surgery",
+        "dental",
+        "neurology",
+        "oncology",
+        "ophthalmology",
+        "orthopedics",
+        "pediatrics",
+        "cosmetic",
+        "pulmonology",
+        "transplant",
+        "urology"
+      ],
+      "accreditations": [],
+      "summary": "Durban private hospital with heart surgery, kidney transplant, epilepsy surgery and cancer care.",
+      "ratings": [
+        {
+          "source": "Life Healthcare in-patient survey",
+          "score": 8.62,
+          "scale": 10,
+          "reviewCount": 3037,
+          "asOf": "2026-12",
+          "url": "https://www.lifehealthcare.co.za/patient-information/patient-services/patient-experience-survey/kwazulu-natal/life-entabeni-hospital/"
+        }
+      ],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.lifehealthcare.co.za/hospitals/kwazulu-natal/durban/life-entabeni-hospital/",
+        "phone": "https://www.lifehealthcare.co.za/hospitals/kwazulu-natal/durban/life-entabeni-hospital/",
+        "email": "https://www.gov.uk/government/publications/south-africa-list-of-medical-facilities/south-africa-doctors",
+        "specialties": "https://www.lifehealthcare.co.za/hospitals/kwazulu-natal/durban/life-entabeni-hospital/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "netcare-milpark-johannesburg",
+      "name": "Netcare Milpark Hospital",
+      "country": "ZA",
+      "city": "Johannesburg",
+      "address": "9 Guild Road, Parktown West, Johannesburg, South Africa",
+      "lat": null,
+      "lng": null,
+      "airport": "JNB",
+      "website": "https://www.netcare.co.za/Netcare-Hospitals",
+      "internationalPage": null,
+      "doctorsUrl": null,
+      "phone": "+27114805600",
+      "whatsapp": null,
+      "email": "customer.service@netcare.co.za",
+      "contactNote": "Email is Netcare's group customer service address.",
+      "specialties": [
+        "oncology",
+        "cardiology",
+        "neurology"
+      ],
+      "accreditations": [],
+      "summary": "Johannesburg hospital with a level 1 trauma center, breast care center, heart surgery and Gamma Knife radiosurgery.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://inyourpocket.com/johannesburg/Netcare-Milpark-Hospital_122811v",
+        "phone": "https://inyourpocket.com/johannesburg/Netcare-Milpark-Hospital_122811v",
+        "email": "https://www.gov.uk/government/publications/south-africa-list-of-medical-facilities/south-africa-doctors",
+        "specialties": "https://en.wikipedia.org/wiki/Milpark_Hospital"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "netcare-christiaan-barnard-cape-town",
+      "name": "Netcare Christiaan Barnard Memorial Hospital",
+      "country": "ZA",
+      "city": "Cape Town",
+      "address": "Corner DF Malan Street and Rua Bartholomeu Dias Plain, Foreshore, Cape Town 8001, South Africa",
+      "lat": null,
+      "lng": null,
+      "airport": "CPT",
+      "website": "https://www.netcare.co.za/Netcare-Hospitals",
+      "internationalPage": null,
+      "doctorsUrl": null,
+      "phone": "+27214410000",
+      "whatsapp": null,
+      "email": "customer.service@netcare.co.za",
+      "contactNote": "Email is Netcare's group customer service address.",
+      "specialties": [
+        "oncology",
+        "urology"
+      ],
+      "accreditations": [],
+      "summary": "Central Cape Town hospital with radiotherapy, chemotherapy and robotic prostate surgery.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://southafrica.diplo.de/resource/blob/495806/cc6d3c2e118f14caabf066118f19bece/liste-aerzte-kaps-data.pdf",
+        "phone": "https://southafrica.diplo.de/resource/blob/495806/cc6d3c2e118f14caabf066118f19bece/liste-aerzte-kaps-data.pdf",
+        "email": "https://www.gov.uk/government/publications/south-africa-list-of-medical-facilities/south-africa-doctors",
+        "specialties": "https://www.netcare.co.za/NewsHub/Articles/dedicated-private-cancer-care-facility-a-first-for-cape-towns-city-bowl"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "netcare-umhlanga-durban",
+      "name": "Netcare uMhlanga Hospital",
+      "country": "ZA",
+      "city": "Durban",
+      "address": "323 Umhlanga Rocks Drive, Umhlanga, Durban, South Africa",
+      "lat": null,
+      "lng": null,
+      "airport": "DUR",
+      "website": "https://www.netcare.co.za/Netcare-Hospitals",
+      "internationalPage": null,
+      "doctorsUrl": null,
+      "phone": "+27315605500",
+      "whatsapp": null,
+      "email": "CustomerCareUmhlanga@netcare.co.za",
+      "contactNote": null,
+      "specialties": [
+        "obgyn",
+        "pediatrics",
+        "cardiology",
+        "neurology",
+        "orthopedics",
+        "urology",
+        "general-surgery"
+      ],
+      "accreditations": [],
+      "summary": "Hospital north of Durban with maternity, neonatal and children's intensive care, a stroke unit and a heart catheter lab.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.lekkeslaap.co.za/attractions/netcare-umhlanga-hospital",
+        "phone": "https://www.lekkeslaap.co.za/attractions/netcare-umhlanga-hospital",
+        "email": "https://www.lekkeslaap.co.za/attractions/netcare-umhlanga-hospital",
+        "specialties": "https://www.netcare.co.za/NewsHub/Articles/netcare-umhlanga-hospital-celebrates-20-years-of-caring"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "mediclinic-cape-town",
+      "name": "Mediclinic Cape Town",
+      "country": "ZA",
+      "city": "Cape Town",
+      "address": "21 Hof Street, Oranjezicht, Cape Town 8001, South Africa",
+      "lat": null,
+      "lng": null,
+      "airport": "CPT",
+      "website": "https://www.mediclinic.co.za/en/cape-town/home.html",
+      "internationalPage": null,
+      "doctorsUrl": null,
+      "phone": "+27214645500",
+      "whatsapp": null,
+      "email": "engage@mediclinic.co.za",
+      "contactNote": "Email is Mediclinic's group address.",
+      "specialties": [
+        "cardiology",
+        "ent",
+        "general-surgery",
+        "obgyn",
+        "orthopedics",
+        "rehabilitation"
+      ],
+      "accreditations": [],
+      "summary": "City center hospital with joint replacement, spinal surgery, heart catheter lab and maternity services.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.mediclinic.co.za/en/cape-town/home.html",
+        "phone": "https://www.mediclinic.co.za/en/cape-town/home.html",
+        "email": "https://www.gov.uk/government/publications/south-africa-list-of-medical-facilities/south-africa-doctors",
+        "specialties": "https://www.mediclinic.co.za/en/cape-town/service-offering.html"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "mediclinic-panorama-cape-town",
+      "name": "Mediclinic Panorama",
+      "country": "ZA",
+      "city": "Cape Town",
+      "address": "Rothschild Boulevard, Panorama, Cape Town 7500, South Africa",
+      "lat": null,
+      "lng": null,
+      "airport": "CPT",
+      "website": "https://www.mediclinic.co.za/en/panorama/home.html",
+      "internationalPage": null,
+      "doctorsUrl": null,
+      "phone": "+27219382111",
+      "whatsapp": null,
+      "email": "engage@mediclinic.co.za",
+      "contactNote": "Email is Mediclinic's group address.",
+      "specialties": [
+        "oncology",
+        "cardiology",
+        "pediatrics",
+        "obgyn",
+        "gastroenterology",
+        "orthopedics",
+        "pulmonology",
+        "ophthalmology",
+        "cosmetic",
+        "neurology",
+        "general-surgery",
+        "urology"
+      ],
+      "accreditations": [],
+      "summary": "A 400-bed multi-disciplinary hospital in Cape Town's northern suburbs.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.mediclinic.co.za/en/panorama/home.html",
+        "phone": "https://www.mediclinic.co.za/en/panorama/home.html",
+        "email": "https://www.gov.uk/government/publications/south-africa-list-of-medical-facilities/south-africa-doctors",
+        "specialties": "https://www.mediclinic.co.za/en/panorama/find-a-doctor.html/30/40.html"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "mediclinic-morningside-johannesburg",
+      "name": "Mediclinic Morningside",
+      "country": "ZA",
+      "city": "Johannesburg",
+      "address": "Cnr Rivonia & Hill Roads, Morningside, Johannesburg 2057, South Africa",
+      "lat": null,
+      "lng": null,
+      "airport": "JNB",
+      "website": "https://www.mediclinic.co.za/en/morningside/home.html",
+      "internationalPage": null,
+      "doctorsUrl": null,
+      "phone": "+27112825000",
+      "whatsapp": null,
+      "email": "engage@mediclinic.co.za",
+      "contactNote": "Email is Mediclinic's group address.",
+      "specialties": [
+        "neurology",
+        "pediatrics",
+        "orthopedics",
+        "general-surgery",
+        "obgyn",
+        "ophthalmology",
+        "dental",
+        "endocrinology",
+        "cardiology",
+        "ent",
+        "urology",
+        "pulmonology",
+        "cosmetic",
+        "oncology"
+      ],
+      "accreditations": [],
+      "summary": "Multidisciplinary specialist hospital in Morningside, with breast, diabetes and sports medicine clinics.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.mediclinic.co.za/en/morningside/home.html",
+        "phone": "https://www.mediclinic.co.za/en/morningside/home.html",
+        "email": "https://www.gov.uk/government/publications/south-africa-list-of-medical-facilities/south-africa-doctors",
+        "specialties": "https://www.mediclinic.co.za/en/morningside/find-a-doctor.html/20/30.html"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "wits-donald-gordon-johannesburg",
+      "name": "Wits Donald Gordon Medical Centre",
+      "country": "ZA",
+      "city": "Johannesburg",
+      "address": "21 Eton Road, Parktown, Johannesburg 2193, South Africa",
+      "lat": null,
+      "lng": null,
+      "airport": "JNB",
+      "website": "https://mediclinic.co.za/en/wits-donald-gordon-medical-centre.html",
+      "internationalPage": null,
+      "doctorsUrl": "https://www.mediclinic.co.za/en/wits-donald-gordon-medical-centre/find-a-doctor.html/20/30.html",
+      "phone": "+27113566000",
+      "whatsapp": null,
+      "email": "engage@mediclinic.co.za",
+      "contactNote": "Email is Mediclinic's group address.",
+      "specialties": [
+        "transplant",
+        "oncology",
+        "gastroenterology",
+        "general-surgery",
+        "ent"
+      ],
+      "accreditations": [],
+      "summary": "Academic private hospital with a kidney, pancreas and liver transplant unit. Its joint liver program with Charlotte Maxeke hospital passed 1,000 transplants in 2026.",
+      "ratings": [],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://mediclinic.co.za/en/wits-donald-gordon-medical-centre.html",
+        "phone": "https://mediclinic.co.za/en/wits-donald-gordon-medical-centre.html",
+        "email": "https://www.gov.uk/government/publications/south-africa-list-of-medical-facilities/south-africa-doctors",
+        "specialties": "https://mediclinic.co.za/en/wits-donald-gordon-medical-centre/service-offering.html"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "aevitas-fertility-cape-town",
+      "name": "Aevitas Fertility Clinic",
+      "country": "ZA",
+      "city": "Cape Town",
+      "address": "Vincent Pallotti Hospital, Park Road, Pinelands, Cape Town 7405, South Africa",
+      "lat": null,
+      "lng": null,
+      "airport": "CPT",
+      "website": null,
+      "internationalPage": null,
+      "doctorsUrl": null,
+      "phone": "+27215064083",
+      "whatsapp": null,
+      "email": "admin@aevitas.co.za",
+      "contactNote": null,
+      "specialties": [
+        "fertility"
+      ],
+      "accreditations": [],
+      "summary": "Fertility and IVF clinic based at Life Vincent Pallotti Hospital.",
+      "ratings": [
+        {
+          "source": "WhatClinic ServiceScore",
+          "score": 7.0,
+          "scale": 10,
+          "reviewCount": 38,
+          "asOf": "2026-12",
+          "url": "https://whatclinic.com/fertility/south-africa/cape-town/aevitas-fertility-clinic"
+        }
+      ],
+      "rankings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://oncofertility.msu.edu/locations/aevitas-ferility-clinic/",
+        "phone": "https://oncofertility.msu.edu/locations/aevitas-ferility-clinic/",
+        "email": "https://oncofertility.msu.edu/locations/aevitas-ferility-clinic/",
+        "specialties": "https://oncofertility.msu.edu/locations/aevitas-ferility-clinic/"
       },
       "checkedOn": "2026-12-24"
     }

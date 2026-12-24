@@ -52,7 +52,7 @@ export default function Hospitals() {
       ) : null}
       <Small style={{ marginBottom: 10 }}>
         {shown.length === 1 ? '1 hospital' : `${shown.length} hospitals`}
-        {shown.length > 1 && sortedBy ? `, highest ${shortSource(sortedBy)} score first` : ''}
+        {shown.length > 1 && sortedBy ? `, best on ${shortSource(sortedBy)} first` : ''}
       </Small>
       {shown.map((h) => (
         <Pressable
@@ -65,7 +65,10 @@ export default function Hospitals() {
           style={({ pressed }) => [st.card, pressed && { backgroundColor: c.indigoSoft }]}
         >
           <Text style={st.name}>{h.name}</Text>
-          <RatingLine rating={ratingFrom(h, sortedBy) ?? h.ratings[0]} />
+          <RatingLine
+            rating={ratingFrom(h, sortedBy) ?? h.ratings[0]}
+            ranking={h.rankings?.find((r) => r.source === sortedBy) ?? (h.ratings.length ? undefined : h.rankings?.[0])}
+          />
           <View style={st.meta}>
             <View style={st.metaItem}><MapPin color={c.muted} size={16} /><Small>{h.city}</Small></View>
             {h.accreditations.length > 0 ? (

@@ -51,7 +51,9 @@ function Detail({ h }: { h: Hospital }) {
         <CountryMotif code={h.country} />
       </View>
       <View style={{ gap: 6 }}>
-        {h.ratings.length === 0 ? <RatingLine /> : h.ratings.map((r) => <RatingLine key={r.source} rating={r} />)}
+        {h.ratings.length === 0 && !h.rankings?.length ? <RatingLine /> : null}
+        {h.ratings.map((r) => <RatingLine key={r.source} rating={r} />)}
+        {h.rankings?.map((r) => <RatingLine key={r.source} ranking={r} />)}
       </View>
       {h.accreditations.length > 0 ? (
         <Small style={{ marginTop: 6, color: c.green }}>Accredited by {h.accreditations.join(', ')}</Small>

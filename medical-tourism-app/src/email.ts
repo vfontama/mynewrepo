@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import config from '../concierge.config.json';
-import { destinationName, hospitalById, ratingText } from './data';
+import { destinationName, hospitalById, rankingText, ratingText } from './data';
 import { showDate } from './dates';
 import { airportLabel, homeByCode, toInternational } from './places';
 import { specialtyById } from './specialties';
@@ -53,7 +53,7 @@ export function buildSections(t: Trip): Section[] {
             ['Hospital telephone', h.phone ?? ''],
             ['Hospital WhatsApp', h.whatsapp ?? ''],
             ['Hospital email', h.email ?? ''],
-            ['Ratings', h.ratings.map(ratingText).join('; ')],
+            ['Ratings', [...h.ratings.map(ratingText), ...(h.rankings ?? []).map(rankingText)].join('; ')],
           ]
         : [],
     },

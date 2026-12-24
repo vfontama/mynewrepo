@@ -9,6 +9,7 @@ export type Rating = {
   asOf?: string | null;
   url?: string | null;
 };
+export type Ranking = { source: string; result: string; year?: string | number | null; url?: string | null };
 export type Doctor = { name: string; specialty: string; title?: string | null; url?: string | null };
 export type Hospital = {
   id: string;
@@ -30,6 +31,7 @@ export type Hospital = {
   airport: string | null;
   summary: string | null;
   ratings: Rating[];
+  rankings?: Ranking[];
   doctors: Doctor[];
   checkedOn?: string | null;
 };
@@ -56,6 +58,7 @@ const shortNames: Record<string, string> = {
   "Newsweek World's Best Hospitals 2026": 'Newsweek 2026',
   'Vaidam patient reviews': 'Vaidam patients',
   'Life Healthcare in-patient survey': 'Life patient survey',
+  'Fudan China Hospital Ranking': 'Fudan ranking',
   'Brand Finance brand strength index 2026': 'Brand Finance',
 };
 export const shortSource = (source: string) => shortNames[source] ?? source;
@@ -65,20 +68,31 @@ export const ratingFrom = (h: Hospital, source: string | null) => h.ratings.find
 /** Rating sources used by these hospitals, starting with the one that covers the most of them. */
 export const sourcesFor = (list: Hospital[]) => {
   const counts = new Map<string, number>();
-  for (const h of list) for (const r of h.ratings) counts.set(r.source, (counts.get(r.source) ?? 0) + 1);
+  for (const h of list) for (const r of [...h.ratings, ...(h.rankings ?? [])]) counts.set(r.source, (counts.get(r.source) ?? 0) + 1);
   return [...counts].sort((a, b) => b[1] - a[1]).map(([source]) => source);
+};
+
+/** A hospital's standing with one source, for ordering only. Letter grades count their pluses (A++++ beats A+). */
+const standing = (h: Hospital, source: string | null) => {
+  const rating = ratingFrom(h, source);
+  if (rating) return rating.score / rating.scale;
+  const ranking = h.rankings?.find((r) => r.source === source);
+  return ranking ? (ranking.result.match(/\+/g)?.length ?? 0) : -1;
 };
 
 /**
  * Orders by a single source, since scores from different sources can't be compared.
- * Hospitals that source hasn't rated follow in name order.
+ * Hospitals only other sources have rated come next, then unrated ones, each by name.
  */
-export const sortBySource = (list: Hospital[], source: string | null) =>
-  [...list].sort((a, b) => {
-    const ra = ratingFrom(a, source);
-    const rb = ratingFrom(b, source);
-    return (rb ? rb.score / rb.scale : -1) - (ra ? ra.score / ra.scale : -1) || a.name.localeCompare(b.name);
-  });
+export const sortBySource = (list: Hospital[], source: string | null) => {
+  const known = (h: Hospital) => (h.ratings.length || h.rankings?.length ? 1 : 0);
+  return [...list].sort(
+    (a, b) => standing(b, source) - standing(a, source) || known(b) - known(a) || a.name.localeCompare(b.name),
+  );
+};
 
 export const ratingText = (r: Rating) =>
   `${r.score}/${r.scale}, ${r.source}` + (r.reviewCount ? ` (${r.reviewCount.toLocaleString('en-GB')} reviews)` : '');
+
+export const rankingText = (r: Ranking) =>
+  `${r.result}, ${r.source}` + (r.year && !r.source.includes(String(r.year)) ? ` ${r.year}` : '');

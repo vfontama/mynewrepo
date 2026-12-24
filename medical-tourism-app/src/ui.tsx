@@ -1,4 +1,5 @@
 import ArrowLeft from 'lucide-react-native/icons/arrow-left';
+import Award from 'lucide-react-native/icons/award';
 import Check from 'lucide-react-native/icons/check';
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
@@ -12,7 +13,7 @@ import {
   type StyleProp, type TextInputProps, type TextProps, type TextStyle, type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { Rating } from './data';
+import { rankingText, type Ranking, type Rating } from './data';
 import { fromIso, months, showDate, toIso, today } from './dates';
 import { useApp } from './store';
 import { c, f, MAX_WIDTH } from './theme';
@@ -110,7 +111,15 @@ export const ChipScroller = ({ children }: { children: ReactNode }) => (
   </ScrollView>
 );
 
-export function RatingLine({ rating: r }: { rating?: Rating }) {
+export function RatingLine({ rating: r, ranking }: { rating?: Rating; ranking?: Ranking }) {
+  if (ranking) {
+    return (
+      <View style={st.rating}>
+        <Award size={16} color="#B86E00" style={{ marginTop: 3 }} />
+        <Small style={{ flexShrink: 1, lineHeight: 22, color: c.ink }}>{rankingText(ranking)}</Small>
+      </View>
+    );
+  }
   if (!r) return <Small>Not rated yet</Small>;
   return (
     <View style={st.rating}>
