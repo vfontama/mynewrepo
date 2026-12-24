@@ -32,8 +32,9 @@ const near = (h: Hospital) => `${h.name}, ${h.city}, ${destinationName(h.country
 export const googleHotelsUrl = (h: Hospital) =>
   `https://www.google.com/travel/search?q=${q(`hotels near ${near(h)}`)}&hl=en`;
 
+// Booking.com finds nothing when searched by hospital name, so this one goes by city.
 export const bookingUrl = (t: Trip, h: Hospital) => {
-  const p = [`ss=${q(near(h))}`, `group_adults=${t.travellers}`, 'no_rooms=1'];
+  const p = [`ss=${q(`${h.city}, ${destinationName(h.country)}`)}`, `group_adults=${t.travellers}`, 'no_rooms=1'];
   if (t.departDate && t.returnDate) p.push(`checkin=${t.departDate}`, `checkout=${t.returnDate}`);
   return `https://www.booking.com/searchresults.html?${p.join('&')}`;
 };

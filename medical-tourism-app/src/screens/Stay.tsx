@@ -27,13 +27,15 @@ export default function Stay() {
       footer={<Button label="Next: your details" onPress={() => go('details')} />}
     >
       <View style={{ gap: 10 }}>
-        <Button label="Search Booking.com" icon={BedDouble} kind="secondary" onPress={() => open(bookingUrl(trip, h))} />
-        <Button label="Search Google Hotels" icon={ExternalLink} kind="secondary" onPress={() => open(googleHotelsUrl(h))} />
+        <Button label="Hotels near the hospital on Google" icon={BedDouble} kind="secondary" onPress={() => open(googleHotelsUrl(h))} />
         {/* Airbnb has no listings in mainland China. */}
-        {h.country !== 'CN' ? <Button label="Search Airbnb" icon={HouseIcon} kind="secondary" onPress={() => open(airbnbUrl(trip, h))} /> : null}
+        {h.country !== 'CN' ? <Button label="Airbnb near the hospital" icon={HouseIcon} kind="secondary" onPress={() => open(airbnbUrl(trip, h))} /> : null}
+        <Button label={`Booking.com in ${h.city}`} icon={ExternalLink} kind="secondary" onPress={() => open(bookingUrl(trip, h))} />
       </View>
       <Small style={{ marginTop: 10, marginBottom: 26 }}>
-        Each opens with this hospital filled in{trip.returnDate ? '. Booking.com and Airbnb also get your dates' : ''}.
+        {trip.returnDate
+          ? `Your dates are filled in on ${h.country === 'CN' ? 'Booking.com' : 'Airbnb and Booking.com'}. Set them yourself on Google.`
+          : 'Set your dates on the site that opens.'}
       </Small>
       <Label>What suits you best?</Label>
       <ChipRow>
