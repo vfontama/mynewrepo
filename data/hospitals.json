@@ -1,0 +1,2486 @@
+{
+  "version": 1,
+  "updatedOn": "2026-12-24",
+  "countries": [
+    {
+      "code": "IN",
+      "name": "India"
+    },
+    {
+      "code": "TR",
+      "name": "Turkey"
+    },
+    {
+      "code": "CN",
+      "name": "China"
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa"
+    }
+  ],
+  "specialties": [
+    {
+      "id": "cardiology",
+      "label": "Cardiology & heart surgery"
+    },
+    {
+      "id": "oncology",
+      "label": "Oncology (cancer care)"
+    },
+    {
+      "id": "obgyn",
+      "label": "Obstetrics & gynecology"
+    },
+    {
+      "id": "fertility",
+      "label": "Fertility & IVF"
+    },
+    {
+      "id": "pediatrics",
+      "label": "Pediatrics"
+    },
+    {
+      "id": "dental",
+      "label": "Dental & oral care"
+    },
+    {
+      "id": "orthopedics",
+      "label": "Orthopedics & spine"
+    },
+    {
+      "id": "neurology",
+      "label": "Neurology & neurosurgery"
+    },
+    {
+      "id": "urology",
+      "label": "Urology & kidney care"
+    },
+    {
+      "id": "transplant",
+      "label": "Organ & bone marrow transplant"
+    },
+    {
+      "id": "ophthalmology",
+      "label": "Eye care"
+    },
+    {
+      "id": "ent",
+      "label": "Ear, nose & throat"
+    },
+    {
+      "id": "gastroenterology",
+      "label": "Gastroenterology & liver"
+    },
+    {
+      "id": "cosmetic",
+      "label": "Cosmetic & plastic surgery"
+    },
+    {
+      "id": "bariatric",
+      "label": "Weight-loss surgery"
+    },
+    {
+      "id": "dermatology",
+      "label": "Dermatology"
+    },
+    {
+      "id": "endocrinology",
+      "label": "Endocrinology & diabetes"
+    },
+    {
+      "id": "pulmonology",
+      "label": "Lung & respiratory care"
+    },
+    {
+      "id": "rehabilitation",
+      "label": "Rehabilitation"
+    },
+    {
+      "id": "general-surgery",
+      "label": "General surgery"
+    }
+  ],
+  "hospitals": [
+    {
+      "id": "medanta-gurugram",
+      "name": "Medanta - The Medicity",
+      "country": "IN",
+      "city": "Gurugram",
+      "address": "Medanta - The Medicity, Sector 38, Gurugram, Haryana, India",
+      "lat": null,
+      "lng": null,
+      "airport": "DEL",
+      "website": "https://www.medanta.org",
+      "internationalPage": "https://www.medanta.org/international-patient/kenya",
+      "doctorsUrl": null,
+      "phone": null,
+      "whatsapp": "+918796776910",
+      "email": "internationalservices@medanta.org",
+      "contactNote": null,
+      "specialties": [
+        "cardiology",
+        "oncology",
+        "transplant",
+        "urology",
+        "orthopedics",
+        "neurology"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH",
+        "NABL"
+      ],
+      "summary": "Ranked first in India by Newsweek for 2026. Large multi-specialty campus near Delhi with heart, cancer, transplant and robotic surgery institutes.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 90.9,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        },
+        {
+          "source": "MediGence",
+          "score": 4.3,
+          "scale": 5,
+          "reviewCount": 11778,
+          "asOf": "2026-12",
+          "url": "https://medigence.com/clinics/all/all/india"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 3.8,
+          "scale": 5,
+          "reviewCount": 69,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.medanta.org/international-patient/kenya",
+        "whatsapp": "https://www.medanta.org/international-patient/kenya",
+        "email": "https://www.medanta.org/international-patient/kenya",
+        "specialties": "https://www.medanta.org/international-patient/kenya",
+        "accreditations": "https://www.vaidam.com/hospitals/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "apollo-chennai-greams-road",
+      "name": "Apollo Hospitals, Greams Road",
+      "country": "IN",
+      "city": "Chennai",
+      "address": "21, Greams Lane, Off Greams Road, Chennai 600006, Tamil Nadu, India",
+      "lat": null,
+      "lng": null,
+      "airport": "MAA",
+      "website": "https://www.apollohospitals.com",
+      "internationalPage": "https://apollohospitals.com/international-patient-services/chennai",
+      "doctorsUrl": null,
+      "phone": "+914043441066",
+      "whatsapp": null,
+      "email": "internationalcare@apollohospitals.com",
+      "contactNote": "Phone and email are Apollo's group international patient desk.",
+      "specialties": [
+        "bariatric",
+        "cardiology",
+        "ent",
+        "gastroenterology",
+        "urology",
+        "neurology",
+        "oncology",
+        "orthopedics",
+        "pulmonology",
+        "transplant",
+        "obgyn",
+        "pediatrics",
+        "cosmetic"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH"
+      ],
+      "summary": "Flagship of the Apollo group, with dedicated cancer and children's hospitals in the same city.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 76.95,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.7,
+          "scale": 5,
+          "reviewCount": 125,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://apollohospitals.com/international-patient-services/chennai",
+        "phone": "https://apollohospitals.com/international-patient-services/",
+        "email": "https://apollohospitals.com/international-patient-services/",
+        "specialties": "https://apollohospitals.com/international-patient-services/",
+        "accreditations": "https://www.vaidam.com/hospitals/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "apollo-delhi-indraprastha",
+      "name": "Indraprastha Apollo Hospital",
+      "country": "IN",
+      "city": "New Delhi",
+      "address": "Sarita Vihar, Delhi Mathura Road, New Delhi 110076, India",
+      "lat": null,
+      "lng": null,
+      "airport": "DEL",
+      "website": "https://www.apollohospitals.com",
+      "internationalPage": "https://apollohospitals.com/international-patient-services/delhi",
+      "doctorsUrl": null,
+      "phone": "+914043441066",
+      "whatsapp": "+919701504391",
+      "email": "internationalcare@apollohospitals.com",
+      "contactNote": "Phone and email are Apollo's group international patient desk.",
+      "specialties": [
+        "bariatric",
+        "cardiology",
+        "ent",
+        "gastroenterology",
+        "urology",
+        "neurology",
+        "oncology",
+        "orthopedics",
+        "pulmonology",
+        "transplant",
+        "obgyn",
+        "pediatrics",
+        "cosmetic"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABL"
+      ],
+      "summary": "Apollo's Delhi hospital, with a long record of JCI accreditation and more than 50 specialties.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 71.88,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        },
+        {
+          "source": "MediGence",
+          "score": 4.7,
+          "scale": 5,
+          "reviewCount": 15291,
+          "asOf": "2026-12",
+          "url": "https://medigence.com/clinics/all/all/india"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.3,
+          "scale": 5,
+          "reviewCount": 86,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://apollohospitals.com/international-patient-services/delhi",
+        "phone": "https://www.apollohospitals.com/region/delhi/?p=91",
+        "whatsapp": "https://www.apollohospitals.com/delhi/location-map/",
+        "email": "https://www.apollohospitals.com/region/delhi/?p=91",
+        "specialties": "https://www.apollohospitals.com/region/delhi/?p=91",
+        "accreditations": "https://www.vaidam.com/hospitals/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "apollo-hyderabad-jubilee-hills",
+      "name": "Apollo Hospitals, Jubilee Hills",
+      "country": "IN",
+      "city": "Hyderabad",
+      "address": "Jubilee Hills, Hyderabad, Telangana, India",
+      "lat": null,
+      "lng": null,
+      "airport": "HYD",
+      "website": "https://www.apollohospitals.com",
+      "internationalPage": "https://apollohospitals.com/international-patient-services/",
+      "doctorsUrl": null,
+      "phone": "+914043441066",
+      "whatsapp": null,
+      "email": "internationalcare@apollohospitals.com",
+      "contactNote": "Phone and email are Apollo's group international patient desk.",
+      "specialties": [
+        "bariatric",
+        "cardiology",
+        "ent",
+        "gastroenterology",
+        "urology",
+        "neurology",
+        "oncology",
+        "orthopedics",
+        "pulmonology",
+        "transplant",
+        "obgyn",
+        "pediatrics",
+        "cosmetic",
+        "endocrinology",
+        "general-surgery"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "Apollo's Hyderabad hospital, covering heart, cancer, orthopedic and transplant care.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 67.71,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        },
+        {
+          "source": "MediGence",
+          "score": 4.8,
+          "scale": 5,
+          "reviewCount": 36817,
+          "asOf": "2026-12",
+          "url": "https://medigence.com/clinics/all/all/india"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.1,
+          "scale": 5,
+          "reviewCount": 44,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.vaidam.com/hospital/apollo-hospitals-hyderabad",
+        "phone": "https://apollohospitals.com/international-patient-services/",
+        "email": "https://apollohospitals.com/international-patient-services/",
+        "specialties": "https://www.vaidam.com/hospital/apollo-hospitals-hyderabad",
+        "accreditations": "https://www.vaidam.com/hospitals/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "fortis-memorial-gurugram",
+      "name": "Fortis Memorial Research Institute",
+      "country": "IN",
+      "city": "Gurugram",
+      "address": "Sector 44, Gurugram, Haryana, India",
+      "lat": null,
+      "lng": null,
+      "airport": "DEL",
+      "website": "https://www.fortishealthcare.com",
+      "internationalPage": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-memorial-research-institute-gurgaon",
+      "doctorsUrl": null,
+      "phone": "+918800828010",
+      "whatsapp": "+918800828010",
+      "email": null,
+      "contactNote": "Fortis also lists information centers in Nairobi, Mombasa, Nakuru, Eldoret, Douala and Kano on its international patients page.",
+      "specialties": [
+        "cardiology",
+        "oncology",
+        "endocrinology",
+        "general-surgery",
+        "gastroenterology",
+        "urology",
+        "fertility",
+        "cosmetic",
+        "neurology",
+        "orthopedics",
+        "obgyn",
+        "transplant"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH",
+        "NABL"
+      ],
+      "summary": "Fortis flagship near Delhi airport, strong in cancer, bone marrow transplant, heart and neurosciences.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 71.87,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.3,
+          "scale": 5,
+          "reviewCount": 32,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [
+        {
+          "name": "Dr. Vedant Kabra",
+          "specialty": "oncology",
+          "title": "Principal Director, Surgical Oncology",
+          "url": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-memorial-research-institute-gurgaon"
+        },
+        {
+          "name": "Dr. Nitesh Rohatgi",
+          "specialty": "oncology",
+          "title": "Vice Chairman, Medical Oncology",
+          "url": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-memorial-research-institute-gurgaon"
+        },
+        {
+          "name": "Dr. Gourdas Choudhuri",
+          "specialty": "gastroenterology",
+          "title": "Chairman, Gastroenterology",
+          "url": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-memorial-research-institute-gurgaon"
+        },
+        {
+          "name": "Dr. Ajay Kumar Kriplani",
+          "specialty": "bariatric",
+          "title": "Chairman, GI, GI Oncology, Minimal Access & Bariatric Surgery",
+          "url": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-memorial-research-institute-gurgaon"
+        },
+        {
+          "name": "Dr. Rinkesh Kumar Bansal",
+          "specialty": "gastroenterology",
+          "title": "Director & Unit Head, Gastroenterology",
+          "url": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-memorial-research-institute-gurgaon"
+        }
+      ],
+      "sources": {
+        "address": "https://www.fortishealthcare.com/International-patients",
+        "phone": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-memorial-research-institute-gurgaon",
+        "whatsapp": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-memorial-research-institute-gurgaon",
+        "specialties": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-memorial-research-institute-gurgaon",
+        "accreditations": "https://www.vaidam.com/hospitals/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "fortis-escorts-heart-delhi",
+      "name": "Fortis Escorts Heart Institute",
+      "country": "IN",
+      "city": "New Delhi",
+      "address": "Okhla, New Delhi, India",
+      "lat": null,
+      "lng": null,
+      "airport": "DEL",
+      "website": "https://www.fortishealthcare.com",
+      "internationalPage": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-escorts-heart-institute-new-delhi",
+      "doctorsUrl": null,
+      "phone": "+918800828010",
+      "whatsapp": "+918800828010",
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "cardiology",
+        "pediatrics",
+        "neurology",
+        "oncology",
+        "gastroenterology",
+        "obgyn",
+        "general-surgery",
+        "orthopedics",
+        "transplant"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH",
+        "NABL"
+      ],
+      "summary": "Heart specialist hospital covering bypass, interventional cardiology, heart transplant and children's heart surgery.",
+      "ratings": [
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.5,
+          "scale": 5,
+          "reviewCount": 24,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-escorts-heart-institute-new-delhi",
+        "phone": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-escorts-heart-institute-new-delhi",
+        "whatsapp": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-escorts-heart-institute-new-delhi",
+        "specialties": "https://www.fortishealthcare.com/international-patients/hospitals/fortis-escorts-heart-institute-new-delhi",
+        "accreditations": "https://www.vaidam.com/hospitals/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "max-saket-delhi",
+      "name": "Max Super Speciality Hospital, Saket",
+      "country": "IN",
+      "city": "New Delhi",
+      "address": "Press Enclave Road, Mandir Marg, Saket Institutional Area, Saket, New Delhi, India",
+      "lat": null,
+      "lng": null,
+      "airport": "DEL",
+      "website": "https://www.maxhealthcare.in",
+      "internationalPage": "https://www.maxhealthcare.in/international/en",
+      "doctorsUrl": null,
+      "phone": "+919268880303",
+      "whatsapp": "+919268880303",
+      "email": "int.query@maxhealthcare.com",
+      "contactNote": "Max also has patient assistance centers in Lagos (+234 9115637018) and Nairobi (+254 782606061).",
+      "specialties": [
+        "cardiology",
+        "oncology",
+        "transplant",
+        "general-surgery",
+        "bariatric"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH"
+      ],
+      "summary": "Max Healthcare's South Delhi flagship, focused on heart, cancer and transplant care, with offices in Lagos and Nairobi.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 72.77,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 3.8,
+          "scale": 5,
+          "reviewCount": 49,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://maxhealthcare.in/hospital-network/max-super-speciality-hospital-saket",
+        "phone": "https://www.maxhealthcare.in/international/en/contact-us",
+        "whatsapp": "https://www.maxhealthcare.in/international/en/contact-us",
+        "email": "https://www.maxhealthcare.in/international/en/contact-us",
+        "specialties": "https://maxhealthcare.in/hospital-network/max-super-speciality-hospital-saket",
+        "accreditations": "https://www.vaidam.com/hospitals/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "blk-max-delhi",
+      "name": "BLK-Max Super Speciality Hospital",
+      "country": "IN",
+      "city": "New Delhi",
+      "address": "Pusa Road, Rajinder Nagar, New Delhi 110005, India",
+      "lat": null,
+      "lng": null,
+      "airport": "DEL",
+      "website": "https://www.blkmaxhospital.com",
+      "internationalPage": "https://www.maxhealthcare.in/international/en",
+      "doctorsUrl": null,
+      "phone": "+919268880303",
+      "whatsapp": "+919268880303",
+      "email": "int.query@maxhealthcare.com",
+      "contactNote": "Max also has patient assistance centers in Lagos (+234 9115637018) and Nairobi (+254 782606061).",
+      "specialties": [
+        "oncology",
+        "transplant",
+        "cardiology",
+        "neurology",
+        "gastroenterology",
+        "urology",
+        "orthopedics"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH"
+      ],
+      "summary": "Central Delhi hospital known for its cancer center, bone marrow transplant and liver transplant programs.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 64.63,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        },
+        {
+          "source": "MediGence",
+          "score": 4.6,
+          "scale": 5,
+          "reviewCount": 19079,
+          "asOf": "2026-12",
+          "url": "https://medigence.com/clinics/all/all/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.maxhealthcare.in/hospital-network/blk-max-super-speciality-hospital-delhi",
+        "phone": "https://www.maxhealthcare.in/international/en/contact-us",
+        "whatsapp": "https://www.maxhealthcare.in/international/en/contact-us",
+        "email": "https://www.maxhealthcare.in/international/en/contact-us",
+        "specialties": "https://www.maxhealthcare.in/hospital-network/blk-max-super-speciality-hospital-delhi",
+        "accreditations": "https://medigence.com/clinics/all/all/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "artemis-gurugram",
+      "name": "Artemis Hospital",
+      "country": "IN",
+      "city": "Gurugram",
+      "address": "Artemis Hospital, Sector 51, Gurugram, Haryana 122001, India",
+      "lat": null,
+      "lng": null,
+      "airport": "DEL",
+      "website": "https://www.artemishospitals.com",
+      "internationalPage": "https://www.artemishospitals.com/international-patients",
+      "doctorsUrl": null,
+      "phone": "+911244511111",
+      "whatsapp": "+919800400498",
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "oncology",
+        "cosmetic",
+        "dermatology",
+        "obgyn",
+        "urology",
+        "cardiology",
+        "pediatrics",
+        "neurology",
+        "orthopedics",
+        "endocrinology",
+        "pulmonology",
+        "ent",
+        "ophthalmology",
+        "gastroenterology"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH"
+      ],
+      "summary": "The first JCI and NABH accredited super-specialty hospital in Gurugram, with a dedicated international patient team.",
+      "ratings": [
+        {
+          "source": "MediGence",
+          "score": 4.3,
+          "scale": 5,
+          "reviewCount": 6875,
+          "asOf": "2026-12",
+          "url": "https://medigence.com/clinics/all/all/india"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.9,
+          "scale": 5,
+          "reviewCount": 64,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.artemishospitals.com/international-patients",
+        "phone": "https://www.artemishospitals.com/international-patients",
+        "whatsapp": "https://www.artemishospitals.com/international-patients",
+        "specialties": "https://www.artemishospitals.com/international-patients",
+        "accreditations": "https://www.vaidam.com/hospitals/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "kokilaben-mumbai",
+      "name": "Kokilaben Dhirubhai Ambani Hospital",
+      "country": "IN",
+      "city": "Mumbai",
+      "address": "Rao Saheb Achutrao Patwardhan Marg, Four Bungalows, Andheri (West), Mumbai 400053, India",
+      "lat": null,
+      "lng": null,
+      "airport": "BOM",
+      "website": "https://www.kokilabenhospital.com",
+      "internationalPage": "https://kokilabenhospital.com/patients/internationalpatients/FAQs.html",
+      "doctorsUrl": null,
+      "phone": "+912242696969",
+      "whatsapp": null,
+      "email": "internationalpatient.kh@kokilabenhospital.com",
+      "contactNote": null,
+      "specialties": [
+        "bariatric",
+        "dental",
+        "dermatology",
+        "endocrinology",
+        "ent",
+        "fertility",
+        "gastroenterology",
+        "general-surgery",
+        "obgyn",
+        "ophthalmology",
+        "cosmetic",
+        "pulmonology",
+        "urology",
+        "cardiology",
+        "oncology",
+        "neurology",
+        "orthopedics",
+        "transplant",
+        "pediatrics"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH",
+        "NABL"
+      ],
+      "summary": "Newsweek's top-ranked Mumbai hospital for 2026, covering almost every specialty including dental and IVF.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 78.94,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 3.5,
+          "scale": 5,
+          "reviewCount": 77,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://consmumbai.esteri.it/wp-content/uploads/2023/05/Lista-Ospedali.pdf",
+        "phone": "https://kokilabenhospital.com/patients/internationalpatients/FAQs.html",
+        "email": "https://kokilabenhospital.com/patients/internationalpatients/FAQs.html",
+        "specialties": "https://kokilabenhospital.com/patients/internationalpatients/FAQs.html",
+        "accreditations": "https://www.vaidam.com/hospitals/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "manipal-old-airport-road-bengaluru",
+      "name": "Manipal Hospital, Old Airport Road",
+      "country": "IN",
+      "city": "Bengaluru",
+      "address": "98, HAL Old Airport Road, Kodihalli, Bengaluru, Karnataka 560017, India",
+      "lat": null,
+      "lng": null,
+      "airport": "BLR",
+      "website": "https://www.manipalhospitals.com/oldairportroad/",
+      "internationalPage": "https://www.manipalhospitalsglobal.com",
+      "doctorsUrl": "https://www.manipalhospitals.com/oldairportroad/doctors-list",
+      "phone": "+918022221111",
+      "whatsapp": "+916366559370",
+      "email": "info@manipalhospitals.com",
+      "contactNote": "The WhatsApp number is Manipal's automated assistant.",
+      "specialties": [
+        "orthopedics",
+        "bariatric",
+        "cardiology",
+        "neurology",
+        "oncology",
+        "pediatrics"
+      ],
+      "accreditations": [
+        "NABH",
+        "NABL"
+      ],
+      "summary": "Manipal's Bengaluru flagship, with robotic spine and joint surgery, heart, neurology and cancer care.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 68.38,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 3.7,
+          "scale": 5,
+          "reviewCount": 55,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.manipalhospitals.com/oldairportroad/contact-us/",
+        "phone": "https://www.manipalhospitals.com/oldairportroad/contact-us/",
+        "whatsapp": "https://www.manipalhospitals.com/oldairportroad/contact-us/",
+        "email": "https://www.manipalhospitals.com/oldairportroad/contact-us/",
+        "specialties": "https://www.manipalhospitals.com/oldairportroad/contact-us/",
+        "accreditations": "https://www.vaidam.com/hospitals/india"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "narayana-health-city-bengaluru",
+      "name": "Narayana Health City (Institute of Cardiac Sciences)",
+      "country": "IN",
+      "city": "Bengaluru",
+      "address": "258/A, Bommasandra Industrial Area, Anekal Taluk, Hosur Road, Bengaluru, Karnataka 560099, India",
+      "lat": null,
+      "lng": null,
+      "airport": "BLR",
+      "website": "https://www.narayanahealth.org",
+      "internationalPage": "https://www.narayanahealth.org/hospitals-clinics/bangalore/narayana-health-city-international-wing",
+      "doctorsUrl": null,
+      "phone": "+918069266140",
+      "whatsapp": null,
+      "email": "info.nics@narayanahealth.org",
+      "contactNote": null,
+      "specialties": [
+        "cardiology",
+        "pediatrics",
+        "oncology",
+        "gastroenterology",
+        "orthopedics",
+        "transplant",
+        "urology"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH"
+      ],
+      "summary": "Major heart hospital for adults and children, including congenital heart surgery and heart transplant.",
+      "ratings": [
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.8,
+          "scale": 5,
+          "reviewCount": 23063,
+          "asOf": "2026-10",
+          "url": "https://vaidam.com/hospital/narayana-institute-cardiac-sciences-bangalore"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.narayanahealth.org/hospitals/bangalore/narayana-institute-cardiac-sciences-bommasandra",
+        "phone": "https://www.narayanahealth.org/hospitals/bangalore/narayana-institute-cardiac-sciences-bommasandra",
+        "email": "https://www.narayanahealth.org/hospitals/bangalore/narayana-institute-cardiac-sciences-bommasandra",
+        "specialties": "https://www.narayanahealth.org/hospitals-clinics/bangalore/narayana-health-city-international-wing",
+        "accreditations": "https://www.narayanahealth.org/hospitals/bangalore/narayana-institute-cardiac-sciences-bommasandra"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "aster-medcity-kochi",
+      "name": "Aster Medcity",
+      "country": "IN",
+      "city": "Kochi",
+      "address": "Kuttisahib Road, Cheranelloor, South Chittoor, Kochi, Kerala 682027, India",
+      "lat": null,
+      "lng": null,
+      "airport": "COK",
+      "website": "https://www.asterhospitals.in",
+      "internationalPage": "https://www.asterhospitals.in/hospitals/aster-medcity-kochi/international-patients",
+      "doctorsUrl": null,
+      "phone": "+914846699903",
+      "whatsapp": "+918111998114",
+      "email": "int.medcity@asterhospital.in",
+      "contactNote": null,
+      "specialties": [
+        "cardiology",
+        "neurology",
+        "oncology",
+        "orthopedics",
+        "urology",
+        "pediatrics"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH",
+        "NABL"
+      ],
+      "summary": "Large Kerala hospital with in-house translators and a dedicated international patient desk.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 68.23,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://asterhospitals.in/hospitals/aster-cmi-bangalore/international-patients",
+        "phone": "https://www.asterhospitals.in/hospitals/aster-medcity-kochi/international-patients",
+        "whatsapp": "https://www.asterhospitals.in/hospitals/aster-medcity-kochi/international-patients",
+        "email": "https://www.asterhospitals.in/hospitals/aster-medcity-kochi/international-patients",
+        "specialties": "https://www.asterhospitals.in/hospitals/aster-medcity-kochi/international-patients",
+        "accreditations": "https://www.asterhospitals.in/hospitals/aster-medcity-kochi/international-patients"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "yashoda-somajiguda-hyderabad",
+      "name": "Yashoda Hospitals, Somajiguda",
+      "country": "IN",
+      "city": "Hyderabad",
+      "address": "Somajiguda, Hyderabad, Telangana, India",
+      "lat": null,
+      "lng": null,
+      "airport": "HYD",
+      "website": "https://www.yashodahospitals.com",
+      "internationalPage": "https://yashodahospitals.com/international-patient",
+      "doctorsUrl": null,
+      "phone": "+918065906200",
+      "whatsapp": "+917337070707",
+      "email": null,
+      "contactNote": "Contacts are for the Yashoda group international desk.",
+      "specialties": [
+        "bariatric",
+        "cardiology",
+        "dermatology",
+        "endocrinology",
+        "ent",
+        "gastroenterology",
+        "obgyn",
+        "transplant",
+        "neurology",
+        "oncology",
+        "ophthalmology",
+        "orthopedics",
+        "pediatrics",
+        "cosmetic",
+        "pulmonology",
+        "urology"
+      ],
+      "accreditations": [
+        "NABH",
+        "NABL"
+      ],
+      "summary": "Hyderabad group with kidney, liver, lung and multi-organ transplant programs and robotic surgery.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 65.02,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india",
+        "phone": "https://yashodahospitals.com/international-patient",
+        "whatsapp": "https://yashodahospitals.com/international-patient",
+        "specialties": "https://yashodahospitals.com/international-patient",
+        "accreditations": "https://yashodahospitals.com/international-patient"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "tata-memorial-mumbai",
+      "name": "Tata Memorial Hospital",
+      "country": "IN",
+      "city": "Mumbai",
+      "address": null,
+      "lat": null,
+      "lng": null,
+      "airport": "BOM",
+      "website": "https://tmc.gov.in",
+      "internationalPage": "https://tmc.gov.in/IPA",
+      "doctorsUrl": null,
+      "phone": "+912224177136",
+      "whatsapp": null,
+      "email": "internationalpatients.tmh@tmc.gov.in",
+      "contactNote": null,
+      "specialties": [
+        "oncology"
+      ],
+      "accreditations": [],
+      "summary": "India's leading public cancer center, with an international patient office.",
+      "ratings": [
+        {
+          "source": "Brand Finance brand strength index 2026",
+          "score": 77.0,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://static.brandirectory.com/reports/brand-finance-global-top-250-hospitals-2026-without-spotlight.pdf"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "phone": "https://tmc.gov.in/IPA",
+        "email": "https://tmc.gov.in/IPA",
+        "specialties": "https://tmc.gov.in/IPA"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "mgm-healthcare-chennai",
+      "name": "MGM Healthcare",
+      "country": "IN",
+      "city": "Chennai",
+      "address": "No 72, Old No 54, Nelson Manickam Road, Aminjikarai, Chennai 600029, India",
+      "lat": null,
+      "lng": null,
+      "airport": "MAA",
+      "website": "https://mgmhealthcare.in",
+      "internationalPage": "https://mgmhealthcare.in/plan-your-visit/your-patient-relations-team/",
+      "doctorsUrl": null,
+      "phone": "+914445272727",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "cardiology",
+        "gastroenterology",
+        "bariatric",
+        "transplant",
+        "neurology",
+        "obgyn",
+        "orthopedics",
+        "urology",
+        "ent",
+        "cosmetic",
+        "dermatology",
+        "dental",
+        "ophthalmology",
+        "pulmonology",
+        "rehabilitation",
+        "pediatrics",
+        "fertility",
+        "oncology"
+      ],
+      "accreditations": [
+        "JCI",
+        "NABH"
+      ],
+      "summary": "Chennai hospital with a strong heart and lung transplant program, plus IVF and dental surgery.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 64.41,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://rankings.newsweek.com/worlds-best-hospitals-2026/india"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 3.7,
+          "scale": 5,
+          "reviewCount": 34,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/india"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://mgmhealthcare.in/plan-your-visit/your-patient-relations-team/",
+        "phone": "https://mgmhealthcare.in/plan-your-visit/your-patient-relations-team/",
+        "specialties": "https://mgmhealthcare.in/plan-your-visit/your-patient-relations-team/",
+        "accreditations": "https://mgmhealthcare.in/plan-your-visit/your-patient-relations-team/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "miot-international-chennai",
+      "name": "MIOT International",
+      "country": "IN",
+      "city": "Chennai",
+      "address": "4/112, Mount Poonamallee Road, Manapakkam, Chennai 600089, Tamil Nadu, India",
+      "lat": null,
+      "lng": null,
+      "airport": "MAA",
+      "website": "https://www.miotinternational.com",
+      "internationalPage": "https://www.miotinternational.com/ipc/",
+      "doctorsUrl": null,
+      "phone": "+914442002288",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "orthopedics",
+        "cardiology",
+        "gastroenterology",
+        "urology",
+        "oncology",
+        "transplant",
+        "neurology",
+        "endocrinology",
+        "pulmonology",
+        "dermatology",
+        "cosmetic",
+        "obgyn",
+        "pediatrics",
+        "ent",
+        "ophthalmology",
+        "dental"
+      ],
+      "accreditations": [
+        "NABH",
+        "NABL"
+      ],
+      "summary": "Chennai hospital best known for joint replacement and orthopedics, with a dedicated international patient center.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.miotinternational.com/ipc/",
+        "phone": "https://www.miotinternational.com/ipc/",
+        "specialties": "https://www.miotinternational.com/ipc/",
+        "accreditations": "https://www.miotinternational.com/ipc/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "amrita-faridabad",
+      "name": "Amrita Hospital, Faridabad",
+      "country": "IN",
+      "city": "Faridabad",
+      "address": "Mata Amritanandamayi Marg, Sector 88, Faridabad, Haryana 121014, India",
+      "lat": null,
+      "lng": null,
+      "airport": "DEL",
+      "website": "https://www.amritahospitals.org/faridabad/home",
+      "internationalPage": "https://www.amritahospitals.org/faridabad/international-patients",
+      "doctorsUrl": null,
+      "phone": "+918595523202",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "cardiology",
+        "general-surgery",
+        "cosmetic",
+        "urology",
+        "ent",
+        "orthopedics",
+        "gastroenterology",
+        "obgyn",
+        "neurology",
+        "oncology",
+        "pulmonology",
+        "transplant",
+        "pediatrics"
+      ],
+      "accreditations": [
+        "NABH",
+        "NABL"
+      ],
+      "summary": "Large multi-specialty hospital near Delhi run by the Amrita group.",
+      "ratings": [
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.5,
+          "scale": 5,
+          "reviewCount": 14,
+          "asOf": "2026-10",
+          "url": "https://vaidam.com/hospital/amrita-hospital-faridabad"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.amritahospitals.org/faridabad/international-patients",
+        "phone": "https://www.amritahospitals.org/faridabad/international-patients",
+        "specialties": "https://vaidam.com/hospital/amrita-hospital-faridabad",
+        "accreditations": "https://vaidam.com/hospital/amrita-hospital-faridabad"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "sankara-nethralaya-chennai",
+      "name": "Sankara Nethralaya",
+      "country": "IN",
+      "city": "Chennai",
+      "address": null,
+      "lat": null,
+      "lng": null,
+      "airport": "MAA",
+      "website": "https://www.sankaranethralaya.org",
+      "internationalPage": "https://sankaranethralaya.org/international-patients-care.html",
+      "doctorsUrl": null,
+      "phone": "+914442271817",
+      "whatsapp": null,
+      "email": "ips@snmail.org",
+      "contactNote": null,
+      "specialties": [
+        "ophthalmology"
+      ],
+      "accreditations": [],
+      "summary": "Specialist eye hospital with a dedicated international patient service.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "phone": "https://sankaranethralaya.org/international-patients-care.html",
+        "email": "https://sankaranethralaya.org/international-patients-care.html",
+        "specialties": "https://sankaranethralaya.org/international-patients-care.html"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "acibadem-maslak-istanbul",
+      "name": "Acıbadem Maslak Hospital",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "Büyükdere Cad. No:40, Maslak, Sarıyer, Istanbul 34457, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://www.acibadem.com.tr/en/",
+      "internationalPage": "https://www.acibademinternational.com/hospital/maslak/",
+      "doctorsUrl": null,
+      "phone": "+902123044444",
+      "whatsapp": "+905369048262",
+      "email": null,
+      "contactNote": "WhatsApp is the Acıbadem group's international patient line.",
+      "specialties": [
+        "cardiology",
+        "dental",
+        "dermatology",
+        "endocrinology",
+        "gastroenterology",
+        "general-surgery",
+        "obgyn",
+        "oncology",
+        "neurology",
+        "ophthalmology",
+        "orthopedics",
+        "pediatrics",
+        "ent",
+        "cosmetic",
+        "pulmonology",
+        "rehabilitation",
+        "urology",
+        "fertility",
+        "transplant"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "Acıbadem's flagship for cancer, radiotherapy, neuroscience, heart and IVF.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 76.46,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.acibademinternational.com/hospital/maslak/",
+        "phone": "https://www.acibademinternational.com/hospital/maslak/",
+        "whatsapp": "https://www.acibademinternational.com/hospital/maslak/",
+        "specialties": "https://www.acibademinternational.com/hospital/maslak/",
+        "accreditations": "https://www.acibademinternational.com/hospital/maslak/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "acibadem-altunizade-istanbul",
+      "name": "Acıbadem Altunizade Hospital",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "Altunizade Mah. Yurtcan Sok. No:1, Üsküdar, Istanbul, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "SAW",
+      "website": "https://www.acibadem.com.tr/en/",
+      "internationalPage": "https://acibademinternational.com/hospital/altunizade/",
+      "doctorsUrl": null,
+      "phone": "+902166494444",
+      "whatsapp": "+905369048262",
+      "email": null,
+      "contactNote": "WhatsApp is the Acıbadem group's international patient line.",
+      "specialties": [
+        "cardiology",
+        "dental",
+        "dermatology",
+        "endocrinology",
+        "gastroenterology",
+        "general-surgery",
+        "obgyn",
+        "oncology",
+        "neurology",
+        "ophthalmology",
+        "orthopedics",
+        "pediatrics",
+        "ent",
+        "cosmetic",
+        "pulmonology",
+        "rehabilitation",
+        "urology",
+        "bariatric"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "Asian-side Istanbul hospital with Gamma Knife, robotic surgery and bariatric surgery.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 79.19,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://acibademinternational.com/hospital/altunizade/",
+        "phone": "https://acibademinternational.com/hospital/altunizade/",
+        "whatsapp": "https://acibademinternational.com/hospital/altunizade/",
+        "specialties": "https://acibademinternational.com/hospital/altunizade/",
+        "accreditations": "https://acibademinternational.com/hospital/altunizade/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "acibadem-international-istanbul",
+      "name": "Acıbadem International Hospital",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "İstanbul Cad. No:82, Yeşilköy, Bakırköy, Istanbul, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://www.acibadem.com.tr/en/",
+      "internationalPage": "https://acibademinternational.com/hospital/international-hospital/",
+      "doctorsUrl": null,
+      "phone": "+902124684444",
+      "whatsapp": "+905369048262",
+      "email": null,
+      "contactNote": "WhatsApp is the Acıbadem group's international patient line.",
+      "specialties": [
+        "cardiology",
+        "dental",
+        "dermatology",
+        "endocrinology",
+        "gastroenterology",
+        "general-surgery",
+        "obgyn",
+        "oncology",
+        "neurology",
+        "ophthalmology",
+        "orthopedics",
+        "pediatrics",
+        "ent",
+        "cosmetic",
+        "pulmonology",
+        "rehabilitation",
+        "urology"
+      ],
+      "accreditations": [],
+      "summary": "Acıbadem hospital in Yeşilköy on the European side, set up around international patients.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 79.66,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
+        },
+        {
+          "source": "MediGence",
+          "score": 4.6,
+          "scale": 5,
+          "reviewCount": 1263,
+          "asOf": "2026-12",
+          "url": "https://medigence.com/clinics/all/all/turkey"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://acibademinternational.com/hospital/international-hospital/",
+        "phone": "https://acibademinternational.com/hospital/international-hospital/",
+        "whatsapp": "https://acibademinternational.com/hospital/international-hospital/",
+        "specialties": "https://acibademinternational.com/hospital/international-hospital/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "anadolu-medical-center-gebze",
+      "name": "Anadolu Medical Center",
+      "country": "TR",
+      "city": "Gebze",
+      "address": "Cumhuriyet Mahallesi 2255 Sokak No 3, Gebze 41400, Kocaeli, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "SAW",
+      "website": "https://www.anadolumedicalcenter.com",
+      "internationalPage": "https://www.anadolumedicalcenter.com/patient-guide/international-patient-services",
+      "doctorsUrl": null,
+      "phone": "+902626794103",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": "The phone number is the English-language international line. French speakers can call +90 262 678 28 13.",
+      "specialties": [
+        "oncology",
+        "transplant",
+        "cardiology",
+        "fertility",
+        "general-surgery"
+      ],
+      "accreditations": [
+        "JCI",
+        "OECI",
+        "ESMO",
+        "Planetree Gold"
+      ],
+      "summary": "Cancer-focused hospital near Istanbul, with bone marrow transplant, CyberKnife and French and English speaking lines.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 82.1,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.anadolumedicalcenter.com/health-center/gebze",
+        "phone": "https://www.anadolumedicalcenter.com/patient-guide/international-patient-services",
+        "specialties": "https://www.anadolumedicalcenter.com/patient-guide/international-patient-services",
+        "accreditations": "https://www.anadolumedicalcenter.com/health-center/gebze"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "koc-university-hospital-istanbul",
+      "name": "Koç University Hospital",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "Maltepe Mahallesi, Davutpaşa Caddesi No:4, Topkapı, 34010 Istanbul, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://www.kuh.ku.edu.tr/en",
+      "internationalPage": "https://kochealthcare.org/ipp",
+      "doctorsUrl": null,
+      "phone": "+902124678700",
+      "whatsapp": null,
+      "email": "info@kuh.ku.edu.tr",
+      "contactNote": null,
+      "specialties": [
+        "transplant",
+        "cosmetic",
+        "ophthalmology",
+        "rehabilitation",
+        "cardiology",
+        "general-surgery",
+        "obgyn",
+        "fertility",
+        "neurology",
+        "oncology",
+        "orthopedics",
+        "urology"
+      ],
+      "accreditations": [],
+      "summary": "Ranked first in Türkiye by Newsweek for 2026. University hospital with a broad transplant program.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 91.8,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.5,
+          "scale": 5,
+          "reviewCount": 18,
+          "asOf": "2026-10",
+          "url": "https://vaidam.com/hospital/koc-university-hospital-istanbul"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.kuh.ku.edu.tr/contact",
+        "phone": "https://www.kuh.ku.edu.tr/contact",
+        "email": "https://www.kuh.ku.edu.tr/contact",
+        "specialties": "https://vaidam.com/hospital/koc-university-hospital-istanbul"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "american-hospital-istanbul",
+      "name": "American Hospital Istanbul",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "Güzelbahçe Sok. No:20, 34365 Nişantaşı, Istanbul, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://www.amerikanhastanesi.org/",
+      "internationalPage": "https://www.amerikanhastanesi.org/plan-your-visit/international-visitors",
+      "doctorsUrl": null,
+      "phone": "+902123112020",
+      "whatsapp": null,
+      "email": "international@vkfah.org",
+      "contactNote": null,
+      "specialties": [
+        "cardiology",
+        "pediatrics",
+        "neurology",
+        "orthopedics",
+        "obgyn",
+        "oncology",
+        "dermatology",
+        "ent",
+        "gastroenterology",
+        "urology"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "Long-established private hospital in central Istanbul, part of Koç Healthcare.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 78.54,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 3.7,
+          "scale": 5,
+          "reviewCount": 42,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospital/american-hospital-istanbul"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.amerikanhastanesi.org/contact-us",
+        "phone": "https://www.amerikanhastanesi.org/plan-your-visit/international-visitors",
+        "email": "https://www.amerikanhastanesi.org/plan-your-visit/international-visitors",
+        "specialties": "https://www.vaidam.com/hospital/american-hospital-istanbul",
+        "accreditations": "https://www.vaidam.com/hospital/american-hospital-istanbul"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "medicana-international-istanbul",
+      "name": "Medicana International Istanbul",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "Beylikdüzü, Istanbul, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://www.medicanainternational.com",
+      "internationalPage": "https://www.medicanainternational.com/istanbul.aspx",
+      "doctorsUrl": null,
+      "phone": "+902128677500",
+      "whatsapp": "+15182558924",
+      "email": null,
+      "contactNote": "The WhatsApp number is a US number that Medicana publishes on its international site.",
+      "specialties": [
+        "cardiology",
+        "dermatology",
+        "ent",
+        "endocrinology",
+        "gastroenterology",
+        "general-surgery",
+        "obgyn",
+        "fertility",
+        "ophthalmology",
+        "urology",
+        "oncology",
+        "transplant"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "Multi-specialty Istanbul hospital with kidney and liver transplant and IVF.",
+      "ratings": [
+        {
+          "source": "MediGence",
+          "score": 3.7,
+          "scale": 5,
+          "reviewCount": 2368,
+          "asOf": "2026-12",
+          "url": "https://medigence.com/clinics/all/all/turkey"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.7,
+          "scale": 5,
+          "reviewCount": 26,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/turkey"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.medicanainternational.com/istanbul.aspx",
+        "phone": "https://www.medicanainternational.com/istanbul.aspx",
+        "whatsapp": "https://www.medicanainternational.com/istanbul.aspx",
+        "specialties": "https://www.medicanainternational.com/istanbul.aspx",
+        "accreditations": "https://www.vaidam.com/hospitals/turkey"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "vm-medical-park-pendik-istanbul",
+      "name": "VM Medical Park Pendik",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "Fevzi Çakmak Mahallesi, Eski Karakol Sk. No:9, 34899 Pendik, Istanbul, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "SAW",
+      "website": "https://medicalparkinternational.com",
+      "internationalPage": "https://medicalparkinternational.com/international-patient-services-center",
+      "doctorsUrl": null,
+      "phone": "+902122271100",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": "Phone is the Medical Park group's international patient center. English line: +90 530 174 41 42. French line: +90 554 588 48 33.",
+      "specialties": [
+        "cardiology",
+        "neurology",
+        "obgyn",
+        "general-surgery",
+        "pediatrics",
+        "oncology",
+        "dermatology",
+        "ophthalmology",
+        "rehabilitation",
+        "pulmonology",
+        "dental"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "Medical Park group hospital close to Sabiha Gökçen airport, with English and French patient coordinators.",
+      "ratings": [
+        {
+          "source": "Vaidam patient reviews",
+          "score": 4.5,
+          "scale": 5,
+          "reviewCount": 15,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospitals/turkey"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://medicalparkinternational.com/vm-medical-park-pendik-3434",
+        "phone": "https://medicalparkinternational.com/international-patient-services-center",
+        "specialties": "https://medicalparkinternational.com/vm-medical-park-pendik-3434",
+        "accreditations": "https://www.vaidam.com/hospitals/turkey"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "pumch-beijing",
+      "name": "Peking Union Medical College Hospital (International Medical Services)",
+      "country": "CN",
+      "city": "Beijing",
+      "address": "1 Shuaifuyuan, Wangfujing, Dongcheng District, Beijing, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PEK",
+      "website": "https://www.pumch.cn/en.html",
+      "internationalPage": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505728.html",
+      "doctorsUrl": null,
+      "phone": "+861069156699",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": "Press 2 for English when calling.",
+      "specialties": [
+        "general-surgery",
+        "obgyn",
+        "pediatrics",
+        "ent",
+        "dental",
+        "cardiology",
+        "gastroenterology",
+        "endocrinology",
+        "cosmetic"
+      ],
+      "accreditations": [],
+      "summary": "China's best-known general hospital, with an International Medical Services department for foreign patients.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505728.html",
+        "phone": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505728.html",
+        "specialties": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505728.html"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "peking-university-third-hospital-beijing",
+      "name": "Peking University Third Hospital (International Medical Service)",
+      "country": "CN",
+      "city": "Beijing",
+      "address": "49 North Garden Rd., Haidian District, Beijing, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PEK",
+      "website": "https://www.puh3.net.cn",
+      "internationalPage": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202510/t20251021_4234727.html",
+      "doctorsUrl": null,
+      "phone": "+8615611908308",
+      "whatsapp": null,
+      "email": "bysy@bjmu.edu.cn",
+      "contactNote": "The phone number is the English-language hotline.",
+      "specialties": [
+        "orthopedics",
+        "rehabilitation",
+        "fertility",
+        "gastroenterology",
+        "obgyn",
+        "cardiology",
+        "ophthalmology"
+      ],
+      "accreditations": [],
+      "summary": "Beijing teaching hospital noted for sports medicine, orthopedics and reproductive medicine, with an English hotline.",
+      "ratings": [
+        {
+          "source": "Brand Finance brand strength index 2026",
+          "score": 67.2,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://static.brandirectory.com/reports/brand-finance-global-top-250-hospitals-2026-without-spotlight.pdf"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202510/t20251021_4234727.html",
+        "phone": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202510/t20251021_4234727.html",
+        "email": "https://www.gov.uk/government/publications/list-of-hospitals-in-china/list-of-medical-facilities-in-china",
+        "specialties": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202510/t20251021_4234727.html"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "fuda-cancer-hospital-guangzhou",
+      "name": "Fuda Cancer Hospital",
+      "country": "CN",
+      "city": "Guangzhou",
+      "address": "No. 2 Tangde Xi Road, Tianhe District, Guangzhou, Guangdong, China",
+      "lat": null,
+      "lng": null,
+      "airport": "CAN",
+      "website": "https://en.fudahospital.com",
+      "internationalPage": "https://en.fudahospital.com",
+      "doctorsUrl": null,
+      "phone": null,
+      "whatsapp": "+8615920523797",
+      "email": null,
+      "contactNote": "Offers cryoablation, seed implantation and similar minimally invasive cancer treatments. Ask an oncologist at home whether they suit your case.",
+      "specialties": [
+        "oncology"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "Private cancer hospital that treats many international patients using minimally invasive methods.",
+      "ratings": [
+        {
+          "source": "Bookimed",
+          "score": 4.4,
+          "scale": 5,
+          "reviewCount": null,
+          "asOf": "2026-12",
+          "url": "https://health.bookimed.com/clinic/m/fuda-hospital"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://en.fudahospital.com",
+        "whatsapp": "https://en.fudahospital.com",
+        "specialties": "https://en.fudahospital.com",
+        "accreditations": "https://en.fudahospital.com"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "hku-shenzhen-hospital",
+      "name": "University of Hong Kong-Shenzhen Hospital",
+      "country": "CN",
+      "city": "Shenzhen",
+      "address": "1 Hanyuanyi Road, Futian District, Shenzhen, China",
+      "lat": null,
+      "lng": null,
+      "airport": "SZX",
+      "website": "https://www.hku-szh.org",
+      "internationalPage": "https://www.sz.gov.cn/en_szgov/life/hospitals/municipal/content/post_11220998.html",
+      "doctorsUrl": null,
+      "phone": "+8675586913333",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "fertility",
+        "oncology",
+        "cardiology",
+        "orthopedics",
+        "transplant"
+      ],
+      "accreditations": [],
+      "summary": "Public hospital managed with the University of Hong Kong, covering fertility, cancer, heart and orthopedic care.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.sz.gov.cn/en_szgov/life/hospitals/municipal/content/post_11220998.html",
+        "phone": "https://www.sz.gov.cn/en_szgov/life/hospitals/municipal/content/post_11220998.html",
+        "specialties": "https://www.sz.gov.cn/en_szgov/life/hospitals/municipal/content/post_11220998.html"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "renji-hospital-shanghai",
+      "name": "Renji Hospital (International Medical Services)",
+      "country": "CN",
+      "city": "Shanghai",
+      "address": "1F, Building 15, No 33 Beiyuan Road, Pudong New Area, Shanghai, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PVG",
+      "website": null,
+      "internationalPage": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "doctorsUrl": null,
+      "phone": "+862168383408",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "gastroenterology",
+        "cardiology",
+        "obgyn",
+        "urology"
+      ],
+      "accreditations": [],
+      "summary": "Major Shanghai teaching hospital noted for digestive, heart, kidney and women's care.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "phone": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "specialties": "https://english.shanghai.gov.cn/en-IntlMedicalServices/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "shanghai-childrens-medical-center",
+      "name": "Shanghai Children's Medical Center",
+      "country": "CN",
+      "city": "Shanghai",
+      "address": "13-14F, No 101 Beiyuan Road, Pudong New Area, Shanghai, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PVG",
+      "website": null,
+      "internationalPage": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "doctorsUrl": null,
+      "phone": "+862138626948",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "pediatrics",
+        "cardiology",
+        "oncology"
+      ],
+      "accreditations": [],
+      "summary": "Children's hospital specializing in congenital heart disease, blood disorders and childhood cancer.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "phone": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "specialties": "https://english.shanghai.gov.cn/en-IntlMedicalServices/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "shanghai-sixth-peoples-hospital",
+      "name": "Shanghai Sixth People's Hospital",
+      "country": "CN",
+      "city": "Shanghai",
+      "address": "9F, Outpatient Building 1, No 600 Yishan Road, Xuhui District, Shanghai, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PVG",
+      "website": null,
+      "internationalPage": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "doctorsUrl": null,
+      "phone": "+862124056318",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "orthopedics",
+        "endocrinology"
+      ],
+      "accreditations": [],
+      "summary": "Teaching hospital known for orthopedics, trauma surgery and diabetes care.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "phone": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "specialties": "https://english.shanghai.gov.cn/en-IntlMedicalServices/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "shanghai-ninth-peoples-hospital",
+      "name": "Shanghai Ninth People's Hospital",
+      "country": "CN",
+      "city": "Shanghai",
+      "address": "No 1908 West Gaoke Road, Pudong New Area, Shanghai, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PVG",
+      "website": null,
+      "internationalPage": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "doctorsUrl": null,
+      "phone": "+862153314069",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "cosmetic",
+        "dental",
+        "orthopedics"
+      ],
+      "accreditations": [],
+      "summary": "Leading Chinese center for plastic surgery and dental and oral care.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "phone": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "specialties": "https://english.shanghai.gov.cn/en-IntlMedicalServices/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "fudan-cancer-center-shanghai",
+      "name": "Fudan University Shanghai Cancer Center",
+      "country": "CN",
+      "city": "Shanghai",
+      "address": "No 270 Dong'an Road, Xuhui District, Shanghai, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PVG",
+      "website": null,
+      "internationalPage": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "doctorsUrl": null,
+      "phone": "+862164175590",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "oncology"
+      ],
+      "accreditations": [],
+      "summary": "Specialist cancer hospital of Fudan University, with campuses in Xuhui and Pudong.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "phone": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "specialties": "https://english.shanghai.gov.cn/en-IntlMedicalServices/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "shanghai-proton-heavy-ion-center",
+      "name": "Shanghai Proton and Heavy Ion Center",
+      "country": "CN",
+      "city": "Shanghai",
+      "address": "No 4365 Kangxin Highway, Pudong New Area, Shanghai, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PVG",
+      "website": null,
+      "internationalPage": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "doctorsUrl": null,
+      "phone": "+862138296600",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "oncology"
+      ],
+      "accreditations": [],
+      "summary": "Cancer center offering proton and heavy ion radiotherapy.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "phone": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "specialties": "https://english.shanghai.gov.cn/en-IntlMedicalServices/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "eye-ent-hospital-fudan-shanghai",
+      "name": "Eye & ENT Hospital of Fudan University",
+      "country": "CN",
+      "city": "Shanghai",
+      "address": "No 83 Fenyang Road, Xuhui District, Shanghai, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PVG",
+      "website": null,
+      "internationalPage": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "doctorsUrl": null,
+      "phone": "+862164377134",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "ophthalmology",
+        "ent"
+      ],
+      "accreditations": [],
+      "summary": "Specialist hospital for eye, ear, nose and throat care.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "phone": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+        "specialties": "https://english.shanghai.gov.cn/en-IntlMedicalServices/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "life-vincent-pallotti-cape-town",
+      "name": "Life Vincent Pallotti Hospital",
+      "country": "ZA",
+      "city": "Cape Town",
+      "address": "Alexandra Road, Pinelands, Cape Town 7405, South Africa",
+      "lat": -33.938359,
+      "lng": 18.49044,
+      "airport": "CPT",
+      "website": "https://www.lifehealthcare.co.za/hospitals/western-cape/cape-town/life-vincent-pallotti-hospital/",
+      "internationalPage": null,
+      "doctorsUrl": "https://www.lifehealthcare.co.za/our-doctors/",
+      "phone": "+27215065111",
+      "whatsapp": null,
+      "email": "general.information@lifehealthcare.co.za",
+      "contactNote": "Email is Life Healthcare's general enquiries address.",
+      "specialties": [
+        "cardiology",
+        "neurology",
+        "oncology",
+        "orthopedics",
+        "obgyn",
+        "dental"
+      ],
+      "accreditations": [],
+      "summary": "Private Cape Town hospital with a large range of specialists, including heart, cancer and orthopedic care.",
+      "ratings": [
+        {
+          "source": "Life Healthcare in-patient survey",
+          "score": 8.57,
+          "scale": 10,
+          "reviewCount": 3678,
+          "asOf": "2026-12",
+          "url": "https://www.lifehealthcare.co.za/patient-information/patient-services/patient-experience-survey/western-cape/life-vincent-pallotti-hospital/"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.lifehealthcare.co.za/hospitals/western-cape/cape-town/life-vincent-pallotti-hospital/",
+        "phone": "https://www.lifehealthcare.co.za/hospitals/western-cape/cape-town/life-vincent-pallotti-hospital/",
+        "email": "https://www.gov.uk/government/publications/south-africa-list-of-medical-facilities/south-africa-doctors",
+        "specialties": "https://www.lifehealthcare.co.za/hospitals/western-cape/cape-town/life-vincent-pallotti-hospital/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "life-kingsbury-cape-town",
+      "name": "Life Kingsbury Hospital",
+      "country": "ZA",
+      "city": "Cape Town",
+      "address": "Wilderness Road, Claremont, Cape Town 7708, South Africa",
+      "lat": -33.980201,
+      "lng": 18.467197,
+      "airport": "CPT",
+      "website": "https://www.lifehealthcare.co.za/hospitals/western-cape/cape-town/life-kingsbury-hospital",
+      "internationalPage": null,
+      "doctorsUrl": "https://www.lifehealthcare.co.za/our-doctors/",
+      "phone": "+27216704000",
+      "whatsapp": null,
+      "email": "general.information@lifehealthcare.co.za",
+      "contactNote": "Email is Life Healthcare's general enquiries address.",
+      "specialties": [
+        "bariatric",
+        "cardiology",
+        "dermatology",
+        "endocrinology",
+        "ent",
+        "gastroenterology",
+        "general-surgery",
+        "obgyn",
+        "fertility",
+        "neurology",
+        "ophthalmology",
+        "orthopedics",
+        "pediatrics",
+        "cosmetic",
+        "pulmonology",
+        "urology"
+      ],
+      "accreditations": [],
+      "summary": "Private hospital in Claremont with robotic surgery, maternity and fertility services and bariatric surgery.",
+      "ratings": [
+        {
+          "source": "Life Healthcare in-patient survey",
+          "score": 8.71,
+          "scale": 10,
+          "reviewCount": 3020,
+          "asOf": "2026-12",
+          "url": "https://www.lifehealthcare.co.za/patient-information/patient-services/patient-experience-survey/western-cape/life-kingsbury-hospital/"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.lifehealthcare.co.za/hospitals/western-cape/cape-town/life-kingsbury-hospital",
+        "phone": "https://www.lifehealthcare.co.za/hospitals/western-cape/cape-town/life-kingsbury-hospital",
+        "email": "https://www.gov.uk/government/publications/south-africa-list-of-medical-facilities/south-africa-doctors",
+        "specialties": "https://www.lifehealthcare.co.za/hospitals/western-cape/cape-town/life-kingsbury-hospital"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "life-fourways-johannesburg",
+      "name": "Life Fourways Hospital",
+      "country": "ZA",
+      "city": "Johannesburg",
+      "address": "Corner Cedar Road and Cedar Avenue West, Fourways, Johannesburg 2055, South Africa",
+      "lat": -26.005065,
+      "lng": 27.993791,
+      "airport": "JNB",
+      "website": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-fourways-hospital/",
+      "internationalPage": null,
+      "doctorsUrl": "https://www.lifehealthcare.co.za/our-doctors/",
+      "phone": "+27118751000",
+      "whatsapp": null,
+      "email": "general.information@lifehealthcare.co.za",
+      "contactNote": "Email is Life Healthcare's general enquiries address.",
+      "specialties": [
+        "cardiology",
+        "dermatology",
+        "ent",
+        "endocrinology",
+        "gastroenterology",
+        "general-surgery",
+        "obgyn",
+        "oncology",
+        "neurology",
+        "ophthalmology",
+        "orthopedics",
+        "pediatrics",
+        "cosmetic",
+        "pulmonology",
+        "urology"
+      ],
+      "accreditations": [],
+      "summary": "Full-service private hospital in northern Johannesburg, from heart surgery to pediatrics.",
+      "ratings": [
+        {
+          "source": "Life Healthcare in-patient survey",
+          "score": 8.62,
+          "scale": 10,
+          "reviewCount": 2518,
+          "asOf": "2026-12",
+          "url": "https://www.lifehealthcare.co.za/patient-information/patient-services/patient-experience-survey/gauteng/life-fourways-hospital/"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-fourways-hospital/",
+        "phone": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-fourways-hospital/",
+        "email": "https://www.gov.uk/government/publications/south-africa-list-of-medical-facilities/south-africa-doctors",
+        "specialties": "https://www.lifehealthcare.co.za/hospitals/gauteng/johannesburg/life-fourways-hospital/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "life-groenkloof-pretoria",
+      "name": "Life Groenkloof Hospital",
+      "country": "ZA",
+      "city": "Pretoria",
+      "address": "50 George Storrar Drive, Groenkloof, Pretoria 0181, South Africa",
+      "lat": -25.763277,
+      "lng": 28.21582,
+      "airport": "JNB",
+      "website": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-groenkloof-hospital/",
+      "internationalPage": null,
+      "doctorsUrl": "https://www.lifehealthcare.co.za/our-doctors/",
+      "phone": "+27124243600",
+      "whatsapp": null,
+      "email": "customercare.groenkloof@lifehealthcare.co.za",
+      "contactNote": null,
+      "specialties": [
+        "bariatric",
+        "ent",
+        "endocrinology",
+        "gastroenterology",
+        "general-surgery",
+        "obgyn",
+        "neurology",
+        "oncology",
+        "orthopedics",
+        "cosmetic",
+        "urology"
+      ],
+      "accreditations": [],
+      "summary": "Pretoria hospital with cancer, radiotherapy, spinal and bariatric surgery services.",
+      "ratings": [
+        {
+          "source": "Life Healthcare in-patient survey",
+          "score": 8.82,
+          "scale": 10,
+          "reviewCount": 2926,
+          "asOf": "2026-12",
+          "url": "https://www.lifehealthcare.co.za/patient-information/patient-services/patient-experience-survey/gauteng/life-groenkloof-hospital/"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-groenkloof-hospital/",
+        "phone": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-groenkloof-hospital/",
+        "email": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-groenkloof-hospital/",
+        "specialties": "https://www.lifehealthcare.co.za/hospitals/gauteng/pretoria/life-groenkloof-hospital/"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "ethekwini-hospital-heart-centre-durban",
+      "name": "Ethekwini Hospital and Heart Centre (Lenmed)",
+      "country": "ZA",
+      "city": "Durban",
+      "address": "11 Riverhorse Drive, Riverhorse Valley Business Estate, Durban, South Africa",
+      "lat": -29.777499,
+      "lng": 30.995682,
+      "airport": "DUR",
+      "website": "https://www.lenmed.co.za/hospital/ethekwini-private-hospital-and-heart-centre-lenmed",
+      "internationalPage": null,
+      "doctorsUrl": null,
+      "phone": "+27315812400",
+      "whatsapp": null,
+      "email": "info@lenmed.co.za",
+      "contactNote": null,
+      "specialties": [
+        "cardiology",
+        "transplant",
+        "orthopedics",
+        "pediatrics",
+        "neurology",
+        "general-surgery"
+      ],
+      "accreditations": [],
+      "summary": "Durban heart hospital for adults and children, with stroke, transplant and robotic orthopedic services.",
+      "ratings": [
+        {
+          "source": "MediGence",
+          "score": 3.3,
+          "scale": 5,
+          "reviewCount": 317,
+          "asOf": "2026-12",
+          "url": "https://medigence.com/hospital/ethekwini-hospital-and-heart-centre"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.lenmed.co.za/hospital/ethekwini-private-hospital-and-heart-centre-lenmed",
+        "phone": "https://www.lenmed.co.za/hospital/ethekwini-private-hospital-and-heart-centre-lenmed",
+        "email": "https://www.lenmed.co.za/hospital/ethekwini-private-hospital-and-heart-centre-lenmed",
+        "specialties": "https://www.lenmed.co.za/hospital/ethekwini-private-hospital-and-heart-centre-lenmed"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "memorial-sisli-istanbul",
+      "name": "Memorial Şişli Hospital",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "Piyalepaşa Blv., 34385 Şişli, Istanbul, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://www.memorial.com.tr/en/hospitals/memorial-sisli-hospital",
+      "internationalPage": "https://www.memorial.com.tr/en/corporate/international",
+      "doctorsUrl": null,
+      "phone": "+905496393366",
+      "whatsapp": null,
+      "email": null,
+      "contactNote": null,
+      "specialties": [
+        "cardiology",
+        "oncology",
+        "neurology",
+        "orthopedics",
+        "pediatrics",
+        "urology",
+        "fertility",
+        "transplant"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "The first JCI accredited hospital in Türkiye, with organ and bone marrow transplant, heart, cancer and IVF centers.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 75.37,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.memorial.com.tr/en/hospitals/memorial-sisli-hospital",
+        "phone": "https://www.memorial.com.tr/en/hospitals/memorial-sisli-hospital",
+        "specialties": "https://www.memorial.com.tr/en/hospitals/memorial-sisli-hospital",
+        "accreditations": "https://www.memorial.com.tr/en/hospitals/memorial-sisli-hospital"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "liv-hospital-ulus-istanbul",
+      "name": "Liv Hospital Ulus",
+      "country": "TR",
+      "city": "Istanbul",
+      "address": "Adnan Saygun St., 34340 Istanbul, Türkiye",
+      "lat": null,
+      "lng": null,
+      "airport": "IST",
+      "website": "https://www.livhospital.com",
+      "internationalPage": null,
+      "doctorsUrl": null,
+      "phone": "+902129998099",
+      "whatsapp": null,
+      "email": "info@livhospital.com.tr",
+      "contactNote": null,
+      "specialties": [
+        "bariatric",
+        "cardiology",
+        "dental",
+        "dermatology",
+        "fertility",
+        "neurology",
+        "oncology",
+        "orthopedics",
+        "pediatrics",
+        "urology"
+      ],
+      "accreditations": [
+        "JCI"
+      ],
+      "summary": "Istanbul hospital known for spine, robotic and bariatric surgery.",
+      "ratings": [
+        {
+          "source": "Newsweek World's Best Hospitals 2026",
+          "score": 77.97,
+          "scale": 100,
+          "reviewCount": null,
+          "asOf": "2026",
+          "url": "https://www.haber7.com/saglik/haber/3609244-dunyanin-en-iyi-hastaneleri-secildi-35-turk-hastanesi-listeye-girdi"
+        },
+        {
+          "source": "MediGence",
+          "score": 4.3,
+          "scale": 5,
+          "reviewCount": 2470,
+          "asOf": "2026-12",
+          "url": "https://medigence.com/clinics/all/all/turkey"
+        },
+        {
+          "source": "Vaidam patient reviews",
+          "score": 3.8,
+          "scale": 5,
+          "reviewCount": 36,
+          "asOf": "2026-10",
+          "url": "https://www.vaidam.com/hospital/liv-hospital-istanbul"
+        }
+      ],
+      "doctors": [],
+      "sources": {
+        "address": "https://www.breastcentresnetwork.org/Breast+Unit+Directory/Turkey/Liv+Hospital+Ulus/4,9,1815,4",
+        "phone": "https://www.breastcentresnetwork.org/Breast+Unit+Directory/Turkey/Liv+Hospital+Ulus/4,9,1815,4",
+        "email": "https://www.breastcentresnetwork.org/Breast+Unit+Directory/Turkey/Liv+Hospital+Ulus/4,9,1815,4",
+        "specialties": "https://www.vaidam.com/hospital/liv-hospital-istanbul",
+        "accreditations": "https://www.vaidam.com/hospital/liv-hospital-istanbul"
+      },
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "id": "beijing-united-family-hospital",
+      "name": "Beijing United Family Hospital",
+      "country": "CN",
+      "city": "Beijing",
+      "address": "No. 2 Jiangtai Road, Chaoyang District, Beijing, China",
+      "lat": null,
+      "lng": null,
+      "airport": "PEK",
+      "website": "https://beijing.ufh.com.cn",
+      "internationalPage": "https://ims.ufh.com.cn/en",
+      "doctorsUrl": null,
+      "phone": "+861059277000",
+      "whatsapp": null,
+      "email": "ims@ufh.com.cn",
+      "contactNote": null,
+      "specialties": [
+        "oncology",
+        "cardiology",
+        "neurology"
+      ],
+      "accreditations": [],
+      "summary": "Private international hospital in Beijing with an international medical service center for overseas patients.",
+      "ratings": [],
+      "doctors": [],
+      "sources": {
+        "address": "https://ims.ufh.com.cn/en/hospitals",
+        "phone": "https://www.gov.uk/government/publications/list-of-hospitals-in-china/list-of-medical-facilities-in-china",
+        "email": "https://ims.ufh.com.cn/en/hospitals",
+        "specialties": "https://ims.ufh.com.cn/en/hospitals"
+      },
+      "checkedOn": "2026-12-24"
+    }
+  ]
+}
