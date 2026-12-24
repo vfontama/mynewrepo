@@ -101,7 +101,8 @@ export async function sendRequest(t: Trip, ref: string, to: string): Promise<Sen
   for (const sec of buildSections(t)) for (const [k, v] of sec.rows) fields[k] = v;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30000);
+  // A first request to a new address has taken over a minute to be answered.
+  const timer = setTimeout(() => controller.abort(), 120000);
   try {
     const res = await fetch(config.sendEndpoint + encodeURIComponent(to), {
       method: 'POST',

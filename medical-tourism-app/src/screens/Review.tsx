@@ -16,8 +16,12 @@ export default function Review() {
   const { trip, set, go, conciergeEmail, setReference } = useApp();
   const ref = useRef(newReference());
   const [busy, setBusy] = useState(false);
+  const [slow, setSlow] = useState(false);
   const [tried, setTried] = useState(false);
   const [problem, setProblem] = useState<'none' | 'activation' | 'failed' | 'no-address'>('none');
+
+  // The setting can hold a FormSubmit code instead of an address, which a mail app can't use.
+  const hasAddress = conciergeEmail.includes('@');
 
   const send = async () => {
     setTried(true);
@@ -25,7 +29,10 @@ export default function Review() {
     if (!conciergeEmail) return setProblem('no-address');
     setBusy(true);
     setProblem('none');
+    const timer = setTimeout(() => setSlow(true), 8000);
     const result = await sendRequest(trip, ref.current, conciergeEmail);
+    clearTimeout(timer);
+    setSlow(false);
     setBusy(false);
     if (!result.ok) return setProblem(result.reason);
     setReference(ref.current);
@@ -43,15 +50,16 @@ export default function Review() {
             <Notice tone="bad">No concierge email address has been set up, so nothing was sent. Add one in Settings, on the first screen.</Notice>
           ) : null}
           {problem === 'activation' ? (
-            <Notice tone="bad">Not delivered yet. {conciergeEmail} needs to open the activation email it has just received. After that, press Send again.</Notice>
+            <Notice tone="bad">Not delivered yet. {hasAddress ? conciergeEmail : 'The concierge'} needs to open the activation email it has just received. After that, press Send again.</Notice>
           ) : null}
           {problem === 'failed' ? (
             <>
-              <Notice tone="bad">Your request was not sent. Check your internet connection and press Send again, or send it from your own email app.</Notice>
-              <Button label="Send from my email app" kind="secondary" onPress={() => open(mailUrl(conciergeEmail, subjectFor(trip, ref.current), plainText(trip, ref.current)))} />
+              <Notice tone="bad">Your request was not sent. Check your internet connection and press Send again{hasAddress ? ', or send it from your own email app' : ''}.</Notice>
+              {hasAddress ? <Button label="Send from my email app" kind="secondary" onPress={() => open(mailUrl(conciergeEmail, subjectFor(trip, ref.current), plainText(trip, ref.current)))} /> : null}
             </>
           ) : null}
           {tried && !trip.consent ? <Text accessibilityLiveRegion="polite" style={st.need}>Tick the box above to agree, then send</Text> : null}
+          {slow ? <Small accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>Still sending. This can take up to two minutes, so please keep the app open.</Small> : null}
           <Button label={busy ? 'Sending…' : 'Send to concierge'} icon={Send} disabled={busy} onPress={send} />
         </>
       }

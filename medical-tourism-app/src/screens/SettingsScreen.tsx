@@ -5,7 +5,7 @@ import { Button, Field, Heading, Notice, Page, Small } from '../ui';
 
 export default function SettingsScreen() {
   const { conciergeEmail, setConciergeEmail, clear } = useApp();
-  const [email, setEmail] = useState(conciergeEmail);
+  const [email, setEmail] = useState(conciergeEmail.includes('@') ? conciergeEmail : '');
   const [message, setMessage] = useState('');
   const [cleared, setCleared] = useState(false);
   const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());

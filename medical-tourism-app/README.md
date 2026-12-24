@@ -9,7 +9,7 @@ Edit `concierge.config.json`:
 | Setting | What it does |
 | --- | --- |
 | `appName` | Name shown in the app. Also change `name` in `app.json`. |
-| `conciergeEmail` | Where patient requests are sent |
+| `conciergeEmail` | Where patient requests are sent: an address, or the code FormSubmit gives you for it |
 | `ccEmails` | Extra addresses to copy |
 | `sendEndpoint` | Service that turns a request into an email |
 | `appUrl` | Address the web version is hosted at |
