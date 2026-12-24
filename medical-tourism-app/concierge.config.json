@@ -1,0 +1,7 @@
+{
+  "appName": "Safiri Health",
+  "web3formsKey": "545c90a9-02dc-4482-b499-350b3a09ba8a",
+  "conciergeEmail": "",
+  "sendEndpoint": "https://api.web3forms.com/submit",
+  "allowInAppSettings": true
+}

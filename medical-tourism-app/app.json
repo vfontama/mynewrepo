@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Safiri Health",
+    "slug": "safiri-health",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": { "image": "./assets/splash-icon.png", "resizeMode": "contain", "backgroundColor": "#171D63" },
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.safirihealth.app" },
+    "android": {
+      "package": "com.safirihealth.app",
+      "adaptiveIcon": { "backgroundColor": "#171D63", "foregroundImage": "./assets/android-icon-foreground.png" }
+    },
+    "web": { "favicon": "./assets/favicon.png", "output": "single", "bundler": "metro" },
+    "plugins": ["expo-font"]
+  }
+}
