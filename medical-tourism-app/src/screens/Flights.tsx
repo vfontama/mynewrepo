@@ -1,0 +1,101 @@
+import Minus from 'lucide-react-native/icons/minus';
+import Plane from 'lucide-react-native/icons/plane';
+import Plus from 'lucide-react-native/icons/plus';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { hospitalById } from '../data';
+import { addDays } from '../dates';
+import { flightsUrl, open } from '../links';
+import { homes } from '../places';
+import { useApp } from '../store';
+import { c, f } from '../theme';
+import { Button, CheckRow, DateField, Field, Page, Select, Small } from '../ui';
+
+const airports = homes.flatMap((h) => h.airports.map((a) => ({ value: a.iata, label: `${a.city} (${a.iata})`, detail: h.name, home: h.code })));
+
+export default function Flights() {
+  const { trip, set, go } = useApp();
+  const h = hospitalById(trip.hospitalId);
+  const [tried, setTried] = useState(false);
+  const [openReturn, setOpenReturn] = useState(!!trip.departDate && !trip.returnDate);
+  if (!h) return <Page step={4} title="Choose a hospital first"><View /></Page>;
+
+  const search = () => {
+    setTried(true);
+    if (trip.fromAirport && trip.departDate && (openReturn || trip.returnDate)) open(flightsUrl(trip, h));
+  };
+
+  return (
+    <Page
+      step={4}
+      title="Find your flights"
+      intro={`To ${h.city}${h.airport ? ` (${h.airport})` : ''}, for ${h.name}.`}
+      footer={<Button label={trip.departDate ? 'Next: somewhere to stay' : 'Skip flights for now'} kind="secondary" onPress={() => go('stay')} />}
+    >
+      <Select
+        label="Flying from"
+        value={trip.fromAirport}
+        options={airports}
+        placeholder="Choose your airport"
+        searchLabel="City or country"
+        error={tried && !trip.fromAirport ? 'Choose the airport you will leave from.' : undefined}
+        onChange={(v) => {
+          const home = airports.find((a) => a.value === v)!.home;
+          set({ fromAirport: v, homeCountry: trip.homeCountry || home });
+        }}
+      />
+      <DateField
+        label="Leaving"
+        value={trip.departDate}
+        error={tried && !trip.departDate ? 'Choose the day you want to leave.' : undefined}
+        onChange={(v) => set({ departDate: v, returnDate: trip.returnDate && trip.returnDate <= v ? null : trip.returnDate })}
+      />
+      {!openReturn ? (
+        <DateField
+          label="Returning"
+          value={trip.returnDate}
+          min={trip.departDate ? addDays(trip.departDate, 1) : undefined}
+          error={tried && !trip.returnDate ? 'Choose a return date, or tick the box below.' : undefined}
+          onChange={(v) => set({ returnDate: v })}
+        />
+      ) : null}
+      <CheckRow
+        label="I don’t know my return date yet"
+        on={openReturn}
+        onPress={() => { setOpenReturn(!openReturn); set({ returnDate: null }); }}
+      />
+      <View style={st.travellers}>
+        <View style={{ flex: 1 }}>
+          <Text style={st.label}>Travellers</Text>
+          <Small>Patient and anyone going with them</Small>
+        </View>
+        <Pressable style={st.step} disabled={trip.travellers <= 1} onPress={() => set({ travellers: trip.travellers - 1 })} accessibilityRole="button" accessibilityLabel="Fewer travellers">
+          <Minus color={trip.travellers <= 1 ? '#A9AFC9' : c.indigo} size={22} />
+        </Pressable>
+        <Text style={st.count} accessibilityLiveRegion="polite">{trip.travellers}</Text>
+        <Pressable style={st.step} disabled={trip.travellers >= 9} onPress={() => set({ travellers: trip.travellers + 1 })} accessibilityRole="button" accessibilityLabel="More travellers">
+          <Plus color={trip.travellers >= 9 ? '#A9AFC9' : c.indigo} size={22} />
+        </Pressable>
+      </View>
+      <Button label="Search Google Flights" icon={Plane} onPress={search} />
+      <Small style={{ marginTop: 10, marginBottom: 24 }}>
+        Opens Google Flights with your route and dates.{trip.travellers > 1 ? ` Set ${trip.travellers} passengers there to see the full price.` : ''} Come back here when you’re done.
+      </Small>
+      <Field
+        label="Found a flight you like?"
+        optional
+        value={trip.flightNote}
+        onChangeText={(v) => set({ flightNote: v })}
+        placeholder="Airline, flight number or price"
+        hint="We’ll pass this to the concierge."
+      />
+    </Page>
+  );
+}
+
+const st = StyleSheet.create({
+  travellers: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 22 },
+  label: { fontFamily: f.bold, fontSize: 15, lineHeight: 20, color: c.ink },
+  step: { width: 48, height: 48, borderRadius: 14, backgroundColor: c.indigoSoft, alignItems: 'center', justifyContent: 'center' },
+  count: { fontFamily: f.bold, fontSize: 19, color: c.ink, minWidth: 34, textAlign: 'center' },
+});
