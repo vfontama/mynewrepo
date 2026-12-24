@@ -1,4 +1,3 @@
-import { Platform } from 'react-native';
 import config from '../concierge.config.json';
 import { destinationName, hospitalById, rankingText, ratingText } from './data';
 import { showDate } from './dates';
@@ -93,40 +92,30 @@ export const plainText = (t: Trip, ref: string) =>
     ),
   ].join('\n\n');
 
-export type SendResult = { ok: true } | { ok: false; reason: 'activation' | 'failed' };
-
-/** Sends the request as a formatted table through the endpoint in concierge.config.json. */
-export async function sendRequest(t: Trip, ref: string, to: string): Promise<SendResult> {
+/** Sends the request as an email through Web3Forms. True only when the service confirms it accepted it. */
+export async function sendRequest(t: Trip, ref: string, key: string): Promise<boolean> {
   const fields: Record<string, string> = { Reference: ref };
   for (const sec of buildSections(t)) for (const [k, v] of sec.rows) fields[k] = v;
 
   const controller = new AbortController();
-  // A first request to a new address has taken over a minute to be answered.
-  const timer = setTimeout(() => controller.abort(), 120000);
+  const timer = setTimeout(() => controller.abort(), 30000);
   try {
-    const res = await fetch(config.sendEndpoint + encodeURIComponent(to), {
+    const res = await fetch(config.sendEndpoint, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        // Browsers set these themselves; the native apps have to supply them.
-        ...(Platform.OS === 'web' ? {} : { Origin: new URL(config.appUrl).origin, Referer: config.appUrl }),
-      },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        _subject: subjectFor(t, ref),
-        _template: 'table',
-        _captcha: 'false',
-        _replyto: t.email,
-        ...(config.ccEmails.length ? { _cc: config.ccEmails.join(',') } : {}),
+        access_key: key,
+        subject: subjectFor(t, ref),
+        from_name: config.appName,
+        replyto: t.email,
         ...fields,
       }),
       signal: controller.signal,
     });
     const body = await res.json().catch(() => ({}));
-    if (res.ok && String(body.success) === 'true') return { ok: true };
-    return { ok: false, reason: /activat/i.test(String(body.message)) ? 'activation' : 'failed' };
+    return res.ok && body.success === true;
   } catch {
-    return { ok: false, reason: 'failed' };
+    return false;
   } finally {
     clearTimeout(timer);
   }

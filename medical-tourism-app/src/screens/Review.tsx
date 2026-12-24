@@ -13,28 +13,26 @@ const editScreen: Record<string, Screen> = {
 };
 
 export default function Review() {
-  const { trip, set, go, conciergeEmail, setReference } = useApp();
+  const { trip, set, go, conciergeEmail, web3formsKey, setReference } = useApp();
   const ref = useRef(newReference());
   const [busy, setBusy] = useState(false);
-  const [slow, setSlow] = useState(false);
   const [tried, setTried] = useState(false);
-  const [problem, setProblem] = useState<'none' | 'activation' | 'failed' | 'no-address'>('none');
+  const [problem, setProblem] = useState<'none' | 'failed' | 'no-address' | 'mail-app'>('none');
 
-  // The setting can hold a FormSubmit code instead of an address, which a mail app can't use.
-  const hasAddress = conciergeEmail.includes('@');
+  const openMailApp = () => {
+    open(mailUrl(conciergeEmail, subjectFor(trip, ref.current), plainText(trip, ref.current)));
+    setProblem('mail-app');
+  };
 
   const send = async () => {
     setTried(true);
     if (!trip.consent || busy) return;
-    if (!conciergeEmail) return setProblem('no-address');
+    if (!web3formsKey) return conciergeEmail ? openMailApp() : setProblem('no-address');
     setBusy(true);
     setProblem('none');
-    const timer = setTimeout(() => setSlow(true), 8000);
-    const result = await sendRequest(trip, ref.current, conciergeEmail);
-    clearTimeout(timer);
-    setSlow(false);
+    const sent = await sendRequest(trip, ref.current, web3formsKey);
     setBusy(false);
-    if (!result.ok) return setProblem(result.reason);
+    if (!sent) return setProblem('failed');
     setReference(ref.current);
     go('sent');
   };
@@ -47,20 +45,26 @@ export default function Review() {
       footer={
         <>
           {problem === 'no-address' ? (
-            <Notice tone="bad">No concierge email address has been set up, so nothing was sent. Add one in Settings, on the first screen.</Notice>
+            <Notice tone="bad">The concierge’s contact hasn’t been set up, so nothing was sent. Add it in Settings, on the first screen.</Notice>
           ) : null}
-          {problem === 'activation' ? (
-            <Notice tone="bad">Not delivered yet. {hasAddress ? conciergeEmail : 'The concierge'} needs to open the activation email it has just received. After that, press Send again.</Notice>
+          {problem === 'mail-app' ? (
+            <Notice>Your email app should now show the request, ready to go. Press send there to finish.</Notice>
           ) : null}
           {problem === 'failed' ? (
             <>
-              <Notice tone="bad">Your request was not sent. Check your internet connection and press Send again{hasAddress ? ', or send it from your own email app' : ''}.</Notice>
-              {hasAddress ? <Button label="Send from my email app" kind="secondary" onPress={() => open(mailUrl(conciergeEmail, subjectFor(trip, ref.current), plainText(trip, ref.current)))} /> : null}
+              <Notice tone="bad">
+                Your request was not sent. Check your internet connection and press Send again{conciergeEmail ? ', or send it from your own email app' : ''}.
+              </Notice>
+              {conciergeEmail ? <Button label="Send from my email app" kind="secondary" onPress={openMailApp} /> : null}
             </>
           ) : null}
           {tried && !trip.consent ? <Text accessibilityLiveRegion="polite" style={st.need}>Tick the box above to agree, then send</Text> : null}
-          {slow ? <Small accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>Still sending. This can take up to two minutes, so please keep the app open.</Small> : null}
-          <Button label={busy ? 'Sending…' : 'Send to concierge'} icon={Send} disabled={busy} onPress={send} />
+          <Button
+            label={busy ? 'Sending…' : web3formsKey || !conciergeEmail ? 'Send to concierge' : 'Send from my email app'}
+            icon={Send}
+            disabled={busy}
+            onPress={send}
+          />
         </>
       }
     >
@@ -79,7 +83,7 @@ export default function Review() {
         </Card>
       ))}
       <CheckRow
-        label={`I agree to ${config.appName} using these details, including the medical information, to arrange this trip. They are sent by email through an outside form service.`}
+        label={`I agree to ${config.appName} using these details, including the medical information, to arrange this trip.${web3formsKey ? ' They are sent through Web3Forms, an outside service that keeps a copy.' : ''}`}
         on={trip.consent}
         onPress={() => set({ consent: !trip.consent })}
         error={tried && !trip.consent ? 'Tick this box so we can send your request.' : undefined}

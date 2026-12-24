@@ -57,7 +57,8 @@ type Store = {
   back: () => void;
   restart: () => void;
   conciergeEmail: string;
-  setConciergeEmail: (email: string) => void;
+  web3formsKey: string;
+  saveDelivery: (email: string, key: string) => void;
   reference: string;
   setReference: (r: string) => void;
 };
@@ -67,6 +68,7 @@ export const useApp = () => useContext(Ctx)!;
 
 const TRIP_KEY = 'trip.v1';
 const EMAIL_KEY = 'conciergeEmail.v1';
+const FORM_KEY = 'web3formsKey.v1';
 const isWeb = Platform.OS === 'web';
 
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -74,16 +76,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [trip, setTrip] = useState<Trip>(emptyTrip);
   const [stack, setStack] = useState<Screen[]>(['home']);
   const [emailOverride, setEmailOverride] = useState('');
+  const [keyOverride, setKeyOverride] = useState('');
   const [reference, setReference] = useState('');
   const stackRef = useRef(stack);
   stackRef.current = stack;
 
   useEffect(() => {
-    AsyncStorage.multiGet([TRIP_KEY, EMAIL_KEY])
-      .then(([[, savedTrip], [, savedEmail]]) => {
+    AsyncStorage.multiGet([TRIP_KEY, EMAIL_KEY, FORM_KEY])
+      .then(([[, savedTrip], [, savedEmail], [, savedKey]]) => {
         // Consent is asked for on every request, so it is never restored.
         if (savedTrip) setTrip({ ...emptyTrip, ...JSON.parse(savedTrip), consent: false });
         if (savedEmail && config.allowInAppSettings) setEmailOverride(savedEmail);
+        if (savedKey && config.allowInAppSettings) setKeyOverride(savedKey);
       })
       .catch(() => undefined)
       .finally(() => setReady(true));
@@ -136,9 +140,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       })),
     [],
   );
-  const setConciergeEmail = useCallback((email: string) => {
+  const saveDelivery = useCallback((email: string, key: string) => {
     setEmailOverride(email);
-    AsyncStorage.setItem(EMAIL_KEY, email).catch(() => undefined);
+    setKeyOverride(key);
+    AsyncStorage.multiSet([[EMAIL_KEY, email], [FORM_KEY, key]]).catch(() => undefined);
   }, []);
 
   if (!ready) return null;
@@ -146,7 +151,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider
       value={{
         trip, set, clear, newTrip, screen: stack[stack.length - 1], go, back, restart,
-        conciergeEmail: emailOverride || config.conciergeEmail, setConciergeEmail, reference, setReference,
+        conciergeEmail: emailOverride || config.conciergeEmail,
+        web3formsKey: keyOverride || config.web3formsKey, saveDelivery, reference, setReference,
       }}
     >
       {children}

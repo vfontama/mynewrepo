@@ -2,22 +2,21 @@
 
 A phone app that helps patients and carers in Africa find a hospital in India, Turkey, China or South Africa, look up flights and a place to stay, and send the plan to a concierge. One Expo (React Native) codebase runs on iPhone, Android and the web. "Safiri" is a working name.
 
-## Change the concierge address
+## Change where requests go
 
 Edit `concierge.config.json`:
 
 | Setting | What it does |
 | --- | --- |
 | `appName` | Name shown in the app. Also change `name` in `app.json`. |
-| `conciergeEmail` | Where patient requests are sent: an address, or the code FormSubmit gives you for it |
-| `ccEmails` | Extra addresses to copy |
+| `web3formsKey` | Key from [web3forms.com](https://web3forms.com). Requests go straight to the inbox the key belongs to. |
+| `conciergeEmail` | Used when there is no key, or sending fails: the patient's own email app opens with the request addressed here. |
 | `sendEndpoint` | Service that turns a request into an email |
-| `appUrl` | Address the web version is hosted at |
-| `allowInAppSettings` | Shows Settings in the app, where a tester can change the address on their own phone. Set to `false` before launch. |
+| `allowInAppSettings` | Shows Settings in the app, where a tester can change the key and address on their own phone. Set to `false` before launch. |
 
-This repository is public, so anything in that file is too. FormSubmit gives you a random alias to use in place of the address after activation.
+This repository is public, so anything in that file is too. A Web3Forms key is meant to be public and hides the address; `conciergeEmail` is readable by anyone, so leave it empty to keep the address private.
 
-FormSubmit emails an activation link the first time an address is used. Requests are delivered only after someone opens it. It is a third party that handles patients' details, so replace it with your own server before a public launch: point `sendEndpoint` at something that accepts the JSON in `src/email.ts` and answers `{"success": true}`.
+Web3Forms is a third party that stores submissions (three years by default, adjustable per form). Before handling real patients' details, point `sendEndpoint` at your own server. It should accept the JSON in `src/email.ts` and answer `{"success": true}`.
 
 ## Run it
 

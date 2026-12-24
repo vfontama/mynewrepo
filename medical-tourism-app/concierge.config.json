@@ -1,8 +1,7 @@
 {
   "appName": "Safiri Health",
+  "web3formsKey": "",
   "conciergeEmail": "",
-  "ccEmails": [],
-  "sendEndpoint": "https://formsubmit.co/ajax/",
-  "appUrl": "https://raw.githack.com/vfontama/mynewrepo/claude/project-thread-xq5jx8/docs/index.html",
+  "sendEndpoint": "https://api.web3forms.com/submit",
   "allowInAppSettings": true
 }
