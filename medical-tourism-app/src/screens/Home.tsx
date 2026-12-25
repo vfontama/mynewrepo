@@ -14,7 +14,7 @@ import { Body, Heading, SearchBox, Small } from '../ui';
 const FEATURED = 6;
 
 export default function Home() {
-  const { trip, set, go } = useApp();
+  const { trip, set, go, resume } = useApp();
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
   const words = query.trim().toLowerCase();
@@ -24,7 +24,7 @@ export default function Home() {
 
   const choose = (id: string) => {
     // A different specialty makes the earlier hospital choice out of date.
-    set(id === trip.specialty ? {} : { specialty: id, hospitalId: null, doctor: null });
+    set(id === trip.specialty ? { sentRef: '' } : { specialty: id, hospitalId: null, doctor: null, sentRef: '' });
     go('destination');
   };
 
@@ -54,12 +54,12 @@ export default function Home() {
       </View>
 
       <View style={{ paddingHorizontal: 20, paddingTop: 20 }}>
-        {chosen && !words ? (
-          <Pressable onPress={() => go('hospital')} accessibilityRole="button" style={st.resume}>
+        {chosen && !words && !trip.sentRef ? (
+          <Pressable onPress={resume} accessibilityRole="button" style={st.resume}>
             <View style={{ flex: 1 }}>
-              <Text style={st.resumeTitle}>Continue where you stopped</Text>
+              <Text style={st.resumeTitle}>Continue your request</Text>
               <Small style={{ color: c.ink }}>
-                {specialtyById(trip.specialty)?.label} at {chosen.name}, {destinationName(chosen.country)}
+                {specialtyById(trip.specialty)?.label} at {chosen.name}, {destinationName(chosen.country)}. Not sent yet.
               </Small>
             </View>
             <ArrowRight color={c.ink} size={22} />

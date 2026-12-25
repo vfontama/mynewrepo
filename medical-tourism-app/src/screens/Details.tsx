@@ -38,7 +38,7 @@ export default function Details() {
         {count > 0 ? <Text accessibilityLiveRegion="polite" style={{ fontFamily: f.medium, fontSize: 15, color: c.red, textAlign: 'center' }}>
           {count === 1 ? '1 answer above needs fixing' : `${count} answers above need fixing`}
         </Text> : null}
-        <Button label="Review your request" onPress={next} />
+        <Button label="Next: check and send" onPress={next} />
       </>
     }>
       <CheckRow label="I’m a carer filling this in for the patient" on={trip.forSomeoneElse} onPress={() => set({ forSomeoneElse: !trip.forSomeoneElse })} />

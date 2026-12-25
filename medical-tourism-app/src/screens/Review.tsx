@@ -1,6 +1,6 @@
 import Send from 'lucide-react-native/icons/send';
 import { useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import config from '../../concierge.config.json';
 import { buildSections, newReference, plainText, sendRequest, subjectFor } from '../email';
 import { mailUrl, open } from '../links';
@@ -13,8 +13,8 @@ const editScreen: Record<string, Screen> = {
 };
 
 export default function Review() {
-  const { trip, set, go, conciergeEmail, web3formsKey, setReference } = useApp();
-  const ref = useRef(newReference());
+  const { trip, set, go, conciergeEmail, web3formsKey } = useApp();
+  const ref = useRef(trip.sentRef || newReference());
   const [busy, setBusy] = useState(false);
   const [tried, setTried] = useState(false);
   const [problem, setProblem] = useState<'none' | 'failed' | 'no-address' | 'mail-app'>('none');
@@ -33,7 +33,7 @@ export default function Review() {
     const sent = await sendRequest(trip, ref.current, web3formsKey);
     setBusy(false);
     if (!sent) return setProblem('failed');
-    setReference(ref.current);
+    set({ sentRef: ref.current });
     go('sent');
   };
 
@@ -41,7 +41,7 @@ export default function Review() {
     <Page
       step={7}
       title="Check and send"
-      intro={`This goes to the ${config.appName} concierge, who will help with the hospital, flights and your stay.`}
+      intro={trip.sentRef ? `Already sent. Your reference is ${trip.sentRef}.` : `Not sent yet. Press Send below when this looks right. It goes to the ${config.appName} concierge, who will contact you before anything is booked.`}
       footer={
         <>
           {problem === 'no-address' ? (
@@ -58,9 +58,14 @@ export default function Review() {
               {conciergeEmail ? <Button label="Send from my email app" kind="secondary" onPress={openMailApp} /> : null}
             </>
           ) : null}
-          {tried && !trip.consent ? <Text accessibilityLiveRegion="polite" style={st.need}>Tick the box above to agree, then send</Text> : null}
+          <CheckRow
+            label={`I agree to ${config.appName} using these details, including medical information, to arrange my trip.${web3formsKey ? ' Sent through Web3Forms, which keeps a copy.' : ''}`}
+            on={trip.consent}
+            onPress={() => set({ consent: !trip.consent })}
+            error={tried && !trip.consent ? 'Tick this box, then press Send.' : undefined}
+          />
           <Button
-            label={busy ? 'Sending…' : web3formsKey || !conciergeEmail ? 'Send to concierge' : 'Send from my email app'}
+            label={busy ? 'Sending…' : trip.sentRef ? 'Send again' : web3formsKey || !conciergeEmail ? 'Send to concierge' : 'Send from my email app'}
             icon={Send}
             disabled={busy}
             onPress={send}
@@ -82,12 +87,6 @@ export default function Review() {
           ))}
         </Card>
       ))}
-      <CheckRow
-        label={`I agree to ${config.appName} using these details, including the medical information, to arrange this trip.${web3formsKey ? ' They are sent through Web3Forms, an outside service that keeps a copy.' : ''}`}
-        on={trip.consent}
-        onPress={() => set({ consent: !trip.consent })}
-        error={tried && !trip.consent ? 'Tick this box so we can send your request.' : undefined}
-      />
     </Page>
   );
 }
@@ -95,6 +94,5 @@ export default function Review() {
 const st = StyleSheet.create({
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   edit: { fontFamily: f.bold, color: c.indigo, paddingVertical: 10, paddingLeft: 20 },
-  need: { fontFamily: f.medium, fontSize: 15, color: c.red, textAlign: 'center' },
   row: { marginTop: 10 },
 });

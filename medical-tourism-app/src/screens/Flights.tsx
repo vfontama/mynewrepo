@@ -5,7 +5,8 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { hospitalById } from '../data';
 import { addDays } from '../dates';
-import { flightsUrl, open } from '../links';
+import { flightsUrl } from '../links';
+import { useLookAround } from '../LookAround';
 import { homes } from '../places';
 import { useApp } from '../store';
 import { c, f } from '../theme';
@@ -18,19 +19,24 @@ export default function Flights() {
   const h = hospitalById(trip.hospitalId);
   const [tried, setTried] = useState(false);
   const [openReturn, setOpenReturn] = useState(!!trip.departDate && !trip.returnDate);
+  const toStay = () => go('stay');
+  const { look, sheets } = useLookAround('flights', { label: 'Continue to your stay', onPress: toStay }, {
+    label: 'Flight you liked', placeholder: 'Airline, flight number or price',
+    value: trip.flightNote, onChange: (v) => set({ flightNote: v }),
+  });
   if (!h) return <Page step={4} title="Choose a hospital first"><View /></Page>;
 
   const search = () => {
     setTried(true);
-    if (trip.fromAirport && trip.departDate && (openReturn || trip.returnDate)) open(flightsUrl(trip, h));
+    if (trip.fromAirport && trip.departDate && (openReturn || trip.returnDate)) look({ name: 'Google Flights', url: flightsUrl(trip, h) });
   };
 
   return (
     <Page
       step={4}
-      title="Find your flights"
-      intro={`To ${h.city}${h.airport ? ` (${h.airport})` : ''}, for ${h.name}.`}
-      footer={<Button label={trip.departDate ? 'Next: somewhere to stay' : 'Skip flights for now'} kind="secondary" onPress={() => go('stay')} />}
+      title="Plan your flights"
+      intro={`To ${h.city}${h.airport ? ` (${h.airport})` : ''}, for ${h.name}. Just plan for now. The concierge will confirm dates before you book.`}
+      footer={<Button label={trip.departDate ? 'Continue to your stay' : 'Skip flights for now'} onPress={toStay} />}
     >
       <Select
         label="Flying from"
@@ -77,18 +83,19 @@ export default function Flights() {
           <Plus color={trip.travellers >= 9 ? '#A9AFC9' : c.indigo} size={22} />
         </Pressable>
       </View>
-      <Button label="Search Google Flights" icon={Plane} onPress={search} />
+      <Button label="See flights and prices" kind="secondary" icon={Plane} onPress={search} />
       <Small style={{ marginTop: 10, marginBottom: 24 }}>
-        Opens Google Flights with your route and dates.{trip.travellers > 1 ? ` Set ${trip.travellers} passengers there to see the full price.` : ''} Come back here when you’re done.
+        Optional. Opens Google Flights with your route and dates.{trip.travellers > 1 ? ` Prices there are for one person until you set ${trip.travellers} passengers.` : ''}
       </Small>
       <Field
-        label="Found a flight you like?"
+        label="Flight you liked"
         optional
         value={trip.flightNote}
         onChangeText={(v) => set({ flightNote: v })}
         placeholder="Airline, flight number or price"
         hint="We’ll pass this to the concierge."
       />
+      {sheets}
     </Page>
   );
 }

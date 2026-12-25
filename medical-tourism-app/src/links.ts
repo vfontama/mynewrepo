@@ -1,3 +1,4 @@
+import * as WebBrowser from 'expo-web-browser';
 import { Linking, Platform } from 'react-native';
 import { destinationName, type Hospital } from './data';
 import type { Trip } from './store';
@@ -9,6 +10,12 @@ export async function open(url: string) {
     return;
   }
   await Linking.openURL(url).catch(() => undefined);
+}
+
+/** Opens a site to look at. The iPhone and Android apps show it over the app, with a button to close it. */
+export async function browse(url: string) {
+  if (Platform.OS === 'web') return void window.open(url, '_blank', 'noopener');
+  await WebBrowser.openBrowserAsync(url).catch(() => open(url));
 }
 
 const q = encodeURIComponent;
