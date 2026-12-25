@@ -8,7 +8,7 @@ import { c, f } from '../theme';
 import { Button } from '../ui';
 
 export default function Sent() {
-  const { trip, newTrip, restart, reference } = useApp();
+  const { trip, newTrip, restart } = useApp();
   const insets = useSafeAreaInsets();
   const by = trip.contactBy === 'Phone call' ? 'by phone' : trip.contactBy === 'Email' ? 'by email' : 'on WhatsApp';
   return (
@@ -17,9 +17,9 @@ export default function Sent() {
       <View style={st.middle}>
         <View style={st.tick}><Check color={c.indigoDeep} size={44} strokeWidth={3} /></View>
         <Text accessibilityRole="header" style={st.title}>Your request is with the concierge</Text>
-        <Text style={st.text}>They have your plans for {hospitalById(trip.hospitalId)?.name ?? 'your treatment'} and will contact you {by}.</Text>
+        <Text style={st.text}>They have your plans for {hospitalById(trip.hospitalId)?.name ?? 'your treatment'} and will contact you {by}. Please wait to hear from them before you book flights or a place to stay.</Text>
         <Text style={st.refLabel}>Your reference</Text>
-        <Text selectable style={st.ref}>{reference}</Text>
+        <Text selectable style={st.ref}>{trip.sentRef}</Text>
       </View>
       <Button label="Start another search" kind="secondary" onPress={() => { newTrip(); restart(); }} />
     </View>

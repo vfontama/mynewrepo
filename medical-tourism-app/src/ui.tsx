@@ -189,7 +189,7 @@ export function Field({ label, error, hint, optional, ...input }: TextInputProps
   );
 }
 
-function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
     <Modal transparent animationType="slide" onRequestClose={onClose}>
@@ -208,6 +208,14 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
     </Modal>
   );
 }
+
+/** A numbered or icon-led line of advice. */
+export const Point = ({ icon: Icon, children }: { icon: IconType; children: ReactNode }) => (
+  <View style={{ flexDirection: 'row', gap: 12, marginBottom: 14 }}>
+    <Icon color={c.indigo} size={22} />
+    <Body style={{ flex: 1 }}>{children}</Body>
+  </View>
+);
 
 function PickerButton({ label, text, placeholder, error, onPress }: {
   label: string; text: string; placeholder: string; error?: string; onPress: () => void;

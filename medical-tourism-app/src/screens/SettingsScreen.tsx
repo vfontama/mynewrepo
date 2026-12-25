@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import app from '../../app.json';
 import config from '../../concierge.config.json';
 import { useApp } from '../store';
 import { Button, Field, Heading, Notice, Page, Small } from '../ui';
@@ -50,6 +51,7 @@ export default function SettingsScreen() {
       <Heading style={{ marginTop: 32, marginBottom: 8 }}>Your information</Heading>
       <Small style={{ marginBottom: 14 }}>Removes the details and choices {config.appName} has saved on this phone.</Small>
       <Button label={cleared ? 'Details cleared' : 'Clear my details'} kind="secondary" disabled={cleared} onPress={() => { clear(); setCleared(true); }} />
+      <Small style={{ marginTop: 24 }}>Version {app.expo.version}</Small>
     </Page>
   );
 }
