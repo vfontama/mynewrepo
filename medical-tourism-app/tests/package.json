@@ -1,0 +1,12 @@
+{
+  "name": "safiri-health-tests",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "docs": "node build-docs.js"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
+}
