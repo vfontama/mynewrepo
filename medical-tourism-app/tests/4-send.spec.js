@@ -166,7 +166,7 @@ tc('RV-13', 'happy', 'Each Edit button opens the right step', {
   }
 });
 tc('RV-14', 'unhappy', 'After editing the hospital, one tap returns to Review', {
-  steps: 'On Review, tap Edit beside Hospital, then “Choose this hospital”.', expected: 'Review opens again.', known: 'K6',
+  steps: 'On Review, tap Edit beside Hospital, then “Choose this hospital”.', expected: 'Review opens again.',
 }, async ({ app }) => {
   await app.at('review', full);
   await app.tap('Edit hospital');
@@ -237,6 +237,30 @@ tc('RV-19', 'unhappy', 'A request changed after sending is not shown as already 
   await app.toReview();
   await expect(app.row('Hospital').first()).toBeVisible();
   await expect(app.text(/^Already sent/), 'changed request shown as sent').toHaveCount(0);
+});
+
+tc('RV-20', 'unhappy', 'Travel dates that have passed are not sent', {
+  steps: 'Fill in a request leaving on 10 June 2027. Reopen it on 20 June and go to Review, then send.', expected: 'Review explains that the old dates were removed, and the request is sent without them.',
+}, async ({ app, page }) => {
+  const now = Date.parse('2027-06-20T10:00:00+01:00');
+  await page.clock.install({ time: now });
+  await app.at('review', { ...everything, departDate: '2027-06-10', returnDate: '2027-06-18' }, { nav: { at: now - 86400e3 } });
+  await app.button(/^Continue your request/).click();
+  await app.onStep(7);
+  await app.sees(/Your earlier travel dates have passed, so we removed them/);
+  await app.send();
+  await app.isSent();
+  expect(app.requests[0]).not.toHaveProperty('Leaving');
+  expect(app.requests[0]).not.toHaveProperty('Returning');
+});
+tc('RV-21', 'unhappy', 'A request with no answers cannot be sent', {
+  steps: 'Reach Review with nothing filled in, agree and tap Send.', expected: 'The app asks for a hospital and sends nothing.',
+}, async ({ app }) => {
+  await app.at('review', {});
+  await app.send();
+  await app.sees('Choose a hospital before you send this.');
+  await app.page.waitForTimeout(300);
+  expect(app.requests).toEqual([]);
 });
 
 // ---- Confirmation ----
@@ -386,10 +410,10 @@ tc('CB-08', 'edge', 'Consent is asked for again after reopening', {
 // ---- Settings ----
 const openSettings = async (app) => { await app.open(); await app.tap('Settings'); await app.sees('Where patient requests go'); };
 tc('SE-01', 'happy', 'Settings shows the version', {
-  steps: 'Tap the gear icon.', expected: '“Version 1.1.0” is shown.',
+  steps: 'Tap the gear icon.', expected: 'The version number in app.json is shown.',
 }, async ({ app }) => {
   await openSettings(app);
-  await app.sees('Version 1.1.0');
+  await app.sees(`Version ${require('../app.json').expo.version}`);
 });
 tc('SE-02', 'unhappy', 'A wrong key or email is refused', {
   steps: 'Enter “12345” as the key and “concierge” as the email, then Save.', expected: 'Both are marked with a message, and “Saved” does not appear.',
@@ -419,7 +443,7 @@ tc('SE-03', 'happy', 'A different key is used for sending', {
   expect(app.requests[0].access_key).toBe(other);
 });
 tc('SE-04', 'unhappy', 'Clearing the key switches to the patient’s own email app', {
-  steps: 'Empty the key, enter a concierge address and Save. Then send a request.', expected: 'The patient’s own email app opens instead of the email service.', known: 'K5',
+  steps: 'Empty the key, enter a concierge address and Save. Then send a request.', expected: 'The patient’s own email app opens instead of the email service.',
 }, async ({ app }) => {
   await app.at('review', full, { store: { 'conciergeEmail.v1': 'concierge@example.com', 'web3formsKey.v1': '' } });
   await expect(app.button('Send from my email app')).toBeVisible({ timeout: 1500 });
@@ -453,4 +477,45 @@ tc('SE-06', 'unhappy', 'After clearing, reopening does not return to an empty re
     await again.waitForTimeout(500);
   }
   expect({ openedOnReview: !!onReview, emptyRequestsSent: app.requests.length }).toEqual({ openedOnReview: false, emptyRequestsSent: 0 });
+});
+tc('SE-07', 'happy', 'Details can be cleared from the first screen', {
+  steps: 'With a saved request, tap “Clear my details from this phone” on the first screen. Choose “Keep them”, then do it again and confirm.',
+  expected: 'The app asks first. Keeping changes nothing, and confirming erases everything.',
+}, async ({ app }) => {
+  await app.at('home', full);
+  await app.tap('Clear my details from this phone');
+  await app.tap('Keep them');
+  await app.sees('Continue your request');
+  await app.tap('Clear my details from this phone');
+  await app.tap('Clear my details');
+  await app.lacks('Continue your request', 'Clear my details from this phone');
+  await expect.poll(async () => { const t = await app.saved(); return [t.name, t.email, t.phone, t.hospitalId]; }).toEqual(['', '', '', null]);
+});
+tc('SE-08', 'happy', 'Another email service works without a code change', {
+  steps: 'Set sendEndpoint to another service and empty the key, as in concierge.config.json. Send a request.',
+  expected: 'The request goes to that service. The app no longer mentions Web3Forms.',
+}, async ({ app, context }) => {
+  const own = 'https://requests.example.com/send';
+  // Changes the two settings inside the built app, as a rebuild with a new config would.
+  await context.route(/index-\w+\.js/, async (route) => {
+    const res = await route.fetch();
+    const code = await res.text();
+    expect(code).toContain('https://api.web3forms.com/submit');
+    await route.fulfill({ response: res, body: code.replaceAll('https://api.web3forms.com/submit', own).replaceAll(KEY, '') });
+  });
+  const got = [];
+  await context.route(own, (route) => {
+    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    got.push(route.request().postDataJSON());
+    return route.fulfill({ status: 200, contentType: 'application/json', headers, body: '{"success":true}' });
+  });
+  await app.at('review', full);
+  await app.lacks(/Web3Forms/);
+  await app.send();
+  await app.isSent();
+  expect(got).toHaveLength(1);
+  expect(got[0]['Full name']).toBe(patient.name);
+  expect(got[0]).not.toHaveProperty('access_key');
+  expect(app.requests).toEqual([]);
 });

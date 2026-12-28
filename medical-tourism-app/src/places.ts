@@ -39,15 +39,22 @@ export const airportLabel = (iata: string | null) => {
   return iata ?? '';
 };
 
+// Côte d'Ivoire, Gabon and Benin numbers keep their leading zero abroad.
+const keepsZero = ['CI', 'GA', 'BJ'];
+
 /** Turns a locally typed number into international format, e.g. 0803 123 4567 to +2348031234567. */
 export function toInternational(input: string, countryCode: string): string {
   const cleaned = input.replace(/[^\d+]/g, '');
-  if (cleaned.startsWith('+')) return cleaned;
-  if (cleaned.startsWith('00')) return `+${cleaned.slice(2)}`;
+  if (cleaned.startsWith('+') || cleaned.startsWith('00')) {
+    // "+44 (0)20" and "+234 0803" carry a zero that is only dialled inside the country.
+    const intl = input.replace(/\(0\)/, '').replace(/[^\d+]/g, '').replace(/^00/, '+');
+    const home = homes.find((h) => intl.startsWith(h.dial));
+    if (!home) return intl;
+    const rest = cleaned.replace(/^00/, '+').slice(home.dial.length);
+    return home.dial + (keepsZero.includes(home.code) ? rest : rest.replace(/^0/, ''));
+  }
   const dial = homeByCode(countryCode)?.dial ?? '';
-  if (dial && cleaned.startsWith(dial.slice(1)) && cleaned.length > 10) return `+${cleaned}`;
-  // Côte d'Ivoire, Gabon and Benin numbers keep their leading zero abroad.
-  const keepsZero = ['CI', 'GA', 'BJ'].includes(countryCode);
-  return dial + (keepsZero ? cleaned : cleaned.replace(/^0/, ''));
+  if (dial && cleaned.startsWith(dial.slice(1)) && cleaned.length > 10) return toInternational(`+${cleaned}`, countryCode);
+  return dial + (keepsZero.includes(countryCode) ? cleaned : cleaned.replace(/^0/, ''));
 }
 export const isPhone = (intl: string) => /^\+\d{8,15}$/.test(intl);

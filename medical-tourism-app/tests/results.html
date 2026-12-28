@@ -22,64 +22,47 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 </style>
 </head>
 <body>
-<h1>118 of 138 test cases passed</h1>
-<p class="meta">Safiri Health 1.1.0, tested 28 December 2026</p>
-<p>The main journey works: a patient can choose a specialty, country and hospital, look at flights and lodging, and send a request. 20 cases failed. 3 of them should be fixed before real patients use the app.</p>
+<h1>141 of 143 test cases passed</h1>
+<p class="meta">Safiri Health 1.2.0, tested 28 December 2026</p>
+<p>The main journey works: a patient can choose a specialty, country and hospital, look at flights and lodging, and send a request. 2 cases failed, and none of them is of high importance.</p>
+<p>The first run, on version 1.1.0, passed 118 of 138 cases. 5 cases were added for the changes made since.</p>
 
 <h2>What failed</h2>
 <table>
 <tr><th>Importance</th><th>Problem</th><th>Case</th></tr>
-<tr><td class="fail">High</td><td>A request can be sent with no name, email or phone number.<br><small>On Review, tap Edit beside Patient, delete the details, then press Back instead of Next. The concierge gets a request with nobody to contact.</small></td><td class="id">RV-15</td></tr>
-<tr><td class="fail">High</td><td>After “Clear my details”, the app can reopen on an empty request, and it can be sent.<br><small>Happens when the app was left on Review and is reopened after 3 hours to clear the details. The first screen should open instead.</small></td><td class="id">SE-06</td></tr>
-<tr><td class="fail">High</td><td>“+234 (0)803 123 4567” is sent as +23408031234567.<br><small>That number can’t be dialled, so the concierge couldn’t call or WhatsApp the patient. The extra zero should be removed.</small></td><td class="id">DT-11</td></tr>
-<tr><td>Medium</td><td>A changed request says “Already sent”.<br><small>After sending, go back and pick a different hospital. Review shows the old reference, so the patient may not send the change.</small></td><td class="id">RV-19</td></tr>
-<tr><td>Medium</td><td>Just looking at another hospital replaces the one already chosen.<br><small>The hospital changes as soon as its page opens, before “Choose this hospital” is tapped.</small></td><td class="id">HP-11</td></tr>
-<tr><td>Medium</td><td>Some mistyped emails are accepted.<br><small>“ada@example..com” and “ada@example.com,” both pass, so replies would not arrive.</small></td><td class="id">DT-06</td></tr>
-<tr><td>Medium</td><td>Travel dates that have passed are still used.<br><small>A patient who comes back later can search flights for a day that has gone. The same dates would go to the concierge.</small></td><td class="id">FL-14</td></tr>
-<tr><td>Medium</td><td>Everyday phrases find nothing on the first screen.<br><small>“knee” works, but “knee pain”, “heart surgery”, “breast cancer” and “eye doctor” don’t.</small></td><td class="id">SP-08</td></tr>
-<tr><td>Medium</td><td>Turkish hospitals can’t be found from an ordinary keyboard.<br><small>Typing “Acibadem”, “Koc” or “Sisli” misses Acıbadem, Koç and Şişli.</small></td><td class="id">HL-09</td></tr>
-<tr><td>Medium</td><td>A hospital name and city typed together find nothing.<br><small>“apollo hyderabad” finds nothing, although “apollo” does.</small></td><td class="id">HL-10</td></tr>
-<tr><td>Medium</td><td>If the email service is down, the patient has no other way to send.<br><small>They can only try again. A backup address would fix this. Already on the known problems list.</small></td><td class="id">RV-18</td></tr>
-<tr><td>Medium</td><td>Screen readers aren’t told whether a box is ticked.<br><small>This includes the consent box. Already on the known problems list.</small></td><td class="id">AC-01</td></tr>
-<tr><td>Medium</td><td>Screen readers aren’t told which option is chosen.<br><small>Affects lodging type, budget, filters and contact choice. Already on the known problems list.</small></td><td class="id">AC-02</td></tr>
-<tr><td>Medium</td><td>The automatic accessibility check finds faults on seven of eight screens.<br><small>Tick boxes and the step counter are labelled in a way screen readers may miss, and grey placeholder text is too faint.</small></td><td class="id">AC-03</td></tr>
-<tr><td>Low</td><td>After editing the hospital from Review, patients walk through every later step again.<br><small>One tap should return them to Review. Already on the known problems list.</small></td><td class="id">RV-14</td></tr>
-<tr><td>Low</td><td>“Start another search” keeps the old lodging type, budget and number of travellers.<br><small>They could slip into the next request unnoticed.</small></td><td class="id">CF-03</td></tr>
-<tr><td>Low</td><td>A space after the email address is sent as part of the reply address.<br><small>Phone keyboards often add one. Whether it stops replies depends on the email service.</small></td><td class="id">RV-16</td></tr>
-<tr><td>Low</td><td>An age of 999 is accepted.<br><small>A sensible upper limit would catch typing slips.</small></td><td class="id">DT-18</td></tr>
-<tr><td>Low</td><td>The X that clears a search is only 20 pixels wide.<br><small>44 pixels is the usual minimum for a finger.</small></td><td class="id">AC-05</td></tr>
-<tr><td>Low</td><td>Clearing the key in Settings has no effect.<br><small>Affects testers only. The built-in key is used again. Already on the known problems list.</small></td><td class="id">SE-04</td></tr>
+<tr><td>Medium</td><td>If the email service is down, the patient has no other way to send.<br><small>The app keeps the answers and they can try again. The backup needs a concierge address or phone number that you are happy to make public. Already on the known problems list.</small></td><td class="id">RV-18</td></tr>
+<tr><td>Low</td><td>The live site is still version 1.1.0.<br><small>The fixes are tested but not published. This passes once the update is merged and live.</small></td><td class="id">RE-02</td></tr>
 </table>
 
 <h2>Results by area</h2>
 <table>
 <tr><th>Area</th><th class="num">Cases</th><th class="num">Passed</th><th class="num">Failed</th></tr>
-<tr><td>Choosing a specialty</td><td class="num">8</td><td class="num">7</td><td class="num fail">1</td></tr>
+<tr><td>Choosing a specialty</td><td class="num">8</td><td class="num">8</td><td class="num">0</td></tr>
 <tr><td>Choosing a country</td><td class="num">4</td><td class="num">4</td><td class="num">0</td></tr>
-<tr><td>Hospital list</td><td class="num">11</td><td class="num">9</td><td class="num fail">2</td></tr>
-<tr><td>Hospital page</td><td class="num">13</td><td class="num">12</td><td class="num fail">1</td></tr>
-<tr><td>Flights</td><td class="num">14</td><td class="num">13</td><td class="num fail">1</td></tr>
+<tr><td>Hospital list</td><td class="num">11</td><td class="num">11</td><td class="num">0</td></tr>
+<tr><td>Hospital page</td><td class="num">14</td><td class="num">14</td><td class="num">0</td></tr>
+<tr><td>Flights</td><td class="num">14</td><td class="num">14</td><td class="num">0</td></tr>
 <tr><td>Stay</td><td class="num">8</td><td class="num">8</td><td class="num">0</td></tr>
-<tr><td>Patient details</td><td class="num">21</td><td class="num">18</td><td class="num fail">3</td></tr>
-<tr><td>Review and send</td><td class="num">19</td><td class="num">14</td><td class="num fail">5</td></tr>
-<tr><td>Confirmation</td><td class="num">4</td><td class="num">3</td><td class="num fail">1</td></tr>
+<tr><td>Patient details</td><td class="num">21</td><td class="num">21</td><td class="num">0</td></tr>
+<tr><td>Review and send</td><td class="num">21</td><td class="num">20</td><td class="num fail">1</td></tr>
+<tr><td>Confirmation</td><td class="num">4</td><td class="num">4</td><td class="num">0</td></tr>
 <tr><td>Coming back later</td><td class="num">8</td><td class="num">8</td><td class="num">0</td></tr>
-<tr><td>Settings</td><td class="num">6</td><td class="num">4</td><td class="num fail">2</td></tr>
+<tr><td>Settings</td><td class="num">8</td><td class="num">8</td><td class="num">0</td></tr>
 <tr><td>Screen sizes</td><td class="num">3</td><td class="num">3</td><td class="num">0</td></tr>
-<tr><td>Accessibility</td><td class="num">5</td><td class="num">1</td><td class="num fail">4</td></tr>
+<tr><td>Accessibility</td><td class="num">5</td><td class="num">5</td><td class="num">0</td></tr>
 <tr><td>Weak connections</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr>
 <tr><td>Privacy</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
 <tr><td>Hospital data</td><td class="num">6</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td>Published app</td><td class="num">5</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><th>Total</th><th class="num">138</th><th class="num">118</th><th class="num">20</th></tr>
+<tr><td>Published app</td><td class="num">5</td><td class="num">4</td><td class="num fail">1</td></tr>
+<tr><th>Total</th><th class="num">143</th><th class="num">141</th><th class="num">2</th></tr>
 </table>
 
 <h2>How it was tested</h2>
-<p>60 cases follow happy paths, 56 follow unhappy paths and 22 check edge cases. Cases that use the screens ran twice in simulated Chrome, once at Android size and once at iPhone size, with the same result on both. The email service and outside sites were replaced by stand-ins, so no real email was sent.</p>
+<p>63 cases follow happy paths, 58 follow unhappy paths and 22 check edge cases. Cases that use the screens ran twice in simulated Chrome, once at Android size and once at iPhone size, with the same result on both. The email service and outside sites were replaced by stand-ins, so no real email was sent.</p>
 <p><strong>Not tested:</strong> real phones, Safari, delivery of real emails, whether the 66 hospitals’ phone numbers and web pages work, and what Google Flights, Airbnb and Booking.com show.</p>
 
 <details>
-<summary>All 138 cases</summary>
+<summary>All 143 cases</summary>
 <table>
 <tr><th>Case</th><th>What was checked</th><th>Type</th><th>Result</th></tr>
 <tr><td class="id">SP-01</td><td>First screen offers specialties and an emergency warning</td><td>Happy</td><td class="pass">Passed</td></tr>
@@ -89,7 +72,7 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <tr><td class="id">SP-05</td><td>Search ignores capitals and extra spaces</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">SP-06</td><td>A search with no match gives advice</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">SP-07</td><td>Symbols and code in the search box are harmless</td><td>Unhappy</td><td class="pass">Passed</td></tr>
-<tr><td class="id">SP-08</td><td>Natural phrases find a specialty</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">SP-08</td><td>Natural phrases find a specialty</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DE-01</td><td>Hospital counts are right for every specialty and country</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DE-02</td><td>A country with no hospitals cannot be chosen</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DE-03</td><td>Changing the country clears the old hospital</td><td>Edge</td><td class="pass">Passed</td></tr>
@@ -102,8 +85,8 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <tr><td class="id">HL-06</td><td>Filters that match nothing can be cleared</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">HL-07</td><td>List is ranked best first, one source at a time</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">HL-08</td><td>Hospitals with no rating come last and say so</td><td>Edge</td><td class="pass">Passed</td></tr>
-<tr><td class="id">HL-09</td><td>Turkish names can be found from a plain keyboard</td><td>Unhappy</td><td class="fail">Failed</td></tr>
-<tr><td class="id">HL-10</td><td>Hospital name and city can be searched together</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">HL-09</td><td>Turkish names can be found from a plain keyboard</td><td>Unhappy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">HL-10</td><td>Hospital name and city can be searched together</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">HL-11</td><td>A list of one reads correctly</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">HP-01</td><td>All 66 hospital pages show the right contact details</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">HP-02</td><td>Call opens the phone with the hospital’s number</td><td>Happy</td><td class="pass">Passed</td></tr>
@@ -115,9 +98,10 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <tr><td class="id">HP-08</td><td>Only doctors for the chosen specialty are listed</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">HP-09</td><td>A preferred doctor can be chosen and removed</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">HP-10</td><td>Choosing another hospital drops the preferred doctor</td><td>Edge</td><td class="pass">Passed</td></tr>
-<tr><td class="id">HP-11</td><td>Looking at another hospital does not change the one chosen</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">HP-11</td><td>Looking at another hospital does not change the one chosen</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">HP-12</td><td>The page says when details were checked</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">HP-13</td><td>Link to a hospital’s own doctor search</td><td>Happy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">HP-14</td><td>The hospital can be swapped from Review</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">FL-01</td><td>Search a return flight</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">FL-02</td><td>Search with no return date</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">FL-03</td><td>Searching flights with nothing filled in</td><td>Unhappy</td><td class="pass">Passed</td></tr>
@@ -131,7 +115,7 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <tr><td class="id">FL-11</td><td>Welcome back after looking at flights</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">FL-12</td><td>Welcome back survives the phone closing the page</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">FL-13</td><td>Dates across New Year and in a leap year</td><td>Edge</td><td class="pass">Passed</td></tr>
-<tr><td class="id">FL-14</td><td>Old travel dates are not used after they have passed</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">FL-14</td><td>Old travel dates are not used after they have passed</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">ST-01</td><td>Lodging type and budget reach the request</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">ST-02</td><td>A lodging choice can be changed or removed</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">ST-03</td><td>Google Hotels searches near the hospital</td><td>Happy</td><td class="pass">Passed</td></tr>
@@ -145,19 +129,19 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <tr><td class="id">DT-03</td><td>Errors clear as they are fixed</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-04</td><td>Answers made only of spaces are refused</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-05</td><td>Badly formed email addresses are refused</td><td>Unhappy</td><td class="pass">Passed</td></tr>
-<tr><td class="id">DT-06</td><td>Common email typing slips are caught</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">DT-06</td><td>Common email typing slips are caught</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-07</td><td>Less common but valid emails are accepted</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-08</td><td>Local phone numbers become international</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-09</td><td>Numbers already in international form are kept</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-10</td><td>Impossible phone numbers are refused</td><td>Unhappy</td><td class="pass">Passed</td></tr>
-<tr><td class="id">DT-11</td><td>A number written “+234 (0)803…” is corrected</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">DT-11</td><td>A number written “+234 (0)803…” is corrected</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-12</td><td>A separate WhatsApp number can be given</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-13</td><td>A missing or wrong WhatsApp number is refused</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-14</td><td>A carer can fill in the form</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-15</td><td>A carer must give their name</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-16</td><td>Unticking the carer box removes the carer</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-17</td><td>Age accepts only digits</td><td>Edge</td><td class="pass">Passed</td></tr>
-<tr><td class="id">DT-18</td><td>An impossible age is questioned</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">DT-18</td><td>An impossible age is questioned</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-19</td><td>Home country is filled in from the airport</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-20</td><td>Accents, emoji, code and long notes are kept as typed</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DT-21</td><td>Best way to reach the patient is passed on</td><td>Happy</td><td class="pass">Passed</td></tr>
@@ -174,15 +158,17 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <tr><td class="id">RV-11</td><td>Trying again after a failure works</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RV-12</td><td>Tapping Send twice sends one request</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RV-13</td><td>Each Edit button opens the right step</td><td>Happy</td><td class="pass">Passed</td></tr>
-<tr><td class="id">RV-14</td><td>After editing the hospital, one tap returns to Review</td><td>Unhappy</td><td class="fail">Failed</td></tr>
-<tr><td class="id">RV-15</td><td>Required details cannot be removed on the way back to Review</td><td>Unhappy</td><td class="fail">Failed</td></tr>
-<tr><td class="id">RV-16</td><td>A space after the email address does not spoil the reply address</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">RV-14</td><td>After editing the hospital, one tap returns to Review</td><td>Unhappy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">RV-15</td><td>Required details cannot be removed on the way back to Review</td><td>Unhappy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">RV-16</td><td>A space after the email address does not spoil the reply address</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RV-17</td><td>Backup by email app when the service fails</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RV-18</td><td>A backup exists when the email service is down</td><td>Unhappy</td><td class="fail">Failed</td></tr>
-<tr><td class="id">RV-19</td><td>A request changed after sending is not shown as already sent</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">RV-19</td><td>A request changed after sending is not shown as already sent</td><td>Unhappy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">RV-20</td><td>Travel dates that have passed are not sent</td><td>Unhappy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">RV-21</td><td>A request with no answers cannot be sent</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">CF-01</td><td>Confirmation says how the concierge will reply</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">CF-02</td><td>A new search keeps the patient’s details</td><td>Happy</td><td class="pass">Passed</td></tr>
-<tr><td class="id">CF-03</td><td>A new search clears the old trip choices</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">CF-03</td><td>A new search clears the old trip choices</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">CF-04</td><td>Reopening after sending starts at the first screen</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">CB-01</td><td>Reloading keeps the step and the answers</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">CB-02</td><td>Reopened within 3 hours, the app returns to the same step</td><td>Happy</td><td class="pass">Passed</td></tr>
@@ -195,17 +181,19 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <tr><td class="id">SE-01</td><td>Settings shows the version</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">SE-02</td><td>A wrong key or email is refused</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">SE-03</td><td>A different key is used for sending</td><td>Happy</td><td class="pass">Passed</td></tr>
-<tr><td class="id">SE-04</td><td>Clearing the key switches to the patient’s own email app</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">SE-04</td><td>Clearing the key switches to the patient’s own email app</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">SE-05</td><td>“Clear my details” erases the saved answers</td><td>Happy</td><td class="pass">Passed</td></tr>
-<tr><td class="id">SE-06</td><td>After clearing, reopening does not return to an empty request</td><td>Unhappy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">SE-06</td><td>After clearing, reopening does not return to an empty request</td><td>Unhappy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">SE-07</td><td>Details can be cleared from the first screen</td><td>Happy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">SE-08</td><td>Another email service works without a code change</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">SC-01</td><td>No sideways scrolling on any screen size</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">SC-02</td><td>A failed send is still usable on a small phone</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">SC-03</td><td>On a computer the app stays in a phone-width column</td><td>Edge</td><td class="pass">Passed</td></tr>
-<tr><td class="id">AC-01</td><td>Screen readers are told whether a box is ticked</td><td>Unhappy</td><td class="fail">Failed</td></tr>
-<tr><td class="id">AC-02</td><td>Screen readers are told which option is chosen</td><td>Unhappy</td><td class="fail">Failed</td></tr>
-<tr><td class="id">AC-03</td><td>Automatic accessibility check</td><td>Happy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">AC-01</td><td>Screen readers are told whether a box is ticked</td><td>Unhappy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">AC-02</td><td>Screen readers are told which option is chosen</td><td>Unhappy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">AC-03</td><td>Automatic accessibility check</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">AC-04</td><td>The app can be used from a keyboard</td><td>Happy</td><td class="pass">Passed</td></tr>
-<tr><td class="id">AC-05</td><td>Buttons are big enough to tap</td><td>Edge</td><td class="fail">Failed</td></tr>
+<tr><td class="id">AC-05</td><td>Buttons are big enough to tap</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">NW-01</td><td>The app still opens when its fonts cannot load</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">NW-02</td><td>Losing the connection part-way does not lose the request</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">PR-01</td><td>Nothing leaves the phone before Send</td><td>Happy</td><td class="pass">Passed</td></tr>
@@ -216,7 +204,7 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <tr><td class="id">DA-05</td><td>Web links are secure and well formed</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DA-06</td><td>Both copies of the hospital file match</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RE-01</td><td>The code passes its type check</td><td>Happy</td><td class="pass">Passed</td></tr>
-<tr><td class="id">RE-02</td><td>The live site is the build that was tested</td><td>Happy</td><td class="pass">Passed</td></tr>
+<tr><td class="id">RE-02</td><td>The live site is the build that was tested</td><td>Happy</td><td class="fail">Failed</td></tr>
 <tr><td class="id">RE-03</td><td>The download is small enough for mobile data</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RE-04</td><td>No private concierge address in the public code</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RE-05</td><td>The app can be added to a phone’s home screen</td><td>Happy</td><td class="pass">Passed</td></tr>

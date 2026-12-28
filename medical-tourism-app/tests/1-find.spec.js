@@ -282,7 +282,7 @@ tc('HP-01', 'happy', 'All 66 hospital pages show the right contact details', {
     await page.reload();
     await expect(page.getByRole('heading', { name: h.name, exact: true }), h.id).toBeVisible();
     const want = [h.whatsapp && `WhatsApp, ${h.whatsapp}`, h.phone && `Call, ${h.phone}`, h.email && `Email, ${h.email}`, `Directions, ${h.address ?? h.city}`].filter(Boolean);
-    const got = (await page.getByRole('link').evaluateAll((e) => e.map((x) => x.getAttribute('aria-label')))).filter((l) => /^(WhatsApp|Call|Email|Directions), /.test(l));
+    const got = (await page.getByRole('link').evaluateAll((e) => e.map((x) => x.innerText.replace(/\n+/, ', ')))).filter((l) => /^(WhatsApp|Call|Email|Directions), /.test(l));
     expect(got, h.id).toEqual(want);
     const missing = [!h.phone && 'telephone number', !h.whatsapp && 'WhatsApp number', !h.email && 'email address'].filter(Boolean);
     await expect(app.text(/We couldn’t find a published/), h.id).toHaveCount(missing.length ? 1 : 0);
@@ -335,7 +335,7 @@ tc('HP-06', 'unhappy', 'A hospital with few published details is still usable', 
   await app.at('hospital', { specialty: 'ophthalmology', country: 'TR', hospitalId: 'dunyagoz-istanbul' });
   await app.sees(/couldn’t find a published telephone number or email address/, 'Not rated yet');
   await expect(page.getByRole('link', { name: /^(Call|Email)/ })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Directions, Istanbul' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Directions\s*Istanbul$/ })).toBeVisible();
 });
 tc('HP-07', 'happy', 'Every rating shows its score, scale and source', {
   steps: 'Open Medanta, which has three ratings.', expected: 'All three show score, scale, source and number of reviews.',
@@ -378,6 +378,7 @@ tc('HP-10', 'edge', 'Choosing another hospital drops the preferred doctor', {
   await app.tap('Prefer this doctor');
   await app.tap('Back');
   await app.chooseHospital('Medanta');
+  await app.tap('Choose this hospital');
   await expect.poll(async () => { const t = await app.saved(); return [t.hospitalId, t.doctor]; }).toEqual(['medanta-gurugram', null]);
 });
 tc('HP-11', 'unhappy', 'Looking at another hospital does not change the one chosen', {
@@ -395,6 +396,21 @@ tc('HP-11', 'unhappy', 'Looking at another hospital does not change the one chos
   await app.field(listSearch).waitFor();
   await app.page.waitForTimeout(500);
   expect((await app.saved()).hospitalId, 'chosen hospital').toBe('medanta-gurugram');
+});
+tc('HP-14', 'happy', 'The hospital can be swapped from Review', {
+  steps: 'On Review, tap Edit beside Hospital, then “See other hospitals”. Open Artemis and choose it.', expected: 'Review opens again and shows Artemis, with every other answer kept.',
+}, async ({ app, page }) => {
+  await app.at('review', { ...full, stayType: 'Hotel' });
+  await app.tap('Edit hospital');
+  await app.tap('See other hospitals');
+  await app.chooseHospital('Artemis');
+  await app.tap('Choose this hospital');
+  await app.onStep(7);
+  await expect(page.getByText('Artemis Hospital').first()).toBeVisible();
+  await expect(app.row('Type of stay')).toHaveText('Hotel');
+  await expect(app.row('Full name')).toHaveText(full.name);
+  await page.goBack();
+  await app.sees('Your details');
 });
 tc('HP-12', 'happy', 'The page says when details were checked', {
   steps: 'Open the Medanta page.', expected: 'It shows “Details checked” with the date, and asks people to confirm costs with the hospital.',

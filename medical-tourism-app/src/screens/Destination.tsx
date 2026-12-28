@@ -21,7 +21,7 @@ export default function Destination() {
             key={d.code}
             disabled={n === 0}
             onPress={() => {
-              set(d.code === trip.country ? {} : { country: d.code, hospitalId: null, doctor: null });
+              set(d.code === trip.country ? {} : { country: d.code, hospitalId: null, viewId: null, doctor: null });
               go('hospitals');
             }}
             accessibilityRole="button"

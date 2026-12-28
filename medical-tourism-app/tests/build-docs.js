@@ -50,6 +50,7 @@ ${list.filter((c) => c.id.startsWith(a)).map((c) => `| ${c.id} | ${kinds[c.kind]
 const h = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const rank = ['High', 'Medium', 'Low'];
 const failures = bad.map((c) => ({ ...c, level: findings[c.id][0], what: findings[c.id][1], more: findings[c.id][2] })).sort((a, b) => rank.indexOf(a.level) - rank.indexOf(b.level) || Object.keys(findings).indexOf(a.id) - Object.keys(findings).indexOf(b.id));
+const high = failures.filter((f) => f.level === 'High').length;
 const day = new Date(run.stats.startTime).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 writeFileSync(join(__dirname, 'results.html'), `<!doctype html>
 <html lang="en">
@@ -77,7 +78,8 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <body>
 <h1>${n((c) => c.ok)} of ${list.length} test cases passed</h1>
 <p class="meta">Safiri Health ${require('../app.json').expo.version}, tested ${day}</p>
-<p>The main journey works: a patient can choose a specialty, country and hospital, look at flights and lodging, and send a request. ${bad.length} cases failed. ${failures.filter((f) => f.level === 'High').length} of them should be fixed before real patients use the app.</p>
+<p>The main journey works: a patient can choose a specialty, country and hospital, look at flights and lodging, and send a request. ${bad.length} cases failed, and ${high ? `${high} of them should be fixed before real patients use the app` : 'none of them is of high importance'}.</p>
+<p>The first run, on version 1.1.0, passed 118 of 138 cases. ${list.length - 138} cases were added for the changes made since.</p>
 
 <h2>What failed</h2>
 <table>

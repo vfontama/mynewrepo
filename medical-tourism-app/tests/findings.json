@@ -1,22 +1,12 @@
 {
-  "RV-15": ["High", "A request can be sent with no name, email or phone number.", "On Review, tap Edit beside Patient, delete the details, then press Back instead of Next. The concierge gets a request with nobody to contact."],
-  "SE-06": ["High", "After “Clear my details”, the app can reopen on an empty request, and it can be sent.", "Happens when the app was left on Review and is reopened after 3 hours to clear the details. The first screen should open instead."],
-  "DT-11": ["High", "“+234 (0)803 123 4567” is sent as +23408031234567.", "That number can’t be dialled, so the concierge couldn’t call or WhatsApp the patient. The extra zero should be removed."],
-  "RV-19": ["Medium", "A changed request says “Already sent”.", "After sending, go back and pick a different hospital. Review shows the old reference, so the patient may not send the change."],
-  "HP-11": ["Medium", "Just looking at another hospital replaces the one already chosen.", "The hospital changes as soon as its page opens, before “Choose this hospital” is tapped."],
-  "DT-06": ["Medium", "Some mistyped emails are accepted.", "“ada@example..com” and “ada@example.com,” both pass, so replies would not arrive."],
-  "FL-14": ["Medium", "Travel dates that have passed are still used.", "A patient who comes back later can search flights for a day that has gone. The same dates would go to the concierge."],
-  "SP-08": ["Medium", "Everyday phrases find nothing on the first screen.", "“knee” works, but “knee pain”, “heart surgery”, “breast cancer” and “eye doctor” don’t."],
-  "HL-09": ["Medium", "Turkish hospitals can’t be found from an ordinary keyboard.", "Typing “Acibadem”, “Koc” or “Sisli” misses Acıbadem, Koç and Şişli."],
-  "HL-10": ["Medium", "A hospital name and city typed together find nothing.", "“apollo hyderabad” finds nothing, although “apollo” does."],
-  "RV-18": ["Medium", "If the email service is down, the patient has no other way to send.", "They can only try again. A backup address would fix this."],
-  "AC-01": ["Medium", "Screen readers aren’t told whether a box is ticked.", "This includes the consent box."],
-  "AC-02": ["Medium", "Screen readers aren’t told which option is chosen.", "Affects lodging type, budget, filters and contact choice."],
-  "AC-03": ["Medium", "The automatic accessibility check finds faults on seven of eight screens.", "Tick boxes and the step counter are labelled in a way screen readers may miss, and grey placeholder text is too faint."],
-  "RV-14": ["Low", "After editing the hospital from Review, patients walk through every later step again.", "One tap should return them to Review."],
-  "CF-03": ["Low", "“Start another search” keeps the old lodging type, budget and number of travellers.", "They could slip into the next request unnoticed."],
-  "RV-16": ["Low", "A space after the email address is sent as part of the reply address.", "Phone keyboards often add one. Whether it stops replies depends on the email service."],
-  "DT-18": ["Low", "An age of 999 is accepted.", "A sensible upper limit would catch typing slips."],
-  "AC-05": ["Low", "The X that clears a search is only 20 pixels wide.", "44 pixels is the usual minimum for a finger."],
-  "SE-04": ["Low", "Clearing the key in Settings has no effect.", "Affects testers only. The built-in key is used again."]
+  "RV-18": [
+    "Medium",
+    "If the email service is down, the patient has no other way to send.",
+    "The app keeps the answers and they can try again. The backup needs a concierge address or phone number that you are happy to make public."
+  ],
+  "RE-02": [
+    "Low",
+    "The live site is still version 1.1.0.",
+    "The fixes are tested but not published. This passes once the update is merged and live."
+  ]
 }

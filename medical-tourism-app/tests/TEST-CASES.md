@@ -1,6 +1,6 @@
 # Safiri Health: test cases
 
-138 cases: 60 happy paths, 56 unhappy paths and 22 edge cases. The plan behind them is in [TEST-SPEC.md](TEST-SPEC.md) and the last results are in [results.html](results.html).
+143 cases: 63 happy paths, 58 unhappy paths and 22 edge cases. The plan behind them is in [TEST-SPEC.md](TEST-SPEC.md) and the last results are in [results.html](results.html).
 
 This file is made from the tests by `npm run docs`. Change a case in its `.spec.js` file, not here.
 
@@ -59,6 +59,7 @@ This file is made from the tests by `npm run docs`. Change a case in its `.spec.
 | HP-11 | Unhappy | Looking at another hospital does not change the one chosen | Choose Medanta and continue to flights. Go back to the list, open Artemis to read it, then go back without choosing it. | Medanta is still the chosen hospital. |
 | HP-12 | Happy | The page says when details were checked | Open the Medanta page. | It shows “Details checked” with the date, and asks people to confirm costs with the hospital. |
 | HP-13 | Happy | Link to a hospital’s own doctor search | Open Life Kingsbury and tap “Find a doctor on their website”. | The hospital group’s doctor search opens. |
+| HP-14 | Happy | The hospital can be swapped from Review | On Review, tap Edit beside Hospital, then “See other hospitals”. Open Artemis and choose it. | Review opens again and shows Artemis, with every other answer kept. |
 
 ## Flights
 
@@ -141,6 +142,8 @@ This file is made from the tests by `npm run docs`. Change a case in its `.spec.
 | RV-17 | Unhappy | Backup by email app when the service fails | With a concierge address saved in Settings, send while the service is down, then tap “Send from my email app”. | The phone’s email app opens, addressed to the concierge, holding the whole request. |
 | RV-18 | Unhappy | A backup exists when the email service is down | Without changing any settings, send while the service is down. | The patient is offered another way to reach the concierge. |
 | RV-19 | Unhappy | A request changed after sending is not shown as already sent | Send a request. Press the phone’s Back button to the hospital list, choose a different hospital and continue to Review. | Review says the changed request has not been sent yet. |
+| RV-20 | Unhappy | Travel dates that have passed are not sent | Fill in a request leaving on 10 June 2027. Reopen it on 20 June and go to Review, then send. | Review explains that the old dates were removed, and the request is sent without them. |
+| RV-21 | Unhappy | A request with no answers cannot be sent | Reach Review with nothing filled in, agree and tap Send. | The app asks for a hospital and sends nothing. |
 
 ## Confirmation
 
@@ -168,12 +171,14 @@ This file is made from the tests by `npm run docs`. Change a case in its `.spec.
 
 | ID | Type | Case | Steps | Expected result |
 | --- | --- | --- | --- | --- |
-| SE-01 | Happy | Settings shows the version | Tap the gear icon. | “Version 1.1.0” is shown. |
+| SE-01 | Happy | Settings shows the version | Tap the gear icon. | The version number in app.json is shown. |
 | SE-02 | Unhappy | A wrong key or email is refused | Enter “12345” as the key and “concierge” as the email, then Save. | Both are marked with a message, and “Saved” does not appear. |
 | SE-03 | Happy | A different key is used for sending | Save another valid key, reload the app, then send a request. | The request carries the new key. |
 | SE-04 | Unhappy | Clearing the key switches to the patient’s own email app | Empty the key, enter a concierge address and Save. Then send a request. | The patient’s own email app opens instead of the email service. |
 | SE-05 | Happy | “Clear my details” erases the saved answers | With a request part-way, tap “Clear my details” in Settings. | The name, contacts and choices are gone from the phone. |
 | SE-06 | Unhappy | After clearing, reopening does not return to an empty request | Leave the app on Review. More than 3 hours later, open it, tap “Clear my details” in Settings, close it and open it again. | The first screen opens. It is not possible to send an empty request. |
+| SE-07 | Happy | Details can be cleared from the first screen | With a saved request, tap “Clear my details from this phone” on the first screen. Choose “Keep them”, then do it again and confirm. | The app asks first. Keeping changes nothing, and confirming erases everything. |
+| SE-08 | Happy | Another email service works without a code change | Set sendEndpoint to another service and empty the key, as in concierge.config.json. Send a request. | The request goes to that service. The app no longer mentions Web3Forms. |
 
 ## Screen sizes
 

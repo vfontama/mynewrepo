@@ -2,9 +2,9 @@
 
 | | |
 | --- | --- |
-| Covers | Safiri Health web app, version 1.1.0, as published at <https://vfontama.github.io/mynewrepo/> |
-| Written | 28 December 2026 |
-| Test cases | [TEST-CASES.md](TEST-CASES.md): 138 cases (60 happy paths, 56 unhappy paths, 22 edge cases) |
+| Covers | Safiri Health web app, version 1.2.0, built in `/docs`. It goes live at <https://vfontama.github.io/mynewrepo/> when merged. |
+| Written | 28 December 2026, updated the same day for version 1.2.0 |
+| Test cases | [TEST-CASES.md](TEST-CASES.md): 143 cases (63 happy paths, 58 unhappy paths, 22 edge cases) |
 | Latest results | [results.html](results.html) |
 
 ## 1. What the tests must show
@@ -32,15 +32,15 @@ Expected results come from the app's specification. Where it says nothing, they 
 | Choose a medical specialty | SP-01 to SP-08 |
 | Choose India, Turkey, China or South Africa | DE-01 to DE-04 |
 | See the right hospitals, search, filter and rank them | HL-01 to HL-11 |
-| Show contact details and ratings, and contact the hospital | HP-01 to HP-13 |
+| Show contact details and ratings, and contact the hospital | HP-01 to HP-14 |
 | Find doctors | HP-08, HP-09, HP-10, HP-13 |
 | Search flights | FL-01 to FL-14 |
 | Search accommodation near the hospital | ST-01 to ST-08 |
 | Come back easily, and be told not to book yet | FL-10, FL-11, FL-12, ST-08 |
 | Collect the patient's and carer's details | DT-01 to DT-21 |
-| Email a complete request to the concierge | RV-01 to RV-19, CF-01 to CF-04 |
-| Change where requests go | SE-02, SE-03, SE-04, RV-17 |
-| Continue a request later, and erase details | CB-01 to CB-08, SE-05, SE-06 |
+| Email a complete request to the concierge | RV-01 to RV-21, CF-01 to CF-04 |
+| Change where requests go | SE-02, SE-03, SE-04, SE-08, RV-17 |
+| Continue a request later, and erase details | CB-01 to CB-08, SE-05 to SE-07 |
 | Work on iPhone and Android screens | SC-01 to SC-03, and every screen case runs at both sizes |
 | Be usable by people with disabilities | AC-01 to AC-05 |
 | Cope with weak connections | NW-01, NW-02, RV-05 to RV-11 |
@@ -69,7 +69,9 @@ A case passes only if the expected result appears at both screen sizes and the p
 | Medium | A patient could be misled, blocked or give up, but there is a way round. |
 | Low | An annoyance, or something only testers meet. |
 
-A release should have no failed High case. Failures stay in the results until the app is fixed. Tests are not changed to make them pass.
+A release needs at least 95% of cases passing and no failed High case. Failures stay in the results until the app is fixed. Expected results are not loosened to make a case pass.
+
+Three cases were adjusted for version 1.2.0, with the same expected results: SE-01 reads the new version number, HP-01 reads the contact rows from the screen, and HP-10 now taps “Choose this hospital”, because opening a page no longer chooses it.
 
 ## 6. Not covered
 

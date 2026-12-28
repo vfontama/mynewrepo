@@ -20,6 +20,9 @@ import { c, f, MAX_WIDTH } from './theme';
 
 export type IconType = typeof Check;
 
+// The web build ignores accessibilityState, so it needs the matching aria attribute as well.
+const pressedState = (on: boolean) => ({ accessibilityState: { selected: on }, 'aria-pressed': on });
+
 type TProps = TextProps & { style?: StyleProp<TextStyle> };
 export const Title = ({ style, ...p }: TProps) => <Text accessibilityRole="header" {...p} style={[st.title, style]} />;
 export const Heading = ({ style, ...p }: TProps) => <Text accessibilityRole="header" {...p} style={[st.heading, style]} />;
@@ -41,7 +44,7 @@ export function Page({ step, title, intro, footer, children }: {
           <ArrowLeft color={c.ink} size={24} />
         </Pressable>
         {step ? (
-          <View style={st.progress} accessible accessibilityLabel={`Step ${step} of ${STEPS}`}>
+          <View style={st.progress} accessible role="progressbar" aria-label={`Step ${step} of ${STEPS}`} aria-valuemin={1} aria-valuemax={STEPS} aria-valuenow={step}>
             {Array.from({ length: STEPS }, (_, i) => (
               <View key={i} style={[st.segment, i < step && { backgroundColor: c.indigo }]} />
             ))}
@@ -94,7 +97,7 @@ export function Chip({ label, on, onPress }: { label: string; on: boolean; onPre
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityState={{ selected: on }}
+      {...pressedState(on)}
       style={[st.chip, on && { backgroundColor: c.indigo, borderColor: c.indigo }]}
     >
       <Text style={[st.chipText, on && { color: '#FFFFFF' }]}>{label}</Text>
@@ -153,7 +156,7 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
         style={st.searchInput}
       />
       {value ? (
-        <Pressable onPress={() => onChange('')} accessibilityRole="button" accessibilityLabel="Clear search" hitSlop={12}>
+        <Pressable onPress={() => onChange('')} accessibilityRole="button" accessibilityLabel="Clear search" style={st.clear}>
           <X color={c.muted} size={20} />
         </Pressable>
       ) : null}
@@ -172,7 +175,7 @@ export function Field({ label, error, hint, optional, ...input }: TextInputProps
         {optional ? <Text style={st.optional}> (optional)</Text> : null}
       </Text>
       <TextInput
-        placeholderTextColor="#767D9C"
+        placeholderTextColor={c.muted}
         accessibilityLabel={label}
         {...input}
         onFocus={() => setFocused(true)}
@@ -229,7 +232,7 @@ function PickerButton({ label, text, placeholder, error, onPress }: {
         accessibilityLabel={`${label}: ${text || placeholder}`}
         style={[st.input, st.picker, !!error && { borderColor: c.red }]}
       >
-        <Text numberOfLines={1} style={[st.pickerText, !text && { color: '#767D9C' }]}>{text || placeholder}</Text>
+        <Text numberOfLines={1} style={[st.pickerText, !text && { color: c.muted }]}>{text || placeholder}</Text>
         <ChevronDown color={c.muted} size={20} />
       </Pressable>
       {error ? <Text style={st.error}>{error}</Text> : null}
@@ -259,7 +262,7 @@ export function Select({ label, value, options, placeholder, searchLabel, error,
                 key={o.value}
                 onPress={() => { onChange(o.value); close(); }}
                 accessibilityRole="button"
-                accessibilityState={{ selected: o.value === value }}
+                {...pressedState(o.value === value)}
                 style={st.option}
               >
                 <View style={st.fill}>
@@ -328,7 +331,7 @@ export function DateField({ label, value, min, error, onChange }: {
                     onPress={() => { onChange(iso); setOpen(false); }}
                     accessibilityRole="button"
                     accessibilityLabel={showDate(iso)}
-                    accessibilityState={{ selected: on, disabled: off }}
+                    {...pressedState(on)}
                     style={[st.day, on && { backgroundColor: c.indigo }]}
                   >
                     <Text style={[st.dayText, off && { color: '#A9AFC9' }, on && { color: '#FFFFFF' }]}>{d}</Text>
@@ -346,7 +349,7 @@ export function DateField({ label, value, min, error, onChange }: {
 export function CheckRow({ label, on, onPress, error }: { label: string; on: boolean; onPress: () => void; error?: string }) {
   return (
     <View style={{ marginBottom: 16 }}>
-      <Pressable onPress={onPress} accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={label} style={st.checkRow}>
+      <Pressable onPress={onPress} accessibilityRole="checkbox" accessibilityState={{ checked: on }} aria-checked={on} accessibilityLabel={label} style={st.checkRow}>
         <View style={[st.box, on && { backgroundColor: c.indigo, borderColor: c.indigo }, !!error && { borderColor: c.red }]}>
           {on ? <Check color="#FFFFFF" size={18} strokeWidth={3} /> : null}
         </View>
@@ -389,6 +392,7 @@ const st = StyleSheet.create({
   ratingScale: { fontFamily: f.body, fontSize: 14, color: c.muted },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderRadius: 14, borderWidth: 1.5, borderColor: c.line, backgroundColor: c.surface, paddingHorizontal: 14 },
   searchInput: { flex: 1, minWidth: 0, height: 49, fontFamily: f.body, fontSize: 16, color: c.ink, ...(Platform.OS === 'web' ? { outlineStyle: 'none' as never } : {}) },
+  clear: { width: 44, height: 44, marginRight: -10, alignItems: 'center', justifyContent: 'center' },
   field: { marginBottom: 18 },
   label: { fontFamily: f.bold, fontSize: 15, lineHeight: 20, color: c.ink, marginBottom: 7 },
   optional: { fontFamily: f.body, color: c.muted },

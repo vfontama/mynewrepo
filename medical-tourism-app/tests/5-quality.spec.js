@@ -52,7 +52,7 @@ tc('SC-03', 'edge', 'On a computer the app stays in a phone-width column', {
   expect(Math.abs(box.x + box.width / 2 - 640)).toBeLessThan(10);
 });
 tc('AC-01', 'unhappy', 'Screen readers are told whether a box is ticked', {
-  steps: 'Tick the agreement on Review and read what a screen reader is given.', expected: 'The box is announced as unticked, then ticked.', known: 'K3',
+  steps: 'Tick the agreement on Review and read what a screen reader is given.', expected: 'The box is announced as unticked, then ticked.',
 }, async ({ app }) => {
   await app.at('review', full);
   await expect(app.consent()).toHaveAttribute('aria-checked', 'false', { timeout: 1000 });
@@ -60,7 +60,7 @@ tc('AC-01', 'unhappy', 'Screen readers are told whether a box is ticked', {
   await expect(app.consent()).toHaveAttribute('aria-checked', 'true', { timeout: 1000 });
 });
 tc('AC-02', 'unhappy', 'Screen readers are told which option is chosen', {
-  steps: 'Choose Hotel on step 5 and read what a screen reader is given.', expected: 'Hotel is announced as selected or pressed.', known: 'K3',
+  steps: 'Choose Hotel on step 5 and read what a screen reader is given.', expected: 'Hotel is announced as selected or pressed.',
 }, async ({ app }) => {
   await app.at('stay', full);
   await app.tap('Hotel');

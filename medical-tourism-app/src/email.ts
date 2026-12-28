@@ -26,7 +26,7 @@ export function buildSections(t: Trip): Section[] {
         ['Email address', t.email],
         ['Telephone', phone],
         ['WhatsApp', t.whatsappSame ? phone : t.whatsapp && toInternational(t.whatsapp, t.homeCountry)],
-        ['Home address', [t.address, t.city, homeByCode(t.homeCountry)?.name].filter(Boolean).join(', ')],
+        ['Home address', [t.address.trim(), t.city.trim(), homeByCode(t.homeCountry)?.name].filter(Boolean).join(', ')],
         ['Best way to reach them', t.contactBy],
       ],
     },
@@ -76,12 +76,12 @@ export function buildSections(t: Trip): Section[] {
     },
   ];
   return all
-    .map((sec) => ({ ...sec, rows: sec.rows.filter(([, v]) => v.trim()) }))
+    .map((sec) => ({ ...sec, rows: sec.rows.map(([k, v]): [string, string] => [k, v.trim()]).filter(([, v]) => v) }))
     .filter((sec) => sec.rows.length > 0);
 }
 
 export const subjectFor = (t: Trip, ref: string) =>
-  `Patient request ${ref}: ${t.name}, ${specialtyById(t.specialty)?.label ?? 'care'} in ${destinationName(t.country)}`;
+  `Patient request ${ref}: ${t.name.trim()}, ${specialtyById(t.specialty)?.label ?? 'care'} in ${destinationName(t.country)}`;
 
 /** Plain-text version, used when the request is sent from the person's own mail app. */
 export const plainText = (t: Trip, ref: string) =>
@@ -92,7 +92,11 @@ export const plainText = (t: Trip, ref: string) =>
     ),
   ].join('\n\n');
 
-/** Sends the request as an email through Web3Forms. True only when the service confirms it accepted it. */
+/** Web3Forms needs a key and keeps a copy. A service of our own at `sendEndpoint` needs neither. */
+export const usesWeb3Forms = config.sendEndpoint.includes('web3forms.com');
+export const canSend = (key: string) => !!config.sendEndpoint && (!!key || !usesWeb3Forms);
+
+/** Posts the request to the service that emails it. True only when the service confirms it accepted it. */
 export async function sendRequest(t: Trip, ref: string, key: string): Promise<boolean> {
   const fields: Record<string, string> = { Reference: ref };
   for (const sec of buildSections(t)) for (const [k, v] of sec.rows) fields[k] = v;
@@ -104,10 +108,10 @@ export async function sendRequest(t: Trip, ref: string, key: string): Promise<bo
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        access_key: key,
+        ...(key ? { access_key: key } : {}),
         subject: subjectFor(t, ref),
         from_name: config.appName,
-        replyto: t.email,
+        replyto: t.email.trim(),
         ...fields,
       }),
       signal: controller.signal,
