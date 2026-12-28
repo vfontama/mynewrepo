@@ -2,6 +2,8 @@
 
 A phone app that helps patients and carers in Africa find a hospital in India, Turkey, China or South Africa, look up flights and a place to stay, and send the plan to a concierge. One Expo (React Native) codebase runs on iPhone, Android and the web. "Safiri" is a working name.
 
+What the app must do, how it works and what is left before launch: [SPEC.md](SPEC.md). Instructions for Claude: [the skill file](../.claude/skills/safiri-health/SKILL.md).
+
 ## Change where requests go
 
 Edit `concierge.config.json`:
