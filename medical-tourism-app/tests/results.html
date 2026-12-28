@@ -22,16 +22,15 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 </style>
 </head>
 <body>
-<h1>141 of 143 test cases passed</h1>
+<h1>142 of 143 test cases passed</h1>
 <p class="meta">Safiri Health 1.2.0, tested 28 December 2026</p>
-<p>The main journey works: a patient can choose a specialty, country and hospital, look at flights and lodging, and send a request. 2 cases failed, and none of them is of high importance.</p>
+<p>The main journey works: a patient can choose a specialty, country and hospital, look at flights and lodging, and send a request. 1 case failed. Nothing of high importance failed.</p>
 <p>The first run, on version 1.1.0, passed 118 of 138 cases. 5 cases were added for the changes made since.</p>
 
 <h2>What failed</h2>
 <table>
 <tr><th>Importance</th><th>Problem</th><th>Case</th></tr>
 <tr><td>Medium</td><td>If the email service is down, the patient has no other way to send.<br><small>The app keeps the answers and they can try again. The backup needs a concierge address or phone number that you are happy to make public. Already on the known problems list.</small></td><td class="id">RV-18</td></tr>
-<tr><td>Low</td><td>The live site is still version 1.1.0.<br><small>The fixes are tested but not published. This passes once the update is merged and live.</small></td><td class="id">RE-02</td></tr>
 </table>
 
 <h2>Results by area</h2>
@@ -53,8 +52,8 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <tr><td>Weak connections</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr>
 <tr><td>Privacy</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
 <tr><td>Hospital data</td><td class="num">6</td><td class="num">6</td><td class="num">0</td></tr>
-<tr><td>Published app</td><td class="num">5</td><td class="num">4</td><td class="num fail">1</td></tr>
-<tr><th>Total</th><th class="num">143</th><th class="num">141</th><th class="num">2</th></tr>
+<tr><td>Published app</td><td class="num">5</td><td class="num">5</td><td class="num">0</td></tr>
+<tr><th>Total</th><th class="num">143</th><th class="num">142</th><th class="num">1</th></tr>
 </table>
 
 <h2>How it was tested</h2>
@@ -204,7 +203,7 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <tr><td class="id">DA-05</td><td>Web links are secure and well formed</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">DA-06</td><td>Both copies of the hospital file match</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RE-01</td><td>The code passes its type check</td><td>Happy</td><td class="pass">Passed</td></tr>
-<tr><td class="id">RE-02</td><td>The live site is the build that was tested</td><td>Happy</td><td class="fail">Failed</td></tr>
+<tr><td class="id">RE-02</td><td>The live site is the build that was tested</td><td>Happy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RE-03</td><td>The download is small enough for mobile data</td><td>Edge</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RE-04</td><td>No private concierge address in the public code</td><td>Unhappy</td><td class="pass">Passed</td></tr>
 <tr><td class="id">RE-05</td><td>The app can be added to a phone’s home screen</td><td>Happy</td><td class="pass">Passed</td></tr>

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Covers | Safiri Health web app, version 1.2.0, built in `/docs`. It goes live at <https://vfontama.github.io/mynewrepo/> when merged. |
+| Covers | Safiri Health web app, version 1.2.0, as published at <https://vfontama.github.io/mynewrepo/> |
 | Written | 28 December 2026, updated the same day for version 1.2.0 |
 | Test cases | [TEST-CASES.md](TEST-CASES.md): 143 cases (63 happy paths, 58 unhappy paths, 22 edge cases) |
 | Latest results | [results.html](results.html) |

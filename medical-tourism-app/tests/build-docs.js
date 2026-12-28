@@ -78,7 +78,7 @@ summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 <body>
 <h1>${n((c) => c.ok)} of ${list.length} test cases passed</h1>
 <p class="meta">Safiri Health ${require('../app.json').expo.version}, tested ${day}</p>
-<p>The main journey works: a patient can choose a specialty, country and hospital, look at flights and lodging, and send a request. ${bad.length} cases failed, and ${high ? `${high} of them should be fixed before real patients use the app` : 'none of them is of high importance'}.</p>
+<p>The main journey works: a patient can choose a specialty, country and hospital, look at flights and lodging, and send a request. ${bad.length} ${bad.length === 1 ? 'case' : 'cases'} failed. ${high ? `${high} should be fixed before real patients use the app.` : 'Nothing of high importance failed.'}</p>
 <p>The first run, on version 1.1.0, passed 118 of 138 cases. ${list.length - 138} cases were added for the changes made since.</p>
 
 <h2>What failed</h2>
