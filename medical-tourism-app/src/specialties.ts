@@ -22,11 +22,11 @@ import Wind from 'lucide-react-native/icons/wind';
 /** `plain` is what a patient would say; `label` is the medical name; `also` feeds the search box. */
 export const specialties = [
   { id: 'cardiology', plain: 'Heart', label: 'Cardiology', also: 'cardiac bypass valve chest', icon: HeartPulse },
-  { id: 'oncology', plain: 'Cancer', label: 'Oncology', also: 'tumour tumor chemotherapy radiotherapy', icon: Ribbon },
+  { id: 'oncology', plain: 'Cancer', label: 'Oncology', also: 'breast prostate tumour tumor chemotherapy radiotherapy', icon: Ribbon },
   { id: 'obgyn', plain: 'Women and pregnancy', label: 'OB-GYN', also: 'obgn gynaecology gynecology obstetrics fibroids maternity', icon: Flower },
   { id: 'pediatrics', plain: 'Children', label: 'Paediatrics', also: 'pediatrics child baby kids', icon: Baby },
   { id: 'dental', plain: 'Teeth', label: 'Dental', also: 'dentist implants tooth', icon: Smile },
-  { id: 'orthopedics', plain: 'Bones and joints', label: 'Orthopaedics', also: 'orthopedics knee hip replacement spine fracture', icon: Bone },
+  { id: 'orthopedics', plain: 'Bones and joints', label: 'Orthopaedics', also: 'orthopedics orthopaedics back knee hip replacement spine fracture', icon: Bone },
   { id: 'fertility', plain: 'Fertility', label: 'IVF and fertility', also: 'infertility ivf conceive', icon: Dna },
   { id: 'neurology', plain: 'Brain and nerves', label: 'Neurology and neurosurgery', also: 'stroke epilepsy spine', icon: Brain },
   { id: 'transplant', plain: 'Organ transplant', label: 'Transplant', also: 'kidney liver bone marrow', icon: HandHeart },

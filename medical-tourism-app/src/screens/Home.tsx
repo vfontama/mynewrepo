@@ -7,7 +7,9 @@ import config from '../../concierge.config.json';
 import { destinationName, findHospitals, hospitalById } from '../data';
 import { Adire } from '../motifs';
 import { specialties, specialtyById } from '../specialties';
+import { ClearDetails } from '../ClearDetails';
 import { useApp } from '../store';
+import { wordScore } from '../text';
 import { c, f } from '../theme';
 import { Body, Heading, SearchBox, Small } from '../ui';
 
@@ -18,13 +20,15 @@ export default function Home() {
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
   const words = query.trim().toLowerCase();
-  const matches = specialties.filter((s) => `${s.plain} ${s.label} ${s.also}`.toLowerCase().includes(words));
+  const score = new Map(specialties.map((s) => [s.id, wordScore(`${s.plain} ${s.label} ${s.also}`, words)]));
+  // The specialty matching the most words comes first.
+  const matches = words ? specialties.filter((s) => score.get(s.id)).sort((a, b) => score.get(b.id)! - score.get(a.id)!) : specialties;
   const featured = words ? [] : matches.slice(0, FEATURED);
   const rest = words ? matches : matches.slice(FEATURED);
 
   const choose = (id: string) => {
     // A different specialty makes the earlier hospital choice out of date.
-    set(id === trip.specialty ? { sentRef: '' } : { specialty: id, hospitalId: null, doctor: null, sentRef: '' });
+    set(id === trip.specialty ? { sentRef: '' } : { specialty: id, hospitalId: null, viewId: null, doctor: null, sentRef: '' });
     go('destination');
   };
 
@@ -104,6 +108,7 @@ export default function Home() {
         <Small style={{ marginTop: 28 }}>
           This app is for planned treatment. In an emergency, go to your nearest hospital.
         </Small>
+        <View style={{ marginTop: 12 }}><ClearDetails /></View>
       </View>
     </ScrollView>
   );

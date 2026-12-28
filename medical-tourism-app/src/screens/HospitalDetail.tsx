@@ -18,7 +18,7 @@ function ContactRow({ icon: Icon, label, value, onPress, tint = c.indigo, bg = c
   icon: IconType; label: string; value: string; onPress: () => void; tint?: string; bg?: string;
 }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="link" accessibilityLabel={`${label}, ${value}`} style={({ pressed }) => [st.contact, pressed && { opacity: 0.6 }]}>
+    <Pressable onPress={onPress} accessibilityRole="link" style={({ pressed }) => [st.contact, pressed && { opacity: 0.6 }]}>
       <View style={[st.contactIcon, { backgroundColor: bg }]}><Icon color={tint} size={22} /></View>
       <View style={{ flex: 1 }}>
         <Text style={st.contactLabel}>{label}</Text>
@@ -32,12 +32,19 @@ const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').split('/
 
 export default function HospitalDetail() {
   const { trip } = useApp();
-  const hospital = hospitalById(trip.hospitalId);
+  const hospital = hospitalById(trip.viewId ?? trip.hospitalId);
   return hospital ? <Detail h={hospital} /> : <Page step={3} title="Choose a hospital first"><Body>Go back and pick a hospital from the list.</Body></Page>;
 }
 
 function Detail({ h }: { h: Hospital }) {
-  const { trip, set, go } = useApp();
+  const { trip, set, go, finishEdit } = useApp();
+  // Looking at a page changes nothing. Choosing the hospital, or a doctor there, does.
+  const chosen = trip.hospitalId === h.id;
+  const choose = () => {
+    if (!chosen) set({ hospitalId: h.id, doctor: null });
+    if (finishEdit) finishEdit();
+    else go('flights');
+  };
   const specialty = specialtyById(trip.specialty);
   const hello =
     `Hello ${h.name}. I am looking for ${specialty?.label ?? 'specialist'} treatment and live outside ${destinationName(h.country)}. ` +
@@ -46,7 +53,12 @@ function Detail({ h }: { h: Hospital }) {
   const missing = [!h.phone && 'telephone number', !h.whatsapp && 'WhatsApp number', !h.email && 'email address'].filter(Boolean);
 
   return (
-    <Page step={3} title={h.name} footer={<Button label="Choose this hospital" onPress={() => go('flights')} />}>
+    <Page step={3} title={h.name} footer={
+      <>
+        <Button label="Choose this hospital" onPress={choose} />
+        {finishEdit && chosen ? <Button label="See other hospitals" kind="quiet" onPress={() => go('hospitals')} /> : null}
+      </>
+    }>
       <View style={[st.band, { backgroundColor: countryTint[h.country].bg }]}>
         <CountryMotif code={h.country} />
       </View>
@@ -80,13 +92,13 @@ function Detail({ h }: { h: Hospital }) {
 
       {doctors.length > 0 || h.doctorsUrl ? <Heading style={st.section}>{specialty?.label} doctors</Heading> : null}
       {doctors.map((d) => {
-        const on = trip.doctor === d.name;
+        const on = chosen && trip.doctor === d.name;
         return (
           <Card key={d.name} style={{ marginBottom: 10 }}>
             <Text style={st.contactLabel}>{d.name}</Text>
             {d.title ? <Small>{d.title}</Small> : null}
             <View style={st.doctorActions}>
-              <Chip label={on ? 'Preferred doctor' : 'Prefer this doctor'} on={on} onPress={() => set({ doctor: on ? null : d.name })} />
+              <Chip label={on ? 'Preferred doctor' : 'Prefer this doctor'} on={on} onPress={() => set({ hospitalId: h.id, doctor: on ? null : d.name })} />
               {d.url ? <Chip label="View profile" on={false} onPress={() => open(d.url!)} /> : null}
             </View>
           </Card>

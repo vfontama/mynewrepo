@@ -10,17 +10,18 @@ import { useLookAround } from '../LookAround';
 import { homes } from '../places';
 import { useApp } from '../store';
 import { c, f } from '../theme';
-import { Button, CheckRow, DateField, Field, Page, Select, Small } from '../ui';
+import { Button, CheckRow, DateField, Field, Notice, Page, Select, Small } from '../ui';
 
 const airports = homes.flatMap((h) => h.airports.map((a) => ({ value: a.iata, label: `${a.city} (${a.iata})`, detail: h.name, home: h.code })));
 
 export default function Flights() {
-  const { trip, set, go } = useApp();
+  const { trip, set, go, finishEdit } = useApp();
   const h = hospitalById(trip.hospitalId);
   const [tried, setTried] = useState(false);
   const [openReturn, setOpenReturn] = useState(!!trip.departDate && !trip.returnDate);
-  const toStay = () => go('stay');
-  const { look, sheets } = useLookAround('flights', { label: 'Continue to your stay', onPress: toStay }, {
+  const toStay = finishEdit ?? (() => go('stay'));
+  const nextLabel = finishEdit ? 'Save and return to your request' : 'Continue to your stay';
+  const { look, sheets } = useLookAround('flights', { label: nextLabel, onPress: toStay }, {
     label: 'Flight you liked', placeholder: 'Airline, flight number or price',
     value: trip.flightNote, onChange: (v) => set({ flightNote: v }),
   });
@@ -36,8 +37,9 @@ export default function Flights() {
       step={4}
       title="Plan your flights"
       intro={`To ${h.city}${h.airport ? ` (${h.airport})` : ''}, for ${h.name}. Just plan for now. The concierge will confirm dates before you book.`}
-      footer={<Button label={trip.departDate ? 'Continue to your stay' : 'Skip flights for now'} onPress={toStay} />}
+      footer={<Button label={trip.departDate || finishEdit ? nextLabel : 'Skip flights for now'} onPress={toStay} />}
     >
+      {trip.datesPassed ? <Notice>Your earlier travel dates have passed, so we removed them. Choose new ones.</Notice> : null}
       <Select
         label="Flying from"
         value={trip.fromAirport}
@@ -54,7 +56,7 @@ export default function Flights() {
         label="Leaving"
         value={trip.departDate}
         error={tried && !trip.departDate ? 'Choose the day you want to leave.' : undefined}
-        onChange={(v) => set({ departDate: v, returnDate: trip.returnDate && trip.returnDate <= v ? null : trip.returnDate })}
+        onChange={(v) => set({ departDate: v, datesPassed: false, returnDate: trip.returnDate && trip.returnDate <= v ? null : trip.returnDate })}
       />
       {!openReturn ? (
         <DateField

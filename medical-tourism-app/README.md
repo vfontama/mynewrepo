@@ -9,14 +9,14 @@ Edit `concierge.config.json`:
 | Setting | What it does |
 | --- | --- |
 | `appName` | Name shown in the app. Also change `name` in `app.json`. |
-| `web3formsKey` | Key from [web3forms.com](https://web3forms.com). Requests go straight to the inbox the key belongs to. |
+| `web3formsKey` | Key from [web3forms.com](https://web3forms.com). Requests go straight to the inbox the key belongs to. Leave it empty when `sendEndpoint` is your own service. |
 | `conciergeEmail` | Used when there is no key, or sending fails: the patient's own email app opens with the request addressed here. |
 | `sendEndpoint` | Service that turns a request into an email |
 | `allowInAppSettings` | Shows Settings in the app, where a tester can change the key and address on their own phone. Set to `false` before launch. |
 
 This repository is public, so anything in that file is too. A Web3Forms key is meant to be public and hides the address; `conciergeEmail` is readable by anyone, so leave it empty to keep the address private.
 
-Web3Forms is a third party that stores submissions (three years by default, adjustable per form). Before handling real patients' details, point `sendEndpoint` at your own server. It should accept the JSON in `src/email.ts` and answer `{"success": true}`.
+Web3Forms is a third party that stores submissions (three years by default, adjustable per form). Before handling real patients' details, point `sendEndpoint` at your own server. No code change is needed, and the app stops mentioning Web3Forms. The server should accept the JSON in `src/email.ts` and answer `{"success": true}`.
 
 ## Run it
 

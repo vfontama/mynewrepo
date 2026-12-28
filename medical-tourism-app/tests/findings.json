@@ -1,0 +1,12 @@
+{
+  "RV-18": [
+    "Medium",
+    "If the email service is down, the patient has no other way to send.",
+    "The app keeps the answers and they can try again. The backup needs a concierge address or phone number that you are happy to make public."
+  ],
+  "RE-02": [
+    "Low",
+    "The live site is still version 1.1.0.",
+    "The fixes are tested but not published. This passes once the update is merged and live."
+  ]
+}

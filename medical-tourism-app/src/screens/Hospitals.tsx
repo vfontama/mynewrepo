@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { destinationName, findHospitals, ratingFrom, shortSource, sortBySource, sourcesFor } from '../data';
 import { specialtyById } from '../specialties';
 import { useApp } from '../store';
+import { hasAllWords } from '../text';
 import { c, f } from '../theme';
 import { Body, Button, Chip, ChipScroller, Page, RatingLine, SearchBox, Small } from '../ui';
 
@@ -19,10 +20,9 @@ export default function Hospitals() {
   const isJci = (list: string[]) => list.some((a) => /\bJCI\b/i.test(a));
   const sources = sourcesFor(all);
   const sortedBy = sortSource ?? sources[0] ?? null;
-  const words = query.trim().toLowerCase();
   const matching = all
     .filter((h) => (!city || h.city === city) && (!jci || isJci(h.accreditations)))
-    .filter((h) => `${h.name} ${h.city} ${h.address ?? ''}`.toLowerCase().includes(words));
+    .filter((h) => hasAllWords(`${h.name} ${h.city} ${h.address ?? ''}`, query));
   const shown = sortBySource(matching, sortedBy);
   const reset = () => { setQuery(''); setCity(null); setJci(false); };
 
@@ -58,7 +58,7 @@ export default function Hospitals() {
         <Pressable
           key={h.id}
           onPress={() => {
-            set(h.id === trip.hospitalId ? {} : { hospitalId: h.id, doctor: null });
+            set({ viewId: h.id });
             go('hospital');
           }}
           accessibilityRole="button"

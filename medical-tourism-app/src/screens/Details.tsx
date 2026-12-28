@@ -1,35 +1,23 @@
 import { useState } from 'react';
 import { Text, View } from 'react-native';
-import { homes, isPhone, toInternational, homeByCode } from '../places';
-import { useApp, type Trip } from '../store';
+import { homeByCode, homes } from '../places';
+import { useApp } from '../store';
 import { c, f } from '../theme';
 import { Button, CheckRow, Chip, ChipRow, Field, Heading, Notice, Page, Select } from '../ui';
-
-type Errors = Partial<Record<keyof Trip, string>>;
-
-function check(t: Trip): Errors {
-  const e: Errors = {};
-  if (t.name.trim().length < 2) e.name = 'Enter the patient’s full name.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t.email.trim())) e.email = 'Enter a full email address, such as name@example.com.';
-  if (!t.homeCountry) e.homeCountry = 'Choose the country you live in.';
-  if (!t.city.trim()) e.city = 'Enter your town or city.';
-  if (!t.address.trim()) e.address = 'Enter your street address or area.';
-  if (!isPhone(toInternational(t.phone, t.homeCountry))) e.phone = 'Enter a phone number we can call.';
-  if (!t.whatsappSame && !isPhone(toInternational(t.whatsapp, t.homeCountry))) e.whatsapp = 'Enter your WhatsApp number.';
-  if (t.forSomeoneElse && t.carerName.trim().length < 2) e.carerName = 'Enter your own name.';
-  return e;
-}
+import { checkDetails } from '../validate';
 
 export default function Details() {
-  const { trip, set, go } = useApp();
+  const { trip, set, go, finishEdit } = useApp();
   const [tried, setTried] = useState(false);
-  const e = tried ? check(trip) : {};
+  const e = tried ? checkDetails(trip) : {};
   const count = Object.keys(e).length;
   const dial = homeByCode(trip.homeCountry)?.dial;
 
   const next = () => {
     setTried(true);
-    if (Object.keys(check(trip)).length === 0) go('review');
+    if (Object.keys(checkDetails(trip)).length > 0) return;
+    if (finishEdit) finishEdit();
+    else go('review');
   };
 
   return (
@@ -50,7 +38,7 @@ export default function Details() {
       ) : null}
 
       <Field label="Patient’s full name" value={trip.name} onChangeText={(v) => set({ name: v })} error={e.name} hint="As written in their passport" autoComplete={trip.forSomeoneElse ? 'off' : 'name'} />
-      <Field label="Patient’s age" optional value={trip.age} onChangeText={(v) => set({ age: v.replace(/\D/g, '').slice(0, 3) })} keyboardType="number-pad" />
+      <Field label="Patient’s age" optional value={trip.age} onChangeText={(v) => set({ age: v.replace(/\D/g, '').slice(0, 3) })} error={e.age} keyboardType="number-pad" />
 
       <Heading style={{ marginTop: 8, marginBottom: 14 }}>How to reach you</Heading>
       <Select

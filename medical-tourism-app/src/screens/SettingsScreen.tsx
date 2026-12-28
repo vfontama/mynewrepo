@@ -3,8 +3,8 @@ import app from '../../app.json';
 import config from '../../concierge.config.json';
 import { useApp } from '../store';
 import { Button, Field, Heading, Notice, Page, Small } from '../ui';
+import { isEmail } from '../validate';
 
-const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const isKey = (v: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v);
 
 export default function SettingsScreen() {
@@ -47,6 +47,7 @@ export default function SettingsScreen() {
         error={state === 'checked' && badEmail ? 'Enter a full email address.' : undefined}
       />
       <Button label="Save" onPress={save} />
+      {key.trim() !== config.web3formsKey ? <Button label="Put back the built-in key" kind="quiet" onPress={() => { setKey(config.web3formsKey); setState('editing'); }} /> : null}
       {state === 'saved' ? <Notice>Saved.</Notice> : null}
       <Heading style={{ marginTop: 32, marginBottom: 8 }}>Your information</Heading>
       <Small style={{ marginBottom: 14 }}>Removes the details and choices {config.appName} has saved on this phone.</Small>

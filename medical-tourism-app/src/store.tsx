@@ -3,11 +3,15 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { BackHandler, Platform } from 'react-native';
 import config from '../concierge.config.json';
 import type { CountryCode } from './data';
+import { today } from './dates';
 
 export type Trip = {
   specialty: string | null;
   country: CountryCode | null;
+  /** The hospital the person chose. */
   hospitalId: string | null;
+  /** The hospital page they opened last, which may not be the one they chose. */
+  viewId: string | null;
   doctor: string | null;
   fromAirport: string | null;
   departDate: string | null;
@@ -34,16 +38,25 @@ export type Trip = {
   consent: boolean;
   /** Reference of the request once it has been sent; empty until then. */
   sentRef: string;
+  /** True when saved travel dates went by and were removed, until new ones are chosen. */
+  datesPassed: boolean;
 };
 
 export const emptyTrip: Trip = {
-  specialty: null, country: null, hospitalId: null, doctor: null,
+  specialty: null, country: null, hospitalId: null, viewId: null, doctor: null,
   fromAirport: null, departDate: null, returnDate: null, travellers: 2, flightNote: '',
   stayType: null, stayBudget: null, stayNote: '',
   forSomeoneElse: false, carerName: '', carerRelation: '',
   name: '', age: '', email: '', homeCountry: '', city: '', address: '',
-  phone: '', whatsappSame: true, whatsapp: '', contactBy: 'WhatsApp', medicalNote: '', consent: false, sentRef: '',
+  phone: '', whatsappSame: true, whatsapp: '', contactBy: 'WhatsApp', medicalNote: '', consent: false, sentRef: '', datesPassed: false,
 };
+
+/** Removes travel dates that have gone by, so they are never searched for or sent. */
+const withoutPastDates = (t: Trip): Trip =>
+  t.departDate && t.departDate < today() ? { ...t, departDate: null, returnDate: null, datesPassed: true } : t;
+
+// Changing anything else makes it a new request, which has not been sent or agreed to yet.
+const notPartOfRequest = new Set<string>(['consent', 'sentRef', 'viewId', 'datesPassed']);
 
 export type Screen =
   | 'home' | 'destination' | 'hospitals' | 'hospital' | 'flights' | 'stay' | 'details' | 'review' | 'sent' | 'settings';
@@ -68,6 +81,8 @@ type Store = {
   setAway: (a: Away | null) => void;
   /** Returns to the step the person was last on. */
   resume: () => void;
+  /** Set while a section opened from Review is being changed: goes straight back there. */
+  finishEdit: (() => void) | null;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -87,7 +102,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [trip, setTrip] = useState<Trip>(emptyTrip);
   const [stack, setStack] = useState<Screen[]>(['home']);
   const [emailOverride, setEmailOverride] = useState('');
-  const [keyOverride, setKeyOverride] = useState('');
+  // Null means the built-in key. Empty means a tester cleared it, to try the email app instead.
+  const [keyOverride, setKeyOverride] = useState<string | null>(null);
   const [away, setAwayState] = useState<Away | null>(null);
   const lastStack = useRef<Screen[]>([]);
   const awayRef = useRef<Away | null>(null);
@@ -98,9 +114,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     AsyncStorage.multiGet([TRIP_KEY, EMAIL_KEY, FORM_KEY, NAV_KEY])
       .then(([[, savedTrip], [, savedEmail], [, savedKey], [, savedNav]]) => {
         // Consent is asked for on every request, so it is never restored.
-        if (savedTrip) setTrip({ ...emptyTrip, ...JSON.parse(savedTrip), consent: false });
+        if (savedTrip) setTrip(withoutPastDates({ ...emptyTrip, ...JSON.parse(savedTrip), consent: false }));
         if (savedEmail && config.allowInAppSettings) setEmailOverride(savedEmail);
-        if (savedKey && config.allowInAppSettings) setKeyOverride(savedKey);
+        if (savedKey !== null && config.allowInAppSettings) setKeyOverride(savedKey);
         if (!savedNav) return;
         const nav = JSON.parse(savedNav) as { stack: Screen[]; away: Away | null; at: number };
         lastStack.current = nav.stack;
@@ -167,6 +183,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const move = useCallback((next: Screen[]) => {
     if (isWeb) window.history.pushState({ stack: next }, '');
+    setTrip(withoutPastDates);
     setStack(next);
   }, []);
   const go = useCallback((s: Screen) => move([...stackRef.current, s]), [move]);
@@ -177,24 +194,51 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
   const restart = useCallback(() => move(['home']), [move]);
   const resume = useCallback(() => {
-    move(lastStack.current.length > 1 ? lastStack.current : ['home', 'destination', 'hospitals', 'hospital']);
+    const to: Screen[] = lastStack.current.length > 1 ? lastStack.current : ['home', 'destination', 'hospitals', 'hospital'];
+    // One history entry per step, so Back works as if the person had walked here.
+    if (isWeb) for (let i = 2; i < to.length; i++) window.history.pushState({ stack: to.slice(0, i) }, '');
+    move(to);
   }, [move]);
 
-  const set = useCallback((patch: Partial<Trip>) => setTrip((t) => ({ ...t, ...patch })), []);
-  const clear = useCallback(() => setTrip(emptyTrip), []);
+  const review = stack.lastIndexOf('review');
+  const above = stack.length - 1 - review;
+  const finishEdit = review >= 0 && above > 0
+    ? () => {
+        if (isWeb) window.history.go(-above);
+        else setStack((s) => s.slice(0, review + 1));
+      }
+    : null;
+
+  const set = useCallback((patch: Partial<Trip>) => setTrip((t) => {
+    const next = { ...t, ...patch };
+    const changed = (Object.keys(patch) as (keyof Trip)[]).some((k) => !notPartOfRequest.has(k) && t[k] !== next[k]);
+    return changed && t.sentRef ? { ...next, sentRef: '', consent: false } : next;
+  }), []);
+  const clear = useCallback(() => {
+    setTrip(emptyTrip);
+    // Forget the last step too, or reopening the app would land on an empty request.
+    lastStack.current = [];
+    awayRef.current = null;
+    setAwayState(null);
+    saveNav();
+    AsyncStorage.setItem(TRIP_KEY, JSON.stringify(emptyTrip)).catch(() => undefined);
+  }, [saveNav]);
   const newTrip = useCallback(
     () =>
       setTrip((t) => ({
         ...t,
-        specialty: null, country: null, hospitalId: null, doctor: null,
+        specialty: null, country: null, hospitalId: null, viewId: null, doctor: null, travellers: emptyTrip.travellers, stayType: null, stayBudget: null, datesPassed: false,
         departDate: null, returnDate: null, flightNote: '', stayNote: '', medicalNote: '', consent: false, sentRef: '',
       })),
     [],
   );
   const saveDelivery = useCallback((email: string, key: string) => {
     setEmailOverride(email);
-    setKeyOverride(key);
-    AsyncStorage.multiSet([[EMAIL_KEY, email], [FORM_KEY, key]]).catch(() => undefined);
+    // The built-in key is not saved, so a later version of the app can change it.
+    const own = key === config.web3formsKey ? null : key;
+    setKeyOverride(own);
+    AsyncStorage.setItem(EMAIL_KEY, email).catch(() => undefined);
+    (own === null ? AsyncStorage.removeItem(FORM_KEY) : AsyncStorage.setItem(FORM_KEY, own)).catch(() => undefined);
   }, []);
 
   if (!ready) return null;
@@ -203,7 +247,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       value={{
         trip, set, clear, newTrip, screen: stack[stack.length - 1], go, back, restart,
         conciergeEmail: emailOverride || config.conciergeEmail,
-        web3formsKey: keyOverride || config.web3formsKey, saveDelivery, away, setAway, resume,
+        web3formsKey: keyOverride ?? config.web3formsKey, saveDelivery, away, setAway, resume, finishEdit,
       }}
     >
       {children}

@@ -17,10 +17,11 @@ const Label = ({ children }: { children: string }) => (
 );
 
 export default function Stay() {
-  const { trip, set, go } = useApp();
+  const { trip, set, go, finishEdit } = useApp();
   const h = hospitalById(trip.hospitalId);
-  const toDetails = () => go('details');
-  const { look, sheets } = useLookAround('stay', { label: 'Continue to your details', onPress: toDetails }, {
+  const toDetails = finishEdit ?? (() => go('details'));
+  const nextLabel = finishEdit ? 'Save and return to your request' : 'Continue to your details';
+  const { look, sheets } = useLookAround('stay', { label: nextLabel, onPress: toDetails }, {
     label: 'Place you liked', placeholder: 'Name of the hotel or a link',
     value: trip.stayNote, onChange: (v) => set({ stayNote: v }),
   });
@@ -30,7 +31,7 @@ export default function Stay() {
       step={5}
       title="Plan your stay"
       intro={`Tell us what suits you near ${h.name}. The concierge will confirm dates before you book.`}
-      footer={<Button label="Continue to your details" onPress={toDetails} />}
+      footer={<Button label={nextLabel} onPress={toDetails} />}
     >
       <Label>What suits you best?</Label>
       <ChipRow>
